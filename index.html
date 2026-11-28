@@ -153,7 +153,7 @@
   .gq b { color: var(--yellow); font-weight: 400; }
   .gtf { display: flex; gap: 24px; } .gtf .gopt { text-align: center; font-size: 52px; padding: 14px; }
   #gcont { position: absolute; left: 50%; margin-left: -150px; bottom: 120px; width: 300px; text-align: center; background: var(--yellow); color: var(--ink); border: 5px solid #fff; box-shadow: 6px 6px 0 var(--blue); font-size: 46px; padding: 8px 26px; cursor: pointer; display: none; z-index: 8; animation: bob 1s steps(2) infinite; }
-  #gskip { position: absolute; right: 18px; bottom: 12px; width: 44px; height: 30px; text-align: center; line-height: 28px; font-size: 22px; color: #6b84b8; border: 3px solid #3a4f80; cursor: pointer; z-index: 8; opacity: .55; } #gskip:hover { opacity: 1; color: #fff; }
+  #gnav { position: absolute; left: 16px; top: 10px; display: flex; gap: 8px; z-index: 12; } #gnav div { width: 56px; height: 46px; text-align: center; line-height: 40px; font-size: 32px; color: #fff; background: #1b3a8a; border: 4px solid #fff; cursor: pointer; } #gnav div:hover { background: var(--orange); }
   .gscene svg { width: 880px; height: 380px; } .gscene .hot { fill: transparent; cursor: pointer; stroke: transparent; stroke-width: 5; } .gscene .hot:hover { stroke: var(--yellow); stroke-dasharray: 10 8; }
   .gscene text { font-family: 'VT323', 'DejaVu Sans Mono', monospace; }
   .reward { text-align: center; color: #fff; padding-top: 34px; } .reward h3 { font-weight: 400; font-size: 54px; color: var(--yellow); margin-bottom: 14px; } .reward .big { font-size: 64px; }
@@ -564,7 +564,7 @@
     function bulb(cv, on) { const rows = ['...YYYYYY...', '..YYYYYYYY..', '.YYYYWYYYYY.', '.YYYWYYYYYY.', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '....GGGG....', '....KKKK....', '.....KK.....']; cv.width = 12; cv.height = 10; const g = cv.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } })); }
 
     root.innerHTML = '<div class="gt">MINIGAME · KIỂM TRA AN TOÀN</div><div class="gsub" id="gsub">Chọn một nhân vật để thử thách!</div><div id="gsel"></div>' +
-      '<div id="gplay"><div id="gx" title="Quay lại chọn nhân vật">✕</div><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gskip">▸▸</div>';
+      '<div id="gplay"><div id="gx" title="Quay lại chọn nhân vật">✕</div><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gnav"><div id="gback" title="Lùi 1 slide">◀</div><div id="greset" title="Làm lại minigame">⟲</div><div id="gfwd" title="Tiến lên slide sau">▶</div></div>';
     const $ = (id) => document.getElementById(id), sel = $('gsel'), play = $('gplay'), stage = $('gstage'), dlg = $('gdlg'), chr = $('gchar'), hearts = $('ghearts');
     const INFO = { volty: ['TRẮC NGHIỆM', 'Gọi tên các bộ phận của đồng hồ vạn năng: 3 câu.'], clampy: ['ĐÚNG HAY SAI?', '3 phát biểu về ampe kìm. Ai nói đúng?'], kilo: ['KHÁI NIỆM', 'Công tơ điện và ampe kìm: 3 câu hỏi nhanh.'] };
     const status = {};
@@ -648,7 +648,10 @@
       else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : 'Chọn nhân vật tiếp theo!';
     }
     function next() { if (G.done) return; G.done = true; window.__slides.show(14, false); }
-    $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next); $('gskip').addEventListener('click', next);
+    $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next);
+    $('gback').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); window.__slides.show(12, true); });
+    $('gfwd').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); G.done = true; window.__slides.show(14, false); });
+    $('greset').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); setTimeout(() => { Object.keys(status).forEach((k) => { status[k] = false; CH[k].card.classList.remove('done'); }); $('gcont').style.display = 'none'; $('gsub').textContent = 'Chọn một nhân vật để thử thách!'; }, 80); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && play.style.display === 'block') abort(); if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
     G.skip = next;
   } catch (e) { console.error('minigame', e); if (window.__g14) window.__g14.done = true; }
