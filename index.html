@@ -129,6 +129,37 @@
   #crtoff { position: fixed; inset: 0; z-index: 120; background: #000; display: none; align-items: center; justify-content: center; color: #3a4a6e; font-size: 34px; letter-spacing: 3px; }
   #wrap.crt { animation: crt .75s steps(12) forwards; } @keyframes crt { 0% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(1); filter: brightness(1); } 55% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(.012); filter: brightness(3); } 100% { transform: translate(-50%,-50%) scale(var(--s)) scale(0,.012); filter: brightness(3); } }
   #wrap.crton { animation: crtn .6s steps(10) forwards; } @keyframes crtn { 0% { transform: translate(-50%,-50%) scale(var(--s)) scale(0,.012); filter: brightness(3); } 45% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(.012); filter: brightness(3); } 100% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(1); filter: brightness(1); } }
+  /* ===== minigame (slide 14) ===== */
+  #g14 { position: absolute; inset: 0; z-index: 4; }
+  #g14 .gt { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font-size: 46px; color: var(--yellow); letter-spacing: 3px; text-shadow: 4px 4px 0 #0a2a6b; }
+  #g14 .gsub { position: absolute; left: 0; right: 0; top: 84px; text-align: center; font-size: 30px; color: #cfe0ff; }
+  #gsel { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; gap: 34px; }
+  .gc { width: 340px; height: 420px; background: rgba(7,18,43,.9); border: 4px solid #fff; box-shadow: 8px 8px 0 var(--blue); text-align: center; padding-top: 18px; cursor: pointer; position: relative; transition: transform .12s steps(2); }
+  .gc:hover { transform: translateY(-8px); border-color: var(--yellow); } .gc.done { opacity: .75; cursor: default; } .gc.done:hover { transform: none; border-color: #fff; }
+  .gc canvas { width: 192px; height: 192px; image-rendering: pixelated; display: block; margin: 0 auto 10px; }
+  .gc .nm { font-size: 46px; color: #fff; letter-spacing: 2px; } .gc .tp { display: inline-block; background: var(--orange); color: #fff; border: 3px solid #fff; font-size: 28px; padding: 0 12px; margin: 6px 0 10px; } .gc .ds { font-size: 28px; color: #b9c9ec; line-height: 1.1; padding: 0 20px; }
+  .gc .ck { position: absolute; right: 12px; top: 8px; font-size: 54px; color: #3dff8a; display: none; } .gc.done .ck { display: block; }
+  #gplay { position: absolute; inset: 0; display: none; }
+  #gchar { position: absolute; left: 60px; top: 150px; width: 256px; height: 256px; image-rendering: pixelated; animation: bob 1.6s steps(2) infinite; }
+  #gstage { position: absolute; left: 350px; top: 96px; width: 880px; height: 380px; }
+  #ghearts { position: absolute; left: 60px; top: 100px; font-size: 40px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
+  #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 14px 24px; color: #fff; font-size: 36px; line-height: 1.15; display: none; }
+  #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 0 12px; color: var(--yellow); font-size: 28px; border: 3px solid #fff; line-height: 1.1; }
+  #gdlg.wait::after { content: '▼'; position: absolute; right: 22px; bottom: 8px; color: var(--yellow); animation: bl .7s steps(1) infinite; }
+  .gopt { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--blue); font: 34px/1.05 'VT323', 'DejaVu Sans Mono', monospace; padding: 8px 16px; margin: 0 0 12px; cursor: pointer; }
+  .gopt:hover { background: var(--yellow); } .gopt.ok { background: #3dff8a; } .gopt.no { background: #ff6b61; color: #fff; }
+  .gq { background: rgba(7,18,43,.92); border: 4px solid #fff; padding: 14px 22px; color: #fff; font-size: 38px; line-height: 1.15; margin-bottom: 14px; box-shadow: 6px 6px 0 var(--blue); }
+  .gq b { color: var(--yellow); font-weight: 400; }
+  .gtf { display: flex; gap: 24px; } .gtf .gopt { text-align: center; font-size: 52px; padding: 14px; }
+  #gcont { position: absolute; left: 50%; margin-left: -150px; bottom: 120px; width: 300px; text-align: center; background: var(--yellow); color: var(--ink); border: 5px solid #fff; box-shadow: 6px 6px 0 var(--blue); font-size: 46px; padding: 8px 26px; cursor: pointer; display: none; z-index: 8; animation: bob 1s steps(2) infinite; }
+  #gskip { position: absolute; right: 18px; bottom: 12px; width: 44px; height: 30px; text-align: center; line-height: 28px; font-size: 22px; color: #6b84b8; border: 3px solid #3a4f80; cursor: pointer; z-index: 8; opacity: .55; } #gskip:hover { opacity: 1; color: #fff; }
+  .gscene svg { width: 880px; height: 380px; } .gscene .hot { fill: transparent; cursor: pointer; stroke: transparent; stroke-width: 5; } .gscene .hot:hover { stroke: var(--yellow); stroke-dasharray: 10 8; }
+  .gscene text { font-family: 'VT323', 'DejaVu Sans Mono', monospace; }
+  .reward { text-align: center; color: #fff; padding-top: 34px; } .reward h3 { font-weight: 400; font-size: 54px; color: var(--yellow); margin-bottom: 14px; } .reward .big { font-size: 64px; }
+  .bat { display: inline-flex; gap: 10px; border: 8px solid #fff; padding: 14px; position: relative; margin-right: 24px; } .bat::after { content: ''; position: absolute; right: -26px; top: 36px; width: 16px; height: 50px; background: #fff; } .bat i { width: 70px; height: 96px; background: #25355c; } .bat i.on { background: #3dff8a; box-shadow: 0 0 18px #3dff8a; }
+  .lamps { display: flex; justify-content: center; gap: 46px; } .lamps canvas { width: 140px; height: 140px; image-rendering: pixelated; filter: grayscale(1) brightness(.6); } .lamps canvas.on { filter: drop-shadow(0 0 22px #ffe23a); animation: hop .6s steps(6) 1; }
+  .bill { display: inline-block; background: #fff; color: var(--ink); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); padding: 14px 34px; text-align: left; min-width: 560px; } .bill .r { display: flex; justify-content: space-between; font-size: 38px; } .bill .tot { font-size: 70px; color: var(--red); border-top: 4px dashed var(--ink); margin-top: 8px; padding-top: 4px; }
+  .digits { display: inline-flex; gap: 6px; } .digits span { background: #101828; color: #fff; padding: 0 12px; border: 3px solid #fff; }
 </style>
 </head>
 <body>
@@ -288,7 +319,13 @@
     </div>
   </section>
 
-  <!-- 14: Tổng kết -->
+  <!-- 14: Minigame -->
+  <section class="slide dark" data-dark="1" data-game="1">
+    <canvas class="circ"></canvas>
+    <div id="g14"></div>
+  </section>
+
+  <!-- 15: Tổng kết -->
   <section class="slide dark" data-dark="1">
     <canvas class="circ"></canvas>
     <canvas class="deco ic" data-ic="meter" style="left:34px;top:22px;width:66px;height:99px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:34px;top:22px;width:72px;height:96px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:112px;top:50px;width:60px;height:45px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:118px;top:50px;width:60px;height:45px;transform:scaleX(-1);animation-delay:.2s"></canvas>
@@ -298,9 +335,9 @@
     <div class="center st" style="top:600px"><div class="sub" style="color:#fff">Mời đặt câu hỏi ▸</div></div>
   </section>
 
-  <div id="crtoff"><span id="cotx">BẤM ĐỂ BẬT LẠI NGUỒN</span></div>
+  <div id="crtoff"><span id="cotx"></span></div>
   <div id="intro"><div id="imeter"><div id="lcdw"><div class="gh">88.88</div><div id="lcd">0.00</div><div class="un" id="lcdu">V⎓</div></div><div id="idial"></div></div><div id="itx">BẤM ĐỂ BẬT NGUỒN</div></div>
-  <div id="flash"></div><div id="gear" title="Chọn slide (G)">≡</div><div id="menu"><h3>CHỌN SLIDE</h3><div class="x" id="mx">×</div><div class="grid" id="mg"></div><div class="ft">CLICK 1 SLIDE ĐỂ NHẢY TỚI · ESC / G ĐỂ ĐÓNG</div></div><div id="prog"></div><div id="hint">CLICK / ENTER TIẾP · BACKSPACE LÙI · G CHỌN SLIDE · F TOÀN MÀN HÌNH</div>
+  <div id="flash"></div><div id="gear" title="Chọn slide (G)">≡</div><div id="menu"><h3>CHỌN SLIDE</h3><div class="x" id="mx">×</div><div class="grid" id="mg"></div><div class="ft">CLICK 1 SLIDE ĐỂ NHẢY TỚI · ESC / G ĐỂ ĐÓNG</div></div><div id="prog"></div>
 </div>
 
 <script>
@@ -364,6 +401,7 @@
   function A() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch (e) { return null; } }
   function tone(f, d, type, vol, f2) { if (muted) return; const c = A(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, c.currentTime); if (f2) o.frequency.exponentialRampToValueAtTime(f2, c.currentTime + d); g.gain.setValueAtTime(vol || 0.04, c.currentTime); g.gain.exponentialRampToValueAtTime(0.0005, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d + 0.02); }
   const beep = () => tone(1800, .07, 'square', .03);
+  window.__tone = tone; window.__beep = beep;
   const click = () => { if (muted) return; const c = A(); if (!c) return; const n = c.sampleRate * .05, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const sr = c.createBufferSource(), g = c.createGain(); g.gain.value = .12; sr.buffer = b; sr.connect(g); g.connect(c.destination); sr.start(); };
   function humOn() { if (hum || muted) return; const c = A(); if (!c) return; const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 50; o2.type = 'square'; o2.frequency.value = 100.7; f.type = 'lowpass'; f.frequency.value = 240; g.gain.value = 0.014; o.connect(f); o2.connect(f); f.connect(g); g.connect(c.destination); o.start(); o2.start(); hum = { o, o2, g }; }
   function humOff() { if (!hum) return; try { hum.g.gain.value = 0; hum.o.stop(); hum.o2.stop(); } catch (e) {} hum = null; }
@@ -426,6 +464,7 @@
   function pending(s) { return [...s.querySelectorAll('.st')].filter((e) => !e.classList.contains('show')); }
   function next() {
     if (!ready) return;
+    if (slides[idx].dataset.game && !(window.__g14 && window.__g14.done)) return;
     const s = slides[idx], p = pending(s);
     if (p.length) {
       // phần tử lồng nhau (.st trong .st): hiện theo thứ tự DOM
@@ -440,7 +479,7 @@
     if (!ready) return;
     const s = slides[idx]; if (idx > 0) { blip(330, .09); show(idx - 1, true); }
   }
-  const TITLES = ['Trang bìa', 'Thành viên nhóm & phân công', 'Mục tiêu & lộ trình', 'Đồng hồ vạn năng: chức năng', 'Đồng hồ vạn năng: cấu tạo', 'Ampe kìm', 'Công tơ điện', 'Thực hành: mục tiêu, tiêu chí', '4. Các bước tiến hành', '5.1 Thao tác đo (vạn năng)', '5.1 Lưu ý vạn năng', '5.2 Sử dụng ampe kìm', '6. So sánh nhanh', 'Tổng kết & cảm ơn'];
+  const TITLES = ['Trang bìa', 'Thành viên nhóm & phân công', 'Mục tiêu & lộ trình', 'Đồng hồ vạn năng: chức năng', 'Đồng hồ vạn năng: cấu tạo', 'Ampe kìm', 'Công tơ điện', 'Thực hành: mục tiêu, tiêu chí', '4. Các bước tiến hành', '5.1 Thao tác đo (vạn năng)', '5.1 Lưu ý vạn năng', '5.2 Sử dụng ampe kìm', '6. So sánh nhanh', 'Minigame: kiểm tra an toàn', 'Tổng kết & cảm ơn'];
   const menu = document.getElementById('menu'), mg = document.getElementById('mg');
   TITLES.forEach((t, i) => { const d = document.createElement('div'); d.className = 'it'; d.innerHTML = '<b>' + (i + 1) + '</b>' + t; d.addEventListener('click', () => { closeMenu(); blip(500, .08); show(i, false); }); mg.appendChild(d); });
   function openMenu() { [...mg.children].forEach((e, i) => e.classList.toggle('cur', i === idx)); menu.classList.add('open'); }
@@ -499,6 +538,145 @@
   }
   show(0, false);
   window.__slides = { show, next, prev, idx: () => idx, ready: () => ready, off: () => offState };
+})();
+</script>
+<script>
+(function () {
+  try {
+    const root = document.getElementById('g14'); if (!root) return;
+    const G = (window.__g14 = { done: false });
+    const tone = (a, b, c, d, e) => window.__tone && window.__tone(a, b, c, d, e);
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const PAL = { K: '#101828', O: '#ff8a00', S: '#9be7a8', D: '#2b2b2b', W: '#ffffff', R: '#ff3b30', Y: '#ffc400', G: '#c9d3e6', B: '#1f6bff' };
+    function face(rows, a, b, eyeRow, m, mood) {
+      rows = rows.map((r) => r.split(''));
+      for (let y = eyeRow; y <= m + 1; y++) for (let x = a; x <= b; x++) if (rows[y] && rows[y][x] !== undefined) rows[y][x] = 'S';
+      rows[eyeRow][a + 1] = 'K'; rows[eyeRow][b - 1] = 'K'; const c1 = (a + b) >> 1, c2 = c1 + 1;
+      if (mood === 'happy') { rows[m][a + 1] = 'K'; rows[m][b - 1] = 'K'; for (let x = a + 2; x <= b - 2; x++) rows[m + 1][x] = 'K'; rows[eyeRow][a + 1] = 'K'; }
+      else if (mood === 'sad') { rows[m][c1] = 'K'; rows[m][c2] = 'K'; rows[m + 1][a + 1] = 'K'; rows[m + 1][b - 1] = 'K'; }
+      else { rows[m][c1] = 'K'; rows[m][c2] = 'K'; }
+      return rows.map((r) => r.join(''));
+    }
+    const CH = {
+      volty: { name: 'VOLTY', pitch: 700, a: 4, b: 11, e: 5, m: 7, rows: ['...KKKKKKKKKK...', '..KOOOOOOOOOOK..', '.KOOOOOOOOOOOOK.', '.KOKKKKKKKKKKOK.', '.KOKSSSSSSSSKOK.', '.KOKSSSSSSSSKOK.', '.KOKSSSSSSSSKOK.', '.KOKSSSSSSSSKOK.', '.KOKSSSSSSSSKOK.', '.KOKKKKKKKKKKOK.', '.KOOOOOOOOOOOOK.', '.KOOOKKKKKKOOOK.', '.KOOKDDDDDDKOOK.', '.KOOKDDWWDDKOOK.', '.KOOKDDDDDDKOOK.', '.KOOOKKKKKKOOOK.', '..KOOOOOOOOOOK..', '...KKKKKKKKKK...'] },
+      clampy: { name: 'CLAMPY', pitch: 520, a: 4, b: 9, e: 9, m: 11, rows: ['...KKKKKKKK...', '..KYYYYYYYYK..', '.KYYYKKKKYYYK.', '.KYYKK..KKYYK.', '.KYYK....KYYK.', '.KYYKK..KKYYK.', '.KYYYKKKKYYYK.', '.KYYYYYYYYYYK.', '.KYKKKKKKKKYK.', '.KYKSSSSSSKYK.', '.KYKSSSSSSKYK.', '.KYKSSSSSSKYK.', '.KYKSSSSSSKYK.', '.KYKKKKKKKKYK.', '.KYYYRRRRYYYK.', '.KYYYYYYYYYYK.', '..KYYYYYYYYK..', '...KKKKKKKK...'] },
+      kilo: { name: 'KILO', pitch: 360, a: 5, b: 10, e: 4, m: 5, rows: ['..KKKKKKKKKKKK..', '.KGGGGGGGGGGGGK.', '.KGWWWWWWWWWWGK.', '.KGWKKKKKKKKWGK.', '.KGWKSSSSSSKWGK.', '.KGWKSSSSSSKWGK.', '.KGWKSSSSSSKWGK.', '.KGWKKKKKKKKWGK.', '.KGWWBWWWWOOWGK.', '.KGWWWWWWWOOWGK.', '.KGGGGGGGGGGGGK.', '..KKKKKKKKKKKK..', '..KDDDDDDDDDDK..', '..KDYDDYDDYDDK..', '..KDDDDDDDDDDK..', '..KKKKKKKKKKKK..'] }
+    };
+    function drawSpr(cv, key, mood) {
+      const c = CH[key], rows = face(c.rows, c.a, c.b, c.e, c.m, mood || 'normal'); cv.width = rows[0].length; cv.height = rows.length;
+      const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } }));
+    }
+    function bulb(cv, on) { const rows = ['...YYYYYY...', '..YYYYYYYY..', '.YYYYWYYYYY.', '.YYYWYYYYYY.', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '....GGGG....', '....KKKK....', '.....KK.....']; cv.width = 12; cv.height = 10; const g = cv.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } })); }
+
+    root.innerHTML = '<div class="gt">MINIGAME · KIỂM TRA AN TOÀN</div><div class="gsub" id="gsub">Chọn một nhân vật để thử thách!</div><div id="gsel"></div>' +
+      '<div id="gplay"><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gskip">▸▸</div>';
+    const $ = (id) => document.getElementById(id), sel = $('gsel'), play = $('gplay'), stage = $('gstage'), dlg = $('gdlg'), chr = $('gchar'), hearts = $('ghearts');
+    const INFO = { volty: ['TÌM LỖI SAI', 'Đồng hồ vạn năng đo sai rồi! Tìm giúp mình 2 lỗi.'], clampy: ['ĐÚNG HAY SAI?', '3 phát biểu về ampe kìm. Ai nói đúng?'], kilo: ['KHÁI NIỆM', 'Công tơ điện và đồng hồ: 3 câu hỏi nhanh.'] };
+    const status = {};
+    Object.keys(CH).forEach((k) => { const d = document.createElement('div'); d.className = 'gc'; d.innerHTML = '<div class="ck">✔</div><canvas></canvas><div class="nm">' + CH[k].name + '</div><div class="tp">' + INFO[k][0] + '</div><div class="ds">' + INFO[k][1] + '</div>'; sel.appendChild(d); drawSpr(d.querySelector('canvas'), k, 'normal'); d.addEventListener('click', () => { if (!status[k] && !busy) run(k); }); status[k] = false; CH[k].card = d; });
+
+    let busy = false, tok = 0, cur = 'volty';
+    function say(text, wait) {
+      return new Promise((res) => {
+        const my = ++tok; dlg.style.display = 'block'; dlg.classList.remove('wait'); dlg.querySelector('.who').textContent = CH[cur].name; const t = dlg.querySelector('.tx'); let i = 0; t.textContent = '';
+        const iv = setInterval(() => {
+          if (my !== tok) { clearInterval(iv); return res(); }
+          i += 1; t.textContent = text.slice(0, i); if (i % 2 === 0) tone(CH[cur].pitch + (i % 3) * 30, .03, 'square', .02);
+          if (i >= text.length) { clearInterval(iv); dlg.onclick = null; if (!wait) return res(); dlg.classList.add('wait'); const h = () => { dlg.classList.remove('wait'); dlg.removeEventListener('click', h); res(); }; dlg.addEventListener('click', h); }
+        }, 22);
+        dlg.onclick = () => { if (i < text.length) i = text.length - 1; };
+      });
+    }
+    const mood = (m) => drawSpr(chr, cur, m);
+    const good = () => { tone(660, .09, 'square', .05); setTimeout(() => tone(990, .14, 'square', .05), 90); };
+    const bad = () => tone(180, .3, 'sawtooth', .06, 90);
+    function setHearts(n) { hearts.textContent = '♥'.repeat(n) + '♡'.repeat(3 - n); }
+    function choices(opts, cls) {
+      return new Promise((res) => { stage.innerHTML = stage.dataset.q || ''; const box = document.createElement('div'); box.className = cls || ''; opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'gopt'; b.textContent = o; b.addEventListener('click', () => { [...box.children].forEach((x) => (x.disabled = true)); res({ i, el: b, all: [...box.children] }); }); box.appendChild(b); }); stage.appendChild(box); });
+    }
+    const question = (html) => { stage.dataset.q = '<div class="gq">' + html + '</div>'; };
+
+    // ----- VOLTY: tìm lỗi sai (bấm vào chỗ sai trên hình) -----
+    async function volty() {
+      let lives = 3, foundD = false, foundJ = false; setHearts(3); hearts.style.display = 'block';
+      await say('Chào! Mình là Volty, đồng hồ vạn năng. Bạn Nam đang đo viên pin 1,5 V (dòng một chiều)...', true);
+      await say('...nhưng mình thấy có 2 chỗ sai! Bấm vào chỗ sai giúp mình nhé. Sai 3 lần là mình hết pin đó!', false);
+      stage.dataset.q = ''; const ang = { 'v~': -90, 'v-': -135 };
+      stage.innerHTML = '<div class="gscene"><svg viewBox="0 0 880 380">' +
+        '<rect x="40" y="6" width="300" height="364" fill="#ff8a00" stroke="#101828" stroke-width="6"/>' +
+        '<rect x="70" y="28" width="240" height="90" fill="#9be7a8" stroke="#101828" stroke-width="6"/><text id="vl" x="296" y="102" text-anchor="end" font-size="80" fill="#101828">0.00</text>' +
+        '<circle cx="190" cy="222" r="60" fill="#2b2b2b" stroke="#101828" stroke-width="6"/><line id="vp" x1="190" y1="222" x2="190" y2="170" stroke="#fff" stroke-width="8" stroke-linecap="square"/>' +
+        '<text x="118" y="168" font-size="34" fill="#101828" text-anchor="middle">V⎓</text><text x="190" y="140" font-size="34" fill="#101828" text-anchor="middle">V~</text><text x="262" y="168" font-size="34" fill="#101828" text-anchor="middle">Ω</text><text x="282" y="232" font-size="34" fill="#101828">A</text>' +
+        '<circle cx="110" cy="318" r="16" fill="#101828"/><circle cx="190" cy="318" r="16" fill="#101828"/><circle cx="270" cy="318" r="16" fill="#101828"/>' +
+        '<text x="110" y="356" font-size="28" fill="#101828" text-anchor="middle">A</text><text x="190" y="356" font-size="28" fill="#101828" text-anchor="middle">COM</text><text x="270" y="356" font-size="28" fill="#101828" text-anchor="middle">VΩ</text>' +
+        '<rect id="vpr" x="178" y="300" width="24" height="36" fill="#ff3b30" stroke="#101828" stroke-width="4"/><rect id="vpb" x="258" y="300" width="24" height="36" fill="#111" stroke="#fff" stroke-width="4"/>' +
+        '<path id="wr" d="M190 300 V282 H420 V170 H620" fill="none" stroke="#ff3b30" stroke-width="8"/><path id="wb" d="M270 300 V270 H400 V230 H620" fill="none" stroke="#e8eefc" stroke-width="8"/>' +
+        '<rect x="620" y="130" width="190" height="130" fill="#25355c" stroke="#fff" stroke-width="6"/><rect x="810" y="170" width="22" height="50" fill="#fff"/><text x="715" y="190" font-size="56" fill="#fff" text-anchor="middle">PIN AA</text><text x="715" y="238" font-size="48" fill="#ffe23a" text-anchor="middle">1,5 V</text>' +
+        '<text x="600" y="156" font-size="40" fill="#ff6b61" text-anchor="end">+</text><text x="600" y="216" font-size="40" fill="#fff" text-anchor="end">−</text>' +
+        '<rect class="hot" id="hd" x="116" y="150" width="148" height="146" rx="6"/><rect class="hot" id="hj" x="80" y="292" width="220" height="70" rx="6"/><rect class="hot" id="hb" x="610" y="120" width="230" height="150" rx="6"/></svg></div>';
+      const vp = $('vp'); const setA = (d) => { const r = (d * Math.PI) / 180; vp.setAttribute('x2', 190 + 52 * Math.cos(r)); vp.setAttribute('y2', 222 + 52 * Math.sin(r)); }; setA(ang['v~']);
+      await new Promise((resolve) => {
+        const hit = async (which) => {
+          if (busyH) return; busyH = true;
+          if (which === 'd' && !foundD) { foundD = true; good(); mood('happy'); setA(ang['v-']); await say('Đúng! Đo pin là dòng MỘT CHIỀU, núm phải ở V⎓ chứ không phải V~.', true); mood('normal'); }
+          else if (which === 'j' && !foundJ) { foundJ = true; good(); mood('happy'); $('vpr').setAttribute('x', 258); $('vpb').setAttribute('x', 178); $('wr').setAttribute('d', 'M270 300 V282 H420 V170 H620'); $('wb').setAttribute('d', 'M190 300 V270 H400 V230 H620'); await say('Chuẩn! Que ĐEN luôn cắm COM, que ĐỎ cắm VΩ. Bạn Nam cắm ngược rồi.', true); mood('normal'); }
+          else if (which === 'b') { lives -= 1; setHearts(lives); bad(); mood('sad'); say('Viên pin vẫn tốt mà, đừng nghi oan! Nhìn lại núm xoay và chỗ cắm que.', false); await sleep(700); mood('normal'); }
+          busyH = false; if ((foundD && foundJ) || lives <= 0) resolve();
+        };
+        let busyH = false; ['d', 'j', 'b'].forEach((k) => $('h' + k).addEventListener('click', () => hit(k)));
+      });
+      if (foundD && foundJ) { $('vl').textContent = '1.52'; tone(1200, .12, 'square', .05); mood('happy'); await say('Giờ đo ra 1,52 V, pin còn tốt! Cảm ơn bạn!', true); }
+      else { mood('sad'); await say('Hết pin rồi... Đáp án: núm phải ở V⎓ và que đen cắm COM, que đỏ cắm VΩ.', true); }
+      // phần thưởng: nạp pin
+      stage.dataset.q = ''; const cells = Math.max(0, lives); stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: NẠP PIN</h3><div class="bat"><i></i><i></i><i></i></div><div class="big" id="vr"></div></div>';
+      const is = stage.querySelectorAll('.bat i'); for (let i = 0; i < cells; i++) { await sleep(450); is[i].classList.add('on'); tone(500 + i * 220, .15, 'square', .05); }
+      $('vr').textContent = cells ? 'PIN ĐÃ NẠP ' + cells + '/3 ⚡' : 'PIN HẾT ĐIỆN... THỬ LẠI LẦN SAU!'; hearts.style.display = 'none'; mood(cells ? 'happy' : 'sad'); await sleep(2600);
+    }
+
+    // ----- CLAMPY: đúng hay sai -----
+    async function clampy() {
+      const Q = [['Ampe kìm đo được <b>dòng điện xoay chiều</b> mà <b>không cần tháo hay cắt dây</b>.', true, 'Đúng! Chỉ cần kẹp dây vào hàm là đo được, rất an toàn.'], ['Khi đo, ta có thể kẹp <b>cùng lúc cả 2 dây</b> (dây pha và dây trung tính) vào hàm kẹp.', false, 'Sai! Chỉ kẹp MỘT dây. Kẹp 2 dây cùng lúc thì dòng triệt tiêu nhau, kết quả sai.'], ['Dây dẫn cần <b>thẳng và nằm gọn trong hàm</b> kẹp khi đo.', true, 'Đúng! Dây thẳng, nằm hẳn trong hàm thì số đo mới chính xác.']];
+      let score = 0; await say('Xin chào, mình là Clampy, ampe kìm! Mình có 3 phát biểu, bạn chọn ĐÚNG hay SAI nhé.', true);
+      for (let i = 0; i < 3; i++) {
+        question('<b>Phát biểu ' + (i + 1) + '/3:</b><br>' + Q[i][0]); await say('Phát biểu số ' + (i + 1) + '... đúng hay sai?', false);
+        const r = await choices(['ĐÚNG ✔', 'SAI ✘'], 'gtf'); const ans = r.i === 0;
+        if (ans === Q[i][1]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][1] ? 0 : 1].classList.add('ok'); bad(); mood('sad'); }
+        await say(Q[i][2], true); mood('normal');
+      }
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: THẮP ĐÈN</h3><div class="lamps"><canvas></canvas><canvas></canvas><canvas></canvas></div><div class="big" id="cr"></div></div>';
+      const cs = [...stage.querySelectorAll('canvas')]; cs.forEach((c) => bulb(c, false));
+      for (let i = 0; i < score; i++) { await sleep(550); cs[i].classList.add('on'); tone(400 + i * 250, .18, 'square', .05, 900 + i * 250); }
+      $('cr').textContent = score === 3 ? 'SÁNG RỰC! TUYỆT VỜI ⚡' : score ? score + '/3 ĐÈN SÁNG' : 'MẤT ĐIỆN... CỐ LÊN!'; mood(score ? 'happy' : 'sad'); await sleep(2600);
+    }
+
+    // ----- KILO: khái niệm -----
+    async function kilo() {
+      const Q = [['Công tơ điện dùng để đo <b>đại lượng nào</b>?', ['Điện áp (V)', 'Cường độ dòng điện (A)', 'Điện năng tiêu thụ (kWh)', 'Điện trở (Ω)'], 2, 'Công tơ điện đo ĐIỆN NĂNG tiêu thụ (kWh) để tính tiền điện.'], ['Công tơ điện một pha có <b>mấy bộ phận chính</b>?', ['2 bộ phận', '3 bộ phận: vỏ, màn hình, cực nối điện', '5 bộ phận', '7 bộ phận'], 1, 'Có 3 bộ phận: vỏ, màn hình hiển thị và các cực nối điện.'], ['Chưa biết giá trị cần đo bằng đồng hồ vạn năng thì nên chọn <b>thang đo nào</b>?', ['Thang đo nhỏ nhất', 'Thang đo bất kì', 'Thang đo cao nhất', 'Tắt đồng hồ đi'], 2, 'Chọn thang đo CAO NHẤT trước, rồi hạ dần để tránh hỏng đồng hồ.']];
+      let score = 0; await say('Mình là Kilo, công tơ điện. Cuối tháng mình tính tiền điện... nhưng trước hết trả lời 3 câu đã!', true);
+      for (let i = 0; i < 3; i++) {
+        question('<b>Câu ' + (i + 1) + '/3:</b> ' + Q[i][0]); await say('Câu số ' + (i + 1) + ', bạn chọn đáp án nào?', false);
+        const r = await choices(Q[i][1]); if (r.i === Q[i][2]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][2]].classList.add('ok'); bad(); mood('sad'); }
+        await say(Q[i][3], true); mood('normal');
+      }
+      const pay = [['0 ĐỒNG!', 'Miễn phí cả tháng'], ['50% TIỀN ĐIỆN', 'Giảm một nửa'], ['10% TIỀN ĐIỆN', 'Giảm chút xíu'], ['BÌNH THƯỜNG', 'Cố gắng lần sau']]; const pr = pay[3 - score]; const kwh = 250;
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: HÓA ĐƠN ĐIỆN</h3><div class="bill"><div class="r"><span>Điện năng tháng này</span><span class="digits" id="kd"><span>0</span><span>0</span><span>0</span></span> kWh</div><div class="r"><span>Ưu đãi (đúng ' + score + '/3 câu)</span><span>' + pr[1] + '</span></div><div class="tot" id="kt">TIỀN ĐIỆN: ...</div></div></div>';
+      const ds = [...$('kd').children], tgt = String(kwh).padStart(3, '0');
+      for (let t = 0; t < 14; t++) { ds.forEach((d) => (d.textContent = Math.floor(Math.random() * 10))); tone(300 + t * 30, .05, 'square', .03); await sleep(80); }
+      ds.forEach((d, i) => (d.textContent = tgt[i])); $('kt').textContent = 'TIỀN ĐIỆN: ' + pr[0]; good(); mood(score ? 'happy' : 'sad'); await sleep(3000);
+    }
+
+    async function run(k) {
+      busy = true; cur = k; sel.style.display = 'none'; $('gsub').style.display = 'none'; play.style.display = 'block'; mood('normal'); stage.innerHTML = ''; stage.dataset.q = ''; hearts.style.display = 'none';
+      try { await ({ volty, clampy, kilo })[k](); } catch (e) { console.error(e); }
+      status[k] = true; CH[k].card.classList.add('done'); dlg.style.display = 'none'; tok++; play.style.display = 'none'; sel.style.display = 'flex'; $('gsub').style.display = 'block'; busy = false;
+      if (Object.values(status).every(Boolean)) { $('gsub').textContent = 'Hoàn thành cả 3 thử thách!'; $('gcont').style.display = 'block'; tone(523, .12, 'square', .05); setTimeout(() => tone(784, .2, 'square', .05), 120); }
+      else $('gsub').textContent = 'Chọn nhân vật tiếp theo!';
+    }
+    function next() { if (G.done) return; G.done = true; window.__slides.show(14, false); }
+    $('gcont').addEventListener('click', next); $('gskip').addEventListener('click', next);
+    addEventListener('keydown', (e) => { if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
+    G.skip = next;
+  } catch (e) { console.error('minigame', e); if (window.__g14) window.__g14.done = true; }
 })();
 </script>
 </body>
