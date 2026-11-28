@@ -85,18 +85,18 @@
   body.fb .t, body.fb .fb p { font-size: 25px !important; } body.fb ol.nums li { font-size: 25px; padding-left: 44px; } body.fb ol.nums li::before { top: 0; width: 32px; height: 26px; line-height: 24px; font-size: 20px; }
   body.fb .bar h2 { font-size: 36px; } body.fb .bar small { font-size: 20px; } body.fb .lbl { font-size: 20px; } body.fb .big { font-size: 58px; } body.fb .sub { font-size: 30px; } body.fb .greet { font-size: 26px; }
   body.fb .mc .nm { font-size: 30px; } body.fb .mc .rl { font-size: 20px; } body.fb .fb h3, body.fb .three h3 { font-size: 30px; } body.fb .sb p { font-size: 30px; } body.fb .sb .n { font-size: 30px; } body.fb .warn .it { font-size: 27px; } body.fb .warn .hd { font-size: 30px; }
-  body.fb table.cmp { font-size: 22px; } body.fb table.cmp th { font-size: 24px; } body.fb table.cmp td:first-child { font-size: 24px; width: 190px; } body.fb .chip { font-size: 32px; } body.fb #hint { font-size: 15px; } body.fb #menu .it { font-size: 24px; }
-  #gear { position: absolute; right: 8px; top: 1px; width: 34px; height: 26px; z-index: 80; background: var(--ink); color: #fff; border: 3px solid #fff; font: 22px/20px 'VT323', monospace; text-align: center; cursor: pointer; }
+  body.fb table.cmp { font-size: 22px; } body.fb table.cmp th { font-size: 24px; } body.fb table.cmp td:first-child { font-size: 24px; width: 190px; } body.fb .chip { font-size: 32px; } body.fb #hint { font-size: 15px; } body.fb #menu .it { font-size: 28px; } body.fb #menu .it b { font-size: 28px; }
+  #gear { position: absolute; right: 8px; top: 1px; width: 58px; height: 40px; z-index: 80; background: var(--ink); color: #fff; border: 3px solid #fff; font: 32px/34px 'VT323', monospace; text-align: center; cursor: pointer; }
   #gear:hover { background: var(--orange); }
-  #menu { position: absolute; inset: 0; z-index: 90; background: rgba(7,18,43,.93); display: none; padding: 40px 60px; }
+  #menu { position: absolute; inset: 0; z-index: 90; background: rgba(7,18,43,.95); display: none; padding: 26px 50px; }
   #menu.open { display: block; }
-  #menu h3 { font-weight: 400; font-size: 44px; color: var(--yellow); margin-bottom: 14px; letter-spacing: 2px; }
-  #menu .grid { align-content: start; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
-  #menu .it { background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--blue); padding: 6px 14px; font-size: 30px; line-height: 1.05; cursor: pointer; display: flex; gap: 14px; align-items: center; }
-  #menu .it b { font-weight: 400; background: var(--orange); color: #fff; padding: 0 10px; font-size: 30px; border: 3px solid var(--ink); min-width: 52px; text-align: center; }
+  #menu h3 { font-weight: 400; font-size: 40px; color: var(--yellow); margin-bottom: 8px; letter-spacing: 2px; }
+  #menu .grid { align-content: start; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
+  #menu .it { background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--blue); padding: 8px 16px; font-size: 36px; line-height: 1.05; cursor: pointer; display: flex; gap: 14px; align-items: center; }
+  #menu .it b { font-weight: 400; background: var(--orange); color: #fff; padding: 0 10px; font-size: 36px; border: 3px solid var(--ink); min-width: 64px; text-align: center; }
   #menu .it:hover, #menu .it.cur { background: var(--yellow); }
-  #menu .ft { position: absolute; left: 60px; bottom: 26px; color: #9db3de; font-size: 24px; letter-spacing: 1px; }
-  #menu .x { position: absolute; right: 50px; top: 30px; width: 50px; height: 50px; background: var(--red); border: 4px solid #fff; color: #fff; font-size: 40px; line-height: 40px; text-align: center; cursor: pointer; }
+  #menu .ft { position: absolute; left: 60px; bottom: 10px; color: #9db3de; font-size: 24px; letter-spacing: 1px; }
+  #menu .x { position: absolute; right: 50px; top: 20px; width: 60px; height: 60px; background: var(--red); border: 4px solid #fff; color: #fff; font-size: 40px; line-height: 40px; text-align: center; cursor: pointer; }
   /* hình pixel trang trí + giật điện */
   canvas.deco { position: absolute; image-rendering: pixelated; z-index: 3; animation: bob 1.6s steps(2) infinite; } @keyframes bob { 50% { transform: translateY(6px); } }
   canvas.spark { position: absolute; image-rendering: pixelated; z-index: 3; animation: spk .5s steps(1) infinite; } @keyframes spk { 0%,100% { opacity: 1; } 35% { opacity: 0; } 60% { opacity: .8; } }
@@ -142,6 +142,7 @@
   #gplay { position: absolute; inset: 0; display: none; }
   #gchar { position: absolute; left: 60px; top: 150px; width: 256px; height: 256px; image-rendering: pixelated; animation: bob 1.6s steps(2) infinite; }
   #gstage { position: absolute; left: 350px; top: 96px; width: 880px; height: 380px; }
+  #gx { position: absolute; right: 86px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 40px; text-align: center; cursor: pointer; z-index: 9; } #gx:hover { background: #ff5a4f; }
   #ghearts { position: absolute; left: 60px; top: 100px; font-size: 40px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
   #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 14px 24px; color: #fff; font-size: 36px; line-height: 1.15; display: none; }
   #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 0 12px; color: var(--yellow); font-size: 28px; border: 3px solid #fff; line-height: 1.1; }
@@ -185,16 +186,31 @@
   <section class="slide light">
     <div class="bar"><small>MỤC TIÊU &amp; LỘ TRÌNH</small><h2>BÀI HỌC HÔM NAY</h2></div>
     <div class="body">
-      <div class="box y st" style="margin-top:4px"><span class="lbl o">MỤC TIÊU</span><div class="t">Sử dụng được <b>dụng cụ đo điện cơ bản</b> (đồng hồ vạn năng, ampe kìm) <u>đúng quy trình</u>, hiểu ứng dụng thực tế và <em>đảm bảo an toàn</em>.</div></div>
-      <div class="flow" style="margin-top:34px">
-        <div class="box b fb st"><h3>I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</h3><p>Đồng hồ vạn năng · Ampe kìm · Công tơ điện</p></div>
-        <div class="arrow st"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box g fb st"><h3>II. SỬ DỤNG DỤNG CỤ ĐO</h3><p>Quy trình · Thao tác · Lưu ý · Ứng dụng thực tế</p></div>
+      <div class="box y st" style="margin-top:4px"><span class="lbl o">MỤC TIÊU</span><div class="t">Nhận biết <b>chức năng, cấu tạo</b> và <b>ứng dụng</b> của một số <u>dụng cụ đo điện cơ bản</u>.</div></div>
+      <div class="st" style="margin-top:26px"><span class="lbl">I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</span></div>
+      <div class="flow" style="margin-top:6px">
+        <div class="box b fb st" style="width:340px"><h3>1. ĐỒNG HỒ VẠN NĂNG</h3><p>Chức năng · Cấu tạo (7 bộ phận)</p></div>
+        <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
+        <div class="box g fb st" style="width:340px"><h3>2. AMPE KÌM</h3><p>Chức năng · Cấu tạo (8 bộ phận)</p></div>
+        <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
+        <div class="box y fb st" style="width:340px"><h3>3. CÔNG TƠ ĐIỆN</h3><p>Chức năng · Cấu tạo (3 bộ phận)</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 4: Đồng hồ vạn năng - chức năng -->
+  <!-- 4: Khởi động -->
+  <section class="slide light">
+    <div class="bar"><small>KHỞI ĐỘNG</small><h2>QUAN SÁT HÌNH 2.1</h2></div>
+    <div class="body">
+      <div class="pic st" style="left:620px;top:0;width:580px;height:490px"><img src="assets/s1.jpg" alt="Hình 2.1. Sử dụng dụng cụ đo điện"></div>
+      <div style="position:absolute;left:0;top:0;width:560px">
+        <div class="box st"><span class="lbl">CÂU HỎI</span><div class="t">Dụng cụ đo điện trong hình đang được dùng để đo <b>đại lượng điện nào</b>?</div></div>
+        <div class="box y st" data-ring="245,163;505,215" style="margin-top:24px"><span class="lbl o">ĐÁP ÁN</span><div class="t">Đồng hồ vạn năng đang đo <b>điện áp</b> của ổ cắm điện: màn hình hiện <b>230</b> (V).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: Đồng hồ vạn năng - chức năng -->
   <section class="slide light">
     <div class="bar"><small>I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>1. ĐỒNG HỒ VẠN NĂNG</h2></div>
     <div class="body">
@@ -207,7 +223,7 @@
     </div>
   </section>
 
-  <!-- 5: Đồng hồ vạn năng - cấu tạo -->
+  <!-- 6: Đồng hồ vạn năng - cấu tạo -->
   <section class="slide light">
     <div class="bar"><small>1. ĐỒNG HỒ VẠN NĂNG</small><h2>1.2 CẤU TẠO (7 BỘ PHẬN CƠ BẢN)</h2></div>
     <div class="body">
@@ -216,107 +232,85 @@
     </div>
   </section>
 
-  <!-- 6: Ampe kìm -->
+  <!-- 7: Đồng hồ vạn năng - núm xoay, thang đo, giắc cắm -->
   <section class="slide light">
-    <div class="bar"><small>I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>2. AMPE KÌM (KẸP)</h2></div>
+    <div class="bar"><small>1. ĐỒNG HỒ VẠN NĂNG</small><h2>NÚM XOAY · THANG ĐO · GIẮC CẮM</h2></div>
+    <div class="body">
+      <div class="pic st" style="left:740px;top:0;width:452px;height:400px"><img src="assets/slide10.jpg" alt="Núm xoay và giắc cắm que đo"></div>
+      <div style="position:absolute;left:0;top:0;width:700px">
+        <div class="box st" data-ring="300,262"><span class="lbl">NÚM XOAY CHỌN THANG ĐO</span><div class="t" style="font-size:32px">Xoay núm để chọn <b>đại lượng cần đo</b> và thang đo phù hợp.</div></div>
+        <div class="box st" data-ring="175,165;170,125" style="margin-top:16px"><span class="lbl">CÁC THANG ĐO</span><div class="t" style="font-size:32px">Ghi quanh núm xoay: <b>V⎓</b> điện áp một chiều, <b>V~</b> điện áp xoay chiều, <b>Ω</b> điện trở, <b>A</b> dòng điện.</div></div>
+        <div class="box st" data-ring="325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">GIẮC CẮM QUE ĐO</span><div class="t" style="font-size:32px">Nơi cắm que đo, gồm các giắc như <b>COM</b> và <b>VΩ</b>.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8: Ampe kìm - chức năng -->
+  <section class="slide light">
+    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2>2.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
+    <div class="body">
+      <div style="position:absolute;left:0;top:0;width:600px">
+        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t">Ampe kìm là dụng cụ đo <b>dòng điện xoay chiều</b>. Một số loại có thêm tính năng giống đồng hồ vạn năng.</div></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Đo dòng tải trên dây nhánh gia đình/xưởng nhỏ, kiểm tra quá tải khi bật nhiều thiết bị mà <u>không cần tháo hay cắt dây</u>.</div></div>
+      </div>
+      <div class="scene st" id="sc12" data-fx="clamp" style="left:650px;top:30px;width:542px;height:210px"><div class="wire"></div><canvas class="ic" data-ic="clamp"></canvas><div class="ro" id="ro12">--.- A</div></div>
+    </div>
+  </section>
+
+  <!-- 9: Ampe kìm - cấu tạo -->
+  <section class="slide light">
+    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2>2.2 CẤU TẠO (8 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:370px;height:482px"><img src="assets/s6.jpg" alt="Cấu tạo ampe kìm"></div>
       <div style="position:absolute;left:410px;top:0;width:782px">
-        <div class="box st"><span class="lbl">2.1 CHỨC NĂNG</span><div class="t" style="font-size:33px">Đo <b>dòng điện xoay chiều</b> (một số loại đo thêm điện áp, điện trở như đồng hồ vạn năng).</div></div>
-        <div class="box st" style="margin-top:18px"><span class="lbl">2.2 CẤU TẠO (8 BỘ PHẬN)</span>
+        <div class="box st"><span class="lbl">8 BỘ PHẬN CƠ BẢN</span>
           <div style="display:flex;gap:20px"><ol class="nums" style="flex:1"><li class="st" data-ring="48,20">Hàm kẹp</li><li class="st" data-ring="263,73">Vỏ</li><li class="st" data-ring="45,124">Lẫy mở hàm kẹp</li><li class="st" data-ring="42,170">Thang đo</li></ol><ol class="nums" style="flex:1;counter-reset:n 4"><li class="st" data-ring="263,152">Núm xoay chọn thang đo</li><li class="st" data-ring="262,210">Màn hình hiển thị</li><li class="st" data-ring="263,257">Giắc cắm que đo</li><li class="st" data-ring="263,323">Que đo</li></ol></div></div>
-        <div class="box y st" style="margin-top:18px"><span class="lbl o">ỨNG DỤNG</span><div class="t" style="font-size:31px">Đo dòng tải trên dây nhánh gia đình/xưởng nhỏ, kiểm tra quá tải khi bật nhiều thiết bị mà <u>không cần tháo hay cắt dây</u>.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- 7: Công tơ điện -->
+  <!-- 10: Công tơ điện - chức năng -->
   <section class="slide light">
-    <div class="bar"><small>I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>3. CÔNG TƠ ĐIỆN (1 PHA)</h2></div>
+    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2>3.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
+    <div class="body">
+      <div style="position:absolute;left:0;top:0;width:600px">
+        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:33px">Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của một hộ gia đình hoặc doanh nghiệp. Mạng điện trong nhà dùng loại <b>công tơ điện 1 pha</b>.</div></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Tính điện năng tiêu thụ (<b>kWh</b>) để tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
+      </div>
+      <div class="scene st" id="sc10" data-fx="kwh" style="left:650px;top:30px;width:542px;height:300px"><div style="position:absolute;left:0;right:0;top:16px;text-align:center;color:#ffc400;font-size:40px;letter-spacing:2px">CÔNG TƠ ĐIỆN 1 PHA</div><div class="ro" id="ro10" style="left:30px;right:30px;top:80px;font-size:92px;text-align:center;padding:14px 12px 4px">000.0</div><div style="position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-size:34px">kWh · ĐIỆN NĂNG</div></div>
+    </div>
+  </section>
+
+  <!-- 11: Công tơ điện - cấu tạo -->
+  <section class="slide light">
+    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2>3.2 CẤU TẠO (3 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:560px;height:430px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
       <div style="position:absolute;left:600px;top:0;width:592px">
-        <div class="box st"><span class="lbl">3.1 CHỨC NĂNG</span><div class="t" style="font-size:33px">Đo <b>lượng điện năng tiêu thụ</b> (mạng điện gia đình dùng loại 1 pha).</div></div>
-        <div class="box st" style="margin-top:18px"><span class="lbl">3.2 CẤU TẠO (3 BỘ PHẬN)</span><ol class="nums"><li class="st" data-ring="50,38">Vỏ công tơ điện</li><li class="st" data-ring="268,32">Màn hình hiển thị</li><li class="st" data-ring="266,172">Các cực nối điện</li></ol></div>
-        <div class="box y st" style="margin-top:18px"><span class="lbl o">ỨNG DỤNG</span><div class="t" style="font-size:31px">Tính điện năng tiêu thụ (<b>kWh</b>) để tính tiền điện hàng tháng, theo dõi mức dùng điện của hộ gia đình.</div></div>
+        <div class="box st" style="margin-top:18px"><span class="lbl">3 BỘ PHẬN CƠ BẢN</span><ol class="nums"><li class="st" data-ring="50,38">Vỏ công tơ điện</li><li class="st" data-ring="268,32">Màn hình hiển thị</li><li class="st" data-ring="266,172">Các cực nối điện</li></ol></div>
       </div>
     </div>
   </section>
 
-  <!-- 8: Thực hành - mục tiêu, tiêu chí, chuẩn bị -->
+  <!-- 12: So sánh -->
   <section class="slide light">
-    <div class="bar"><small>II. SỬ DỤNG MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>THỰC HÀNH</h2></div>
-    <div class="body"><div class="three">
-      <div class="box st"><canvas class="ic" data-ic="target"></canvas><h3>1. MỤC TIÊU</h3><div class="t">Đo được một số thông số điện bằng <b>đồng hồ vạn năng</b>, <b>ampe kìm</b>.</div></div>
-      <div class="box g st"><canvas class="ic" data-ic="check"></canvas><h3>2. TIÊU CHÍ</h3><div class="t">Đúng quy trình; đảm bảo <b>an toàn</b>, vệ sinh lao động; nghiêm túc, trách nhiệm.</div></div>
-      <div class="box y st"><canvas class="ic" data-ic="tool"></canvas><h3>3. CHUẨN BỊ</h3><div class="t">Đồng hồ vạn năng, ampe kìm, mạch điện, nguồn <b>220 V</b>; phiếu báo cáo cá nhân.</div></div>
-    </div></div>
-  </section>
-
-  <!-- 9: 3 bước -->
-  <section class="slide light">
-    <div class="bar"><small>II. THỰC HÀNH</small><h2>4. CÁC BƯỚC TIẾN HÀNH (3 BƯỚC)</h2></div>
+    <div class="bar"><small>TỔNG HỢP</small><h2>SO SÁNH NHANH 3 DỤNG CỤ</h2></div>
     <div class="body">
-      <div class="steps3" style="margin-top:60px">
-        <div class="sb st" data-fx="pow"><div class="n">BƯỚC 1</div><p>Chọn <b style="color:var(--blue);font-weight:400">đại lượng đo</b> và <b style="color:var(--blue);font-weight:400">thang đo</b></p></div>
-        <div class="sa st" data-fx="zip">▶</div>
-        <div class="sb st" data-fx="pow"><div class="n">BƯỚC 2</div><p>Tiến hành <b style="color:var(--blue);font-weight:400">đo</b></p></div>
-        <div class="sa st" data-fx="zip">▶</div>
-        <div class="sb st" data-fx="pow"><div class="n">BƯỚC 3</div><p>Đọc <b style="color:var(--blue);font-weight:400">kết quả</b></p></div>
-      </div>
-      <div class="box b st" style="margin-top:56px;text-align:center"><div class="t">Áp dụng cho <b>cả đồng hồ vạn năng và ampe kìm</b>.</div></div>
-    </div>
-  </section>
-
-  <!-- 10: Thao tác đo đồng hồ vạn năng -->
-  <section class="slide light">
-    <div class="bar"><small>5. THỰC HIỆN</small><h2>5.1 SỬ DỤNG ĐỒNG HỒ VẠN NĂNG</h2></div>
-    <div class="body">
-      <div class="pic st" style="left:740px;top:0;width:452px;height:400px"><img src="assets/slide10.jpg" alt="Cắm que đo vào COM và VΩ"></div>
-      <div style="position:absolute;left:0;top:0;width:700px">
-        <div class="box st" data-ring="175,165;325,403,#00e5ff;415,403"><span class="lbl">ĐO ĐIỆN ÁP MỘT CHIỀU (V⎓)</span><div class="t" style="font-size:31px">Thang <b>V⎓</b>; que <em>đen</em> → <b>COM</b> (điện thế thấp), que <em>đỏ</em> → <b>VΩ</b> (điện thế cao).</div></div>
-        <div class="box st" data-ring="190,145;325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">ĐO ĐIỆN ÁP XOAY CHIỀU (V~)</span><div class="t" style="font-size:31px">Thang <b>V~</b>; que đen → <b>COM</b>, que đỏ → <b>VΩ</b> (có thể đổi đầu que).</div></div>
-        <div class="box st" data-ring="160,125;325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">ĐO ĐIỆN TRỞ (Ω)</span><div class="t" style="font-size:31px">Thang <b>Ω</b>; que đen → <b>COM</b>, que đỏ → <b>VΩ</b>.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11: Lưu ý -->
-  <section class="slide light">
-    <div class="bar" style="background:var(--orange)"><small style="color:#fff">5.1 ĐỒNG HỒ VẠN NĂNG</small><h2>⚠ LƯU Ý KHI SỬ DỤNG</h2></div>
-    <div class="body"><div class="warn st show" data-fx="alarm" style="margin-top:6px"><div class="in">
-      <div class="it st">Que <em>đen</em> luôn ở cổng <b style="color:var(--blue);font-weight:400">COM</b>, que <em>đỏ</em> theo thông số đo.</div>
-      <div class="it st">Chưa rõ giá trị thì chọn <b style="color:var(--blue);font-weight:400">thang đo cao nhất</b>.</div>
-      <div class="it st"><b style="color:var(--blue);font-weight:400">Ngắt điện mạch</b> trước khi đo điện trở; không chạm tay vào đầu đo.</div>
-      <div class="it st">Đổi thang đo phải <b style="color:var(--blue);font-weight:400">rút đầu đo</b> khỏi mạch; tắt nguồn khi không dùng.</div>
-    </div></div></div>
-  </section>
-
-  <!-- 12: Ampe kìm cách dùng -->
-  <section class="slide light">
-    <div class="bar"><small>5. THỰC HIỆN · ĐO DÒNG XOAY CHIỀU</small><h2>5.2 SỬ DỤNG AMPE KÌM</h2></div>
-    <div class="body">
-      <div style="position:absolute;left:0;top:0;width:640px">
-        <div class="box st"><span class="lbl">BƯỚC 1</span><div class="t" style="font-size:31px">Chọn đại lượng, thang đo, kiểm tra màn hình.</div></div>
-        <div class="box st" style="margin-top:14px"><span class="lbl">BƯỚC 2</span><div class="t" style="font-size:31px">Bấm <b>lẫy mở hàm</b>, đưa dây dẫn thẳng nằm hẳn vào trong hàm kẹp.</div></div>
-        <div class="scene st" id="sc12" data-fx="clamp" style="left:690px;top:352px;width:502px;height:170px"><div class="wire"></div><canvas class="ic" data-ic="clamp"></canvas><div class="ro" id="ro12">--.- A</div></div>
-        <div class="box st" data-fx="read" style="margin-top:14px"><span class="lbl">BƯỚC 3</span><div class="t" style="font-size:31px">Đọc kết quả trên màn hình.</div></div>
-        <div class="box y st" style="margin-top:14px"><span class="lbl r">LƯU Ý</span><div class="t" style="font-size:29px">Đủ đồ bảo hộ; dây thẳng, nằm gọn trong hàm; <em>KHÔNG kẹp cùng lúc 2 đường dây</em>; tắt nguồn khi xong.</div></div>
-      </div>
-      <div class="pic st" style="left:690px;top:0;width:502px;height:330px;padding:8px"><img src="assets/slide12.png" alt="Kẹp dây bằng ampe kìm"><div style="position:absolute;left:8px;right:8px;top:8px;height:11.5%;background:#fff"></div></div>
-    </div>
-  </section>
-
-  <!-- 13: Ghi chép + so sánh -->
-  <section class="slide light">
-    <div class="bar"><small>6. GHI CHÉP BÁO CÁO</small><h2>SO SÁNH NHANH 3 DỤNG CỤ</h2></div>
-    <div class="body">
-      <div class="box y st" style="padding:8px 22px"><div class="t" style="font-size:32px"><b>Ghi chép:</b> ghi số liệu vào vở/phiếu và đánh giá theo tiêu chí mục 2.</div></div>
-      <table class="cmp" style="margin-top:22px"><tr><th></th><th>CHỨC NĂNG</th><th>CẤU TẠO</th><th>ỨNG DỤNG</th></tr>
+      <table class="cmp" style="margin-top:14px"><tr><th></th><th>CHỨC NĂNG</th><th>CẤU TẠO</th><th>ỨNG DỤNG</th></tr>
         <tr class="st"><td>Đồng hồ vạn năng</td><td>Đo điện áp, dòng điện, điện trở</td><td>7 bộ phận</td><td>Kiểm tra nguồn, linh kiện, mạch điện</td></tr>
         <tr class="st"><td>Ampe kìm</td><td>Đo dòng xoay chiều bằng hàm kẹp</td><td>8 bộ phận</td><td>Kiểm tra dòng tải dây dẫn</td></tr>
         <tr class="st"><td>Công tơ điện</td><td>Đo điện năng tiêu thụ</td><td>3 bộ phận</td><td>Tính điện năng tiêu thụ gia đình</td></tr></table>
     </div>
+  </section>
+
+  <!-- 13: Ứng dụng đời sống -->
+  <section class="slide light">
+    <div class="bar"><small>TỔNG HỢP</small><h2>ỨNG DỤNG TRONG ĐỜI SỐNG</h2></div>
+    <div class="body"><div class="three">
+      <div class="box st"><canvas class="ic" data-ic="meter" style="width:auto;height:96px"></canvas><h3>ĐỒNG HỒ VẠN NĂNG</h3><div class="t" style="font-size:33px">Kiểm tra pin, ắc quy; đo điện áp ổ cắm; đo điện trở linh kiện.</div></div>
+      <div class="box g st"><canvas class="ic" data-ic="clamp" style="width:auto;height:96px"></canvas><h3>AMPE KÌM</h3><div class="t" style="font-size:33px">Kiểm tra dòng tải, quá tải của dây dẫn mà không cần cắt dây.</div></div>
+      <div class="box y st"><canvas class="ic" data-ic="bulb" style="width:auto;height:96px"></canvas><h3>CÔNG TƠ ĐIỆN</h3><div class="t" style="font-size:33px">Tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
+    </div></div>
   </section>
 
   <!-- 14: Minigame -->
@@ -421,14 +415,14 @@
     pow(e) { e.classList.add('pow'); tone(300, .25, 'sawtooth', .04, 900); },
     zip(e) { tone(700, .3, 'square', .035, 200); },
     alarm(e) { e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); alarm(); },
-    clamp(e) { e.classList.add('in'); tone(260, 1.1, 'sawtooth', .03, 520); setTimeout(() => { e.classList.add('snap'); tone(140, .12, 'square', .07); click(); }, 1150); },
-    read(e) { const sc = document.getElementById('sc12'); if (!sc.classList.contains('in')) { sc.classList.add('in'); } count(document.getElementById('ro12'), 18.0, 1, ' A', 1200); }
+    clamp(e) { e.classList.add('in'); tone(260, 1.1, 'sawtooth', .03, 520); setTimeout(() => { e.classList.add('snap'); tone(140, .12, 'square', .07); click(); count(document.getElementById('ro12'), 18.0, 1, ' A', 1200); }, 1150); },
+    kwh(e) { e.classList.add('in'); count(document.getElementById('ro10'), 250.0, 1, '', 2200); }
   };
   function resetFx(s) {
     s.querySelectorAll('.ring').forEach((r) => r.remove()); s.querySelectorAll('.pow').forEach((e) => e.classList.remove('pow')); s.querySelectorAll('.flash').forEach((e) => e.classList.remove('flash'));
-    const l = s.querySelector('#lcd4'); if (l) l.textContent = '0.000 V'; const sc = s.querySelector('#sc12'); if (sc) { sc.classList.remove('in', 'snap'); document.getElementById('ro12').textContent = '--.- A'; }
+    const l = s.querySelector('#lcd4'); if (l) l.textContent = '0.000 V'; const sc = s.querySelector('#sc12'); if (sc) { sc.classList.remove('in', 'snap'); document.getElementById('ro12').textContent = '--.- A'; } const k = s.querySelector('#sc10'); if (k) { k.classList.remove('in'); document.getElementById('ro10').textContent = '000.0'; }
   }
-  function finalFx(s) { const l = s.querySelector('#lcd4'); if (l) l.textContent = '1.631 V'; const sc = s.querySelector('#sc12'); if (sc) { sc.classList.add('in'); document.getElementById('ro12').textContent = '18.0 A'; } s.querySelectorAll('.sb').forEach((e) => e.classList.add('pow')); }
+  function finalFx(s) { const l = s.querySelector('#lcd4'); if (l) l.textContent = '1.631 V'; const sc = s.querySelector('#sc12'); if (sc) { sc.classList.add('in'); document.getElementById('ro12').textContent = '18.0 A'; } const k = s.querySelector('#sc10'); if (k) { k.classList.add('in'); document.getElementById('ro10').textContent = '250.0'; } s.querySelectorAll('.sb').forEach((e) => e.classList.add('pow')); }
   // ----- tiến trình -----
   const prog = document.getElementById('prog'); for (let i = 0; i < N; i++) prog.appendChild(document.createElement('i'));
   function paintProg() { [...prog.children].forEach((e, i) => { e.className = i < idx ? 'd' : i === idx ? 'c' : ''; }); }
@@ -479,7 +473,7 @@
     if (!ready) return;
     const s = slides[idx]; if (idx > 0) { blip(330, .09); show(idx - 1, true); }
   }
-  const TITLES = ['Trang bìa', 'Thành viên nhóm & phân công', 'Mục tiêu & lộ trình', 'Đồng hồ vạn năng: chức năng', 'Đồng hồ vạn năng: cấu tạo', 'Ampe kìm', 'Công tơ điện', 'Thực hành: mục tiêu, tiêu chí', '4. Các bước tiến hành', '5.1 Thao tác đo (vạn năng)', '5.1 Lưu ý vạn năng', '5.2 Sử dụng ampe kìm', '6. So sánh nhanh', 'Minigame: kiểm tra an toàn', 'Tổng kết & cảm ơn'];
+  const TITLES = ['Trang bìa', 'Thành viên nhóm & phân công', 'Mục tiêu & lộ trình', 'Khởi động: Hình 2.1', 'Đồng hồ vạn năng: chức năng', 'Đồng hồ vạn năng: cấu tạo', 'Núm xoay · thang đo · giắc', 'Ampe kìm: chức năng', 'Ampe kìm: cấu tạo', 'Công tơ điện: chức năng', 'Công tơ điện: cấu tạo', 'So sánh nhanh 3 dụng cụ', 'Ứng dụng trong đời sống', 'Minigame: kiểm tra an toàn', 'Tổng kết & cảm ơn'];
   const menu = document.getElementById('menu'), mg = document.getElementById('mg');
   TITLES.forEach((t, i) => { const d = document.createElement('div'); d.className = 'it'; d.innerHTML = '<b>' + (i + 1) + '</b>' + t; d.addEventListener('click', () => { closeMenu(); blip(500, .08); show(i, false); }); mg.appendChild(d); });
   function openMenu() { [...mg.children].forEach((e, i) => e.classList.toggle('cur', i === idx)); menu.classList.add('open'); }
@@ -546,7 +540,8 @@
     const root = document.getElementById('g14'); if (!root) return;
     const G = (window.__g14 = { done: false });
     const tone = (a, b, c, d, e) => window.__tone && window.__tone(a, b, c, d, e);
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const pend = new Set();
+    const sleep = (ms) => new Promise((r, j) => { pend.add(j); setTimeout(() => { pend.delete(j); r(); }, ms); });
     const PAL = { K: '#101828', O: '#ff8a00', S: '#9be7a8', D: '#2b2b2b', W: '#ffffff', R: '#ff3b30', Y: '#ffc400', G: '#c9d3e6', B: '#1f6bff' };
     function face(rows, a, b, eyeRow, m, mood) {
       rows = rows.map((r) => r.split(''));
@@ -569,16 +564,16 @@
     function bulb(cv, on) { const rows = ['...YYYYYY...', '..YYYYYYYY..', '.YYYYWYYYYY.', '.YYYWYYYYYY.', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '....GGGG....', '....KKKK....', '.....KK.....']; cv.width = 12; cv.height = 10; const g = cv.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } })); }
 
     root.innerHTML = '<div class="gt">MINIGAME · KIỂM TRA AN TOÀN</div><div class="gsub" id="gsub">Chọn một nhân vật để thử thách!</div><div id="gsel"></div>' +
-      '<div id="gplay"><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gskip">▸▸</div>';
+      '<div id="gplay"><div id="gx" title="Quay lại chọn nhân vật">✕</div><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gskip">▸▸</div>';
     const $ = (id) => document.getElementById(id), sel = $('gsel'), play = $('gplay'), stage = $('gstage'), dlg = $('gdlg'), chr = $('gchar'), hearts = $('ghearts');
-    const INFO = { volty: ['TÌM LỖI SAI', 'Đồng hồ vạn năng đo sai rồi! Tìm giúp mình 2 lỗi.'], clampy: ['ĐÚNG HAY SAI?', '3 phát biểu về ampe kìm. Ai nói đúng?'], kilo: ['KHÁI NIỆM', 'Công tơ điện và đồng hồ: 3 câu hỏi nhanh.'] };
+    const INFO = { volty: ['TRẮC NGHIỆM', 'Gọi tên các bộ phận của đồng hồ vạn năng: 3 câu.'], clampy: ['ĐÚNG HAY SAI?', '3 phát biểu về ampe kìm. Ai nói đúng?'], kilo: ['KHÁI NIỆM', 'Công tơ điện và ampe kìm: 3 câu hỏi nhanh.'] };
     const status = {};
     Object.keys(CH).forEach((k) => { const d = document.createElement('div'); d.className = 'gc'; d.innerHTML = '<div class="ck">✔</div><canvas></canvas><div class="nm">' + CH[k].name + '</div><div class="tp">' + INFO[k][0] + '</div><div class="ds">' + INFO[k][1] + '</div>'; sel.appendChild(d); drawSpr(d.querySelector('canvas'), k, 'normal'); d.addEventListener('click', () => { if (!status[k] && !busy) run(k); }); status[k] = false; CH[k].card = d; });
 
     let busy = false, tok = 0, cur = 'volty';
     function say(text, wait) {
-      return new Promise((res) => {
-        const my = ++tok; dlg.style.display = 'block'; dlg.classList.remove('wait'); dlg.querySelector('.who').textContent = CH[cur].name; const t = dlg.querySelector('.tx'); let i = 0; t.textContent = '';
+      return new Promise((res, rej) => {
+        pend.add(rej); const my = ++tok; dlg.style.display = 'block'; dlg.classList.remove('wait'); dlg.querySelector('.who').textContent = CH[cur].name; const t = dlg.querySelector('.tx'); let i = 0; t.textContent = '';
         const iv = setInterval(() => {
           if (my !== tok) { clearInterval(iv); return res(); }
           i += 1; t.textContent = text.slice(0, i); if (i % 2 === 0) tone(CH[cur].pitch + (i % 3) * 30, .03, 'square', .02);
@@ -592,50 +587,27 @@
     const bad = () => tone(180, .3, 'sawtooth', .06, 90);
     function setHearts(n) { hearts.textContent = '♥'.repeat(n) + '♡'.repeat(3 - n); }
     function choices(opts, cls) {
-      return new Promise((res) => { stage.innerHTML = stage.dataset.q || ''; const box = document.createElement('div'); box.className = cls || ''; opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'gopt'; b.textContent = o; b.addEventListener('click', () => { [...box.children].forEach((x) => (x.disabled = true)); res({ i, el: b, all: [...box.children] }); }); box.appendChild(b); }); stage.appendChild(box); });
+      return new Promise((res, rej) => { pend.add(rej); stage.innerHTML = stage.dataset.q || ''; const box = document.createElement('div'); box.className = cls || ''; opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'gopt'; b.textContent = o; b.addEventListener('click', () => { [...box.children].forEach((x) => (x.disabled = true)); res({ i, el: b, all: [...box.children] }); }); box.appendChild(b); }); stage.appendChild(box); });
     }
     const question = (html) => { stage.dataset.q = '<div class="gq">' + html + '</div>'; };
 
-    // ----- VOLTY: tìm lỗi sai (bấm vào chỗ sai trên hình) -----
+    // ----- VOLTY: gọi tên bộ phận (trắc nghiệm đơn giản) -----
     async function volty() {
-      let lives = 3, foundD = false, foundJ = false; setHearts(3); hearts.style.display = 'block';
-      await say('Chào! Mình là Volty, đồng hồ vạn năng. Bạn Nam đang đo viên pin 1,5 V (dòng một chiều)...', true);
-      await say('...nhưng mình thấy có 2 chỗ sai! Bấm vào chỗ sai giúp mình nhé. Sai 3 lần là mình hết pin đó!', false);
-      stage.dataset.q = ''; const ang = { 'v~': -90, 'v-': -135 };
-      stage.innerHTML = '<div class="gscene"><svg viewBox="0 0 880 380">' +
-        '<rect x="40" y="6" width="300" height="364" fill="#ff8a00" stroke="#101828" stroke-width="6"/>' +
-        '<rect x="70" y="28" width="240" height="90" fill="#9be7a8" stroke="#101828" stroke-width="6"/><text id="vl" x="296" y="102" text-anchor="end" font-size="80" fill="#101828">0.00</text>' +
-        '<circle cx="190" cy="222" r="60" fill="#2b2b2b" stroke="#101828" stroke-width="6"/><line id="vp" x1="190" y1="222" x2="190" y2="170" stroke="#fff" stroke-width="8" stroke-linecap="square"/>' +
-        '<text x="118" y="168" font-size="34" fill="#101828" text-anchor="middle">V⎓</text><text x="190" y="140" font-size="34" fill="#101828" text-anchor="middle">V~</text><text x="262" y="168" font-size="34" fill="#101828" text-anchor="middle">Ω</text><text x="282" y="232" font-size="34" fill="#101828">A</text>' +
-        '<circle cx="110" cy="318" r="16" fill="#101828"/><circle cx="190" cy="318" r="16" fill="#101828"/><circle cx="270" cy="318" r="16" fill="#101828"/>' +
-        '<text x="110" y="356" font-size="28" fill="#101828" text-anchor="middle">A</text><text x="190" y="356" font-size="28" fill="#101828" text-anchor="middle">COM</text><text x="270" y="356" font-size="28" fill="#101828" text-anchor="middle">VΩ</text>' +
-        '<rect id="vpr" x="178" y="300" width="24" height="36" fill="#ff3b30" stroke="#101828" stroke-width="4"/><rect id="vpb" x="258" y="300" width="24" height="36" fill="#111" stroke="#fff" stroke-width="4"/>' +
-        '<path id="wr" d="M190 300 V282 H420 V170 H620" fill="none" stroke="#ff3b30" stroke-width="8"/><path id="wb" d="M270 300 V270 H400 V230 H620" fill="none" stroke="#e8eefc" stroke-width="8"/>' +
-        '<rect x="620" y="130" width="190" height="130" fill="#25355c" stroke="#fff" stroke-width="6"/><rect x="810" y="170" width="22" height="50" fill="#fff"/><text x="715" y="190" font-size="56" fill="#fff" text-anchor="middle">PIN AA</text><text x="715" y="238" font-size="48" fill="#ffe23a" text-anchor="middle">1,5 V</text>' +
-        '<text x="600" y="156" font-size="40" fill="#ff6b61" text-anchor="end">+</text><text x="600" y="216" font-size="40" fill="#fff" text-anchor="end">−</text>' +
-        '<rect class="hot" id="hd" x="116" y="150" width="148" height="146" rx="6"/><rect class="hot" id="hj" x="80" y="292" width="220" height="70" rx="6"/><rect class="hot" id="hb" x="610" y="120" width="230" height="150" rx="6"/></svg></div>';
-      const vp = $('vp'); const setA = (d) => { const r = (d * Math.PI) / 180; vp.setAttribute('x2', 190 + 52 * Math.cos(r)); vp.setAttribute('y2', 222 + 52 * Math.sin(r)); }; setA(ang['v~']);
-      await new Promise((resolve) => {
-        const hit = async (which) => {
-          if (busyH) return; busyH = true;
-          if (which === 'd' && !foundD) { foundD = true; good(); mood('happy'); setA(ang['v-']); await say('Đúng! Đo pin là dòng MỘT CHIỀU, núm phải ở V⎓ chứ không phải V~.', true); mood('normal'); }
-          else if (which === 'j' && !foundJ) { foundJ = true; good(); mood('happy'); $('vpr').setAttribute('x', 258); $('vpb').setAttribute('x', 178); $('wr').setAttribute('d', 'M270 300 V282 H420 V170 H620'); $('wb').setAttribute('d', 'M190 300 V270 H400 V230 H620'); await say('Chuẩn! Que ĐEN luôn cắm COM, que ĐỎ cắm VΩ. Bạn Nam cắm ngược rồi.', true); mood('normal'); }
-          else if (which === 'b') { lives -= 1; setHearts(lives); bad(); mood('sad'); say('Viên pin vẫn tốt mà, đừng nghi oan! Nhìn lại núm xoay và chỗ cắm que.', false); await sleep(700); mood('normal'); }
-          busyH = false; if ((foundD && foundJ) || lives <= 0) resolve();
-        };
-        let busyH = false; ['d', 'j', 'b'].forEach((k) => $('h' + k).addEventListener('click', () => hit(k)));
-      });
-      if (foundD && foundJ) { $('vl').textContent = '1.52'; tone(1200, .12, 'square', .05); mood('happy'); await say('Giờ đo ra 1,52 V, pin còn tốt! Cảm ơn bạn!', true); }
-      else { mood('sad'); await say('Hết pin rồi... Đáp án: núm phải ở V⎓ và que đen cắm COM, que đỏ cắm VΩ.', true); }
-      // phần thưởng: nạp pin
-      stage.dataset.q = ''; const cells = Math.max(0, lives); stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: NẠP PIN</h3><div class="bat"><i></i><i></i><i></i></div><div class="big" id="vr"></div></div>';
-      const is = stage.querySelectorAll('.bat i'); for (let i = 0; i < cells; i++) { await sleep(450); is[i].classList.add('on'); tone(500 + i * 220, .15, 'square', .05); }
-      $('vr').textContent = cells ? 'PIN ĐÃ NẠP ' + cells + '/3 ⚡' : 'PIN HẾT ĐIỆN... THỬ LẠI LẦN SAU!'; hearts.style.display = 'none'; mood(cells ? 'happy' : 'sad'); await sleep(2600);
+      const Q = [['Bộ phận nào của đồng hồ vạn năng dùng để <b>chọn đại lượng và thang đo</b>?', ['Màn hình hiển thị', 'Núm xoay chọn thang đo', 'Giắc cắm que đo', 'Vỏ đồng hồ'], 1, 'Đúng rồi! Xoay NÚM XOAY để chọn đại lượng cần đo và thang đo.'], ['Trên đồng hồ vạn năng, ký hiệu <b>V~</b> là thang đo gì?', ['Điện áp xoay chiều', 'Điện áp một chiều', 'Điện trở', 'Dòng điện'], 0, 'V~ là thang đo ĐIỆN ÁP XOAY CHIỀU. Còn V⎓ là điện áp một chiều.'], ['Que đo của đồng hồ vạn năng được cắm vào <b>bộ phận nào</b>?', ['Màn hình hiển thị', 'Thang đo', 'Giắc cắm que đo (COM, VΩ)', 'Núm xoay'], 2, 'Que đo cắm vào GIẮC CẮM: que đen vào COM, que đỏ vào VΩ.']];
+      let score = 0; await say('Chào! Mình là Volty, đồng hồ vạn năng. Trả lời 3 câu hỏi về mình nhé, mỗi câu đúng nạp 1 ô pin!', true);
+      for (let i = 0; i < 3; i++) {
+        question('<b>Câu ' + (i + 1) + '/3:</b> ' + Q[i][0]); await say('Câu số ' + (i + 1) + ', bạn chọn đáp án nào?', false);
+        const r = await choices(Q[i][1]); if (r.i === Q[i][2]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][2]].classList.add('ok'); bad(); mood('sad'); }
+        await say(Q[i][3], true); mood('normal');
+      }
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: NẠP PIN</h3><div class="bat"><i></i><i></i><i></i></div><div class="big" id="vr"></div></div>';
+      const is = stage.querySelectorAll('.bat i'); for (let i = 0; i < score; i++) { await sleep(450); is[i].classList.add('on'); tone(500 + i * 220, .15, 'square', .05); }
+      $('vr').textContent = score ? 'PIN ĐÃ NẠP ' + score + '/3 ⚡' : 'PIN HẾT ĐIỆN... THỬ LẠI LẦN SAU!'; mood(score ? 'happy' : 'sad'); await sleep(2600);
     }
 
     // ----- CLAMPY: đúng hay sai -----
     async function clampy() {
-      const Q = [['Ampe kìm đo được <b>dòng điện xoay chiều</b> mà <b>không cần tháo hay cắt dây</b>.', true, 'Đúng! Chỉ cần kẹp dây vào hàm là đo được, rất an toàn.'], ['Khi đo, ta có thể kẹp <b>cùng lúc cả 2 dây</b> (dây pha và dây trung tính) vào hàm kẹp.', false, 'Sai! Chỉ kẹp MỘT dây. Kẹp 2 dây cùng lúc thì dòng triệt tiêu nhau, kết quả sai.'], ['Dây dẫn cần <b>thẳng và nằm gọn trong hàm</b> kẹp khi đo.', true, 'Đúng! Dây thẳng, nằm hẳn trong hàm thì số đo mới chính xác.']];
+      const Q = [['Ampe kìm đo được <b>dòng điện xoay chiều</b> mà <b>không cần tháo hay cắt dây</b>.', true, 'Đúng! Chỉ cần kẹp dây vào hàm là đo được, rất an toàn.'], ['Ampe kìm dùng để đo <b>điện năng tiêu thụ (kWh)</b> của cả gia đình.', false, 'Sai! Đo điện năng tiêu thụ là việc của CÔNG TƠ ĐIỆN. Ampe kìm đo dòng điện.'], ['Ampe kìm có bộ phận <b>hàm kẹp</b> và <b>lẫy mở hàm kẹp</b>.', true, 'Đúng! Hàm kẹp ôm quanh dây, lẫy dùng để mở hàm ra.']];
       let score = 0; await say('Xin chào, mình là Clampy, ampe kìm! Mình có 3 phát biểu, bạn chọn ĐÚNG hay SAI nhé.', true);
       for (let i = 0; i < 3; i++) {
         question('<b>Phát biểu ' + (i + 1) + '/3:</b><br>' + Q[i][0]); await say('Phát biểu số ' + (i + 1) + '... đúng hay sai?', false);
@@ -651,7 +623,7 @@
 
     // ----- KILO: khái niệm -----
     async function kilo() {
-      const Q = [['Công tơ điện dùng để đo <b>đại lượng nào</b>?', ['Điện áp (V)', 'Cường độ dòng điện (A)', 'Điện năng tiêu thụ (kWh)', 'Điện trở (Ω)'], 2, 'Công tơ điện đo ĐIỆN NĂNG tiêu thụ (kWh) để tính tiền điện.'], ['Công tơ điện một pha có <b>mấy bộ phận chính</b>?', ['2 bộ phận', '3 bộ phận: vỏ, màn hình, cực nối điện', '5 bộ phận', '7 bộ phận'], 1, 'Có 3 bộ phận: vỏ, màn hình hiển thị và các cực nối điện.'], ['Chưa biết giá trị cần đo bằng đồng hồ vạn năng thì nên chọn <b>thang đo nào</b>?', ['Thang đo nhỏ nhất', 'Thang đo bất kì', 'Thang đo cao nhất', 'Tắt đồng hồ đi'], 2, 'Chọn thang đo CAO NHẤT trước, rồi hạ dần để tránh hỏng đồng hồ.']];
+      const Q = [['Công tơ điện dùng để đo <b>đại lượng nào</b>?', ['Điện áp (V)', 'Cường độ dòng điện (A)', 'Điện năng tiêu thụ (kWh)', 'Điện trở (Ω)'], 2, 'Công tơ điện đo ĐIỆN NĂNG tiêu thụ (kWh) để tính tiền điện.'], ['Công tơ điện một pha có <b>mấy bộ phận chính</b>?', ['2 bộ phận', '3 bộ phận: vỏ, màn hình, cực nối điện', '5 bộ phận', '7 bộ phận'], 1, 'Có 3 bộ phận: vỏ, màn hình hiển thị và các cực nối điện.'], ['Ampe kìm có mấy <b>bộ phận cơ bản</b>?', ['4 bộ phận', '6 bộ phận', '8 bộ phận', '10 bộ phận'], 2, 'Ampe kìm có 8 bộ phận: hàm kẹp, vỏ, lẫy mở hàm, thang đo, núm xoay, màn hình, giắc cắm, que đo.']];
       let score = 0; await say('Mình là Kilo, công tơ điện. Cuối tháng mình tính tiền điện... nhưng trước hết trả lời 3 câu đã!', true);
       for (let i = 0; i < 3; i++) {
         question('<b>Câu ' + (i + 1) + '/3:</b> ' + Q[i][0]); await say('Câu số ' + (i + 1) + ', bạn chọn đáp án nào?', false);
@@ -665,16 +637,19 @@
       ds.forEach((d, i) => (d.textContent = tgt[i])); $('kt').textContent = 'TIỀN ĐIỆN: ' + pr[0]; good(); mood(score ? 'happy' : 'sad'); await sleep(3000);
     }
 
+    let aborted = false;
+    function abort() { if (!busy) return; aborted = true; const a = [...pend]; pend.clear(); tok++; a.forEach((j) => j('abort')); }
     async function run(k) {
+      aborted = false;
       busy = true; cur = k; sel.style.display = 'none'; $('gsub').style.display = 'none'; play.style.display = 'block'; mood('normal'); stage.innerHTML = ''; stage.dataset.q = ''; hearts.style.display = 'none';
-      try { await ({ volty, clampy, kilo })[k](); } catch (e) { console.error(e); }
-      status[k] = true; CH[k].card.classList.add('done'); dlg.style.display = 'none'; tok++; play.style.display = 'none'; sel.style.display = 'flex'; $('gsub').style.display = 'block'; busy = false;
+      try { await ({ volty, clampy, kilo })[k](); } catch (e) { if (e !== 'abort') console.error(e); }
+      if (!aborted) { status[k] = true; CH[k].card.classList.add('done'); } dlg.style.display = 'none'; tok++; play.style.display = 'none'; sel.style.display = 'flex'; $('gsub').style.display = 'block'; busy = false;
       if (Object.values(status).every(Boolean)) { $('gsub').textContent = 'Hoàn thành cả 3 thử thách!'; $('gcont').style.display = 'block'; tone(523, .12, 'square', .05); setTimeout(() => tone(784, .2, 'square', .05), 120); }
-      else $('gsub').textContent = 'Chọn nhân vật tiếp theo!';
+      else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : 'Chọn nhân vật tiếp theo!';
     }
     function next() { if (G.done) return; G.done = true; window.__slides.show(14, false); }
-    $('gcont').addEventListener('click', next); $('gskip').addEventListener('click', next);
-    addEventListener('keydown', (e) => { if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
+    $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next); $('gskip').addEventListener('click', next);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && play.style.display === 'block') abort(); if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
     G.skip = next;
   } catch (e) { console.error('minigame', e); if (window.__g14) window.__g14.done = true; }
 })();
