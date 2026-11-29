@@ -86,7 +86,7 @@
   body.fb .bar h2 { font-size: 36px; } body.fb .bar small { font-size: 20px; } body.fb .lbl { font-size: 20px; } body.fb .big { font-size: 58px; } body.fb .sub { font-size: 30px; } body.fb .greet { font-size: 26px; }
   body.fb .mc .nm { font-size: 30px; } body.fb .mc .rl { font-size: 20px; } body.fb .fb h3, body.fb .three h3 { font-size: 30px; } body.fb .sb p { font-size: 30px; } body.fb .sb .n { font-size: 30px; } body.fb .warn .it { font-size: 27px; } body.fb .warn .hd { font-size: 30px; }
   body.fb table.cmp { font-size: 22px; } body.fb table.cmp th { font-size: 24px; } body.fb table.cmp td:first-child { font-size: 24px; width: 190px; } body.fb .chip { font-size: 32px; } body.fb #hint { font-size: 15px; } body.fb #menu .it { font-size: 28px; } body.fb #menu .it b { font-size: 28px; }
-  #gear { position: absolute; right: 8px; top: 4px; width: 116px; height: 80px; z-index: 80; background: var(--ink); color: #fff; border: 3px solid #fff; font: 64px/72px 'VT323', monospace; text-align: center; cursor: pointer; }
+  #gear { position: absolute; right: 8px; top: 4px; width: 132px; height: 92px; z-index: 80; background: var(--ink); color: #fff; border: 3px solid #fff; font: 72px/84px 'VT323', monospace; text-align: center; cursor: pointer; }
   #gear:hover { background: var(--orange); }
   #menu { position: absolute; inset: 0; z-index: 90; background: rgba(7,18,43,.95); display: none; padding: 26px 50px; }
   #menu.open { display: block; }
@@ -95,6 +95,9 @@
   #menu .it { background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--blue); padding: 8px 16px; font-size: 36px; line-height: 1.05; cursor: pointer; display: flex; gap: 14px; align-items: center; }
   #menu .it b { font-weight: 400; background: var(--orange); color: #fff; padding: 0 10px; font-size: 36px; border: 3px solid var(--ink); min-width: 64px; text-align: center; }
   #menu .it:hover, #menu .it.cur { background: var(--yellow); }
+  #mset { position: absolute; left: 318px; top: 14px; display: flex; gap: 10px; z-index: 3; } #mset div { background: var(--yellow); color: var(--ink); border: 4px solid #fff; padding: 6px 12px; font-size: 28px; line-height: 1.1; cursor: pointer; white-space: nowrap; text-align: center; } #mset div:hover { background: #fff; } #mset div.off { background: #55607a; color: #cfd8ec; }
+  body.fb #mset div { font-size: 20px; }
+  body.nofx .zap, body.nofx canvas.spark, body.nofx canvas.deco, body.nofx #gchar { animation: none !important; } body.nofx #flash { display: none; }
   #menu .ft { position: absolute; left: 60px; bottom: 10px; color: #9db3de; font-size: 24px; letter-spacing: 1px; }
   #menu .x { position: absolute; right: 50px; top: 20px; width: 60px; height: 60px; background: var(--red); border: 4px solid #fff; color: #fff; font-size: 40px; line-height: 40px; text-align: center; cursor: pointer; }
   /* hình pixel trang trí + giật điện */
@@ -142,7 +145,7 @@
   #gplay { position: absolute; inset: 0; display: none; }
   #gchar { position: absolute; left: 60px; top: 150px; width: 256px; height: 256px; image-rendering: pixelated; animation: bob 1.6s steps(2) infinite; }
   #gstage { position: absolute; left: 350px; top: 96px; width: 880px; height: 380px; }
-  #gx { position: absolute; right: 140px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 40px; text-align: center; cursor: pointer; z-index: 9; } #gx:hover { background: #ff5a4f; }
+  #gx { position: absolute; right: 156px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 40px; text-align: center; cursor: pointer; z-index: 9; } #gx:hover { background: #ff5a4f; }
   #ghearts { position: absolute; left: 60px; top: 100px; font-size: 40px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
   #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 14px 24px; color: #fff; font-size: 36px; line-height: 1.15; display: none; }
   #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 0 12px; color: var(--yellow); font-size: 28px; border: 3px solid #fff; line-height: 1.1; }
@@ -169,7 +172,7 @@
   <!-- 1: Trang bìa -->
   <section class="slide dark" data-dark="1">
     <canvas class="circ"></canvas>
-    <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:44px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:54px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:160px;top:70px;width:72px;height:54px;transform:scaleX(-1);animation-delay:.2s"></canvas>
+    <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:44px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:72px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:160px;top:70px;width:72px;height:72px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:120px"><div class="sub st show">★ CÔNG NGHỆ 9 ★</div></div>
     <div class="center" style="top:176px"><div class="big">BÀI 2:<br>DỤNG CỤ ĐO ĐIỆN CƠ BẢN</div></div>
     <div class="center" style="top:396px"><div class="sub" style="color:#fff;font-size:36px">Mô đun: Lắp đặt mạng điện trong nhà</div></div>
@@ -253,7 +256,8 @@
         <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t">Ampe kìm là dụng cụ đo <b>dòng điện xoay chiều</b>. Một số loại có thêm tính năng giống đồng hồ vạn năng.</div></div>
         <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Đo dòng tải trên dây nhánh gia đình/xưởng nhỏ, kiểm tra quá tải khi bật nhiều thiết bị mà <u>không cần tháo hay cắt dây</u>.</div></div>
       </div>
-      <div class="scene st" id="sc12" data-fx="clamp" style="left:650px;top:30px;width:542px;height:210px"><div class="wire"></div><canvas class="ic" data-ic="clamp"></canvas><div class="ro" id="ro12">--.- A</div></div>
+      <div class="scene st" id="sc12" data-fx="clamp" style="left:650px;top:0;width:542px;height:200px"><div class="wire"></div><canvas class="ic" data-ic="clamp"></canvas><div class="ro" id="ro12">--.- A</div></div>
+      <div class="pic st" style="left:790px;top:226px;width:262px;height:262px"><img src="assets/s8.jpg" alt="Ampe kìm thực tế"></div>
     </div>
   </section>
 
@@ -285,9 +289,10 @@
   <section class="slide light">
     <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2>3.2 CẤU TẠO (3 BỘ PHẬN)</h2></div>
     <div class="body">
-      <div class="pic st" style="left:0;top:0;width:560px;height:430px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
-      <div style="position:absolute;left:600px;top:0;width:592px">
-        <div class="box st" style="margin-top:18px"><span class="lbl">3 BỘ PHẬN CƠ BẢN</span><ol class="nums"><li class="st" data-ring="50,38">Vỏ công tơ điện</li><li class="st" data-ring="268,32">Màn hình hiển thị</li><li class="st" data-ring="266,172">Các cực nối điện</li></ol></div>
+      <div class="pic st" style="left:0;top:-4px;width:330px;height:520px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
+      <div style="position:absolute;left:380px;top:0;width:812px">
+        <div class="box st"><span class="lbl">3 BỘ PHẬN CƠ BẢN</span><ol class="nums" style="font-size:40px"><li class="st" data-ring="255,140">Màn hình hiển thị</li><li class="st" data-ring="24,330">Vỏ</li><li class="st" data-ring="135,632;222,632;310,632;398,632">Các cực nối điện</li></ol></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">GHI NHỚ</span><div class="t" style="font-size:33px">Màn hình hiện số <b>kWh</b>: đó chính là lượng <b>điện năng đã tiêu thụ</b>. Dây điện được nối vào <b>các cực nối điện</b> ở phía dưới.</div></div>
       </div>
     </div>
   </section>
@@ -322,7 +327,7 @@
   <!-- 15: Tổng kết -->
   <section class="slide dark" data-dark="1">
     <canvas class="circ"></canvas>
-    <canvas class="deco ic" data-ic="meter" style="left:34px;top:22px;width:66px;height:99px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:34px;top:22px;width:72px;height:96px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:112px;top:50px;width:60px;height:45px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:118px;top:50px;width:60px;height:45px;transform:scaleX(-1);animation-delay:.2s"></canvas>
+    <canvas class="deco ic" data-ic="meter" style="left:34px;top:22px;width:66px;height:99px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:34px;top:22px;width:72px;height:96px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:112px;top:50px;width:60px;height:60px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:118px;top:50px;width:60px;height:60px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:70px"><div class="sub st show">★ TỔNG KẾT ★</div></div>
     <div class="center st" style="top:130px"><div class="panel" style="display:inline-block;width:1020px;text-align:left"><div class="t" style="font-size:40px;color:#fff;line-height:1.2">Nắm <b style="color:var(--yellow)">cấu tạo – chức năng – ứng dụng</b> của 3 dụng cụ, quy trình <b style="color:var(--yellow)">3 bước</b>, luôn đảm bảo <b style="color:#ff6b61">an toàn điện</b>.</div></div></div>
     <div class="center st" style="top:380px"><div class="big" style="font-size:78px">CẢM ƠN CÔ VÀ CÁC BẠN<br>ĐÃ LẮNG NGHE!</div></div>
@@ -331,7 +336,7 @@
 
   <div id="crtoff"><span id="cotx"></span></div>
   <div id="intro"><div id="imeter"><div id="lcdw"><div class="gh">88.88</div><div id="lcd">0.00</div><div class="un" id="lcdu">V⎓</div></div><div id="idial"></div></div><div id="itx">BẤM ĐỂ BẬT NGUỒN</div></div>
-  <div id="flash"></div><div id="gear" title="Chọn slide (G)">≡</div><div id="menu"><h3>CHỌN SLIDE</h3><div class="x" id="mx">×</div><div class="grid" id="mg"></div><div class="ft">CLICK 1 SLIDE ĐỂ NHẢY TỚI · ESC / G ĐỂ ĐÓNG</div></div><div id="prog"></div>
+  <div id="flash"></div><div id="gear" title="Chọn slide (G)">≡</div><div id="menu"><h3>CHỌN SLIDE</h3><div id="mset"><div id="bSfx"></div><div id="bBg"></div><div id="bFx"></div></div><div class="x" id="mx">×</div><div class="grid" id="mg"></div><div class="ft">CLICK 1 SLIDE ĐỂ NHẢY TỚI · ESC / G ĐỂ ĐÓNG</div></div><div id="prog"></div>
 </div>
 
 <script>
@@ -357,7 +362,94 @@
     tool: ['.......KKK..', '......KK.K..', '.....KK.....', '....KK.KK...', '...KK..KKK..', '..OOO..KKK..', '.OOO........', 'OOO.........', 'OO..........', '............']
   };
   const PAL = { S: '#9be7a8', D: '#2b2b2b', Y: '#ffc400', W: '#ffffff', G: '#19b35a', K: '#101828', B: '#1f6bff', R: '#ff3b30', O: '#ff8a00' };
+  // ----- pixel art chi tiết (vẽ bằng mã, có bóng sáng/tối) -----
+  const ART = (() => {
+    const P = { K: '#101828', O: '#ff8a00', o: '#c25a00', h: '#ffbe5c', Y: '#ffc400', y: '#c28a00', q: '#ffe98a', S: '#9be7a8', s: '#58b872', t: '#dcffe4', W: '#ffffff', G: '#c9d3e6', g: '#8795b3', d: '#2b2f3d', R: '#ff3b30', r: '#b3201a', B: '#1f6bff', b: '#1245b8', c: '#7fb0ff', N: '#ff9aa8', L: '#4a5675' };
+    function ctx(cv, w, h) {
+      cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.clearRect(0, 0, w, h);
+      const f = (c) => { g.fillStyle = P[c] || c; };
+      const px = (x, y, c) => { f(c); g.fillRect(x, y, 1, 1); };
+      const rc = (x, y, a, b, c) => { f(c); g.fillRect(x, y, a, b); };
+      const disc = (cx, cy, r, c) => { f(c); for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.8) g.fillRect(cx + x, cy + y, 1, 1); };
+      const clr = (cx, cy, r) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.8) g.clearRect(cx + x, cy + y, 1, 1); };
+      const box = (x, y, a, b, fill, hi, sh) => { rc(x + 1, y, a - 2, b, 'K'); rc(x, y + 1, a, b - 2, 'K'); rc(x + 1, y + 1, a - 2, b - 2, fill); if (hi) { rc(x + 1, y + 1, a - 2, 1, hi); rc(x + 1, y + 1, 1, b - 2, hi); } if (sh) { rc(x + 1, y + b - 2, a - 2, 1, sh); rc(x + a - 2, y + 2, 1, b - 3, sh); } };
+      const poly = (pts, fill, hi, sh) => {
+        const W = cv.width, H = cv.height, ins = [];
+        for (let y = 0; y < H; y++) { ins[y] = []; for (let x = 0; x < W; x++) { let c = false; const X = x + .5, Y = y + .5; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if ((a[1] > Y) !== (b[1] > Y) && X < ((b[0] - a[0]) * (Y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } ins[y][x] = c; } }
+        const at = (x, y) => y >= 0 && y < H && x >= 0 && x < W && ins[y][x];
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!ins[y][x] && (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) px(x, y, 'K');
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (ins[y][x]) px(x, y, !at(x - 1, y) || !at(x, y - 1) ? hi : !at(x + 1, y) || !at(x, y + 1) ? sh : fill);
+      };
+      return { g, px, rc, disc, clr, box, poly };
+    }
+    function face(u, x0, y0, w, h, mood) {
+      u.rc(x0, y0, w, h, 'S'); u.rc(x0, y0 + h - 1, w, 1, 's'); u.rc(x0, y0, w, 1, 't');
+      const e1 = x0 + 3, e2 = x0 + w - 5, ey = y0 + 2, cx = x0 + (w >> 1);
+      [e1, e2].forEach((ex) => {
+        if (mood === 'happy') { u.px(ex, ey + 1, 'K'); u.px(ex + 1, ey, 'K'); u.px(ex + 2, ey + 1, 'K'); } else { u.rc(ex, ey, 2, 3, 'K'); u.px(ex, ey, 't'); }
+      });
+      if (mood === 'happy') { u.px(x0 + 1, ey + 3, 'N'); u.px(x0 + w - 2, ey + 3, 'N'); u.px(cx - 3, ey + 4, 'K'); u.px(cx + 2, ey + 4, 'K'); u.rc(cx - 2, ey + 5, 4, 1, 'K'); }
+      else if (mood === 'sad') { u.px(e1, ey + 3, 'c'); u.px(e1, ey + 4, 'c'); u.rc(cx - 2, ey + 4, 4, 1, 'K'); u.px(cx - 3, ey + 5, 'K'); u.px(cx + 2, ey + 5, 'K'); }
+      else u.rc(cx - 2, ey + 5, 4, 1, 'K');
+    }
+    const icon = {
+      meter(cv) {
+        const u = ctx(cv, 24, 32); u.box(1, 0, 22, 32, 'O', 'h', 'o'); u.rc(3, 2, 18, 9, 'K'); u.rc(4, 3, 16, 7, 'S'); u.rc(4, 3, 16, 1, 't');
+        [5, 11, 15].forEach((x) => { u.rc(x, 4, 3, 5, 'K'); u.rc(x + 1, 5, 1, 3, 'S'); }); u.px(9, 8, 'K');
+        u.disc(12, 18, 6, 'K'); u.disc(12, 18, 5, 'L'); u.disc(12, 18, 3, 'd'); u.rc(12, 14, 1, 4, 'W'); u.px(4, 14, 'R'); u.px(19, 14, 'B'); u.px(4, 22, 'Y'); u.px(19, 22, 'W');
+        u.rc(4, 27, 3, 2, 'K'); u.rc(10, 27, 3, 2, 'K'); u.rc(16, 27, 3, 2, 'K'); u.px(17, 27, 'R');
+      },
+      clamp(cv) {
+        const u = ctx(cv, 24, 32); u.disc(12, 8, 8, 'K'); u.disc(12, 8, 7, 'Y'); u.rc(6, 3, 3, 1, 'q'); u.px(5, 5, 'q'); u.rc(17, 10, 1, 4, 'y'); u.disc(12, 8, 4, 'K'); u.clr(12, 8, 3); u.rc(11, 11, 3, 3, 'K'); u.clr(12, 8, 3);
+        u.box(4, 13, 16, 19, 'Y', 'q', 'y'); u.rc(6, 16, 12, 7, 'K'); u.rc(7, 17, 10, 5, 'S'); u.rc(7, 17, 10, 1, 't');
+        [8, 11, 14].forEach((x) => { u.rc(x, 18, 2, 3, 'K'); u.px(x, 18, 'S'); }); u.px(16, 20, 'K');
+        u.disc(12, 27, 3, 'b'); u.disc(12, 27, 2, 'B'); u.px(12, 25, 'W'); u.box(20, 13, 3, 7, 'R', 'N', 'r');
+      },
+      bulb(cv) {
+        const u = ctx(cv, 32, 32); u.disc(16, 13, 11, 'K'); u.disc(16, 13, 10, 'Y'); u.disc(16, 13, 7, 'q'); u.disc(16, 13, 4, 'W'); u.rc(8, 7, 3, 1, 'W'); u.rc(7, 8, 1, 3, 'W'); u.rc(22, 17, 1, 4, 'y'); u.rc(19, 21, 3, 1, 'y');
+        [[13, 15], [14, 14], [15, 15], [16, 14], [17, 15], [18, 14], [19, 15]].forEach((p) => u.px(p[0], p[1], 'o')); u.rc(13, 16, 1, 5, 'K'); u.rc(19, 16, 1, 5, 'K');
+        u.box(10, 22, 12, 8, 'G', 'W', 'g'); u.rc(11, 25, 10, 1, 'g'); u.rc(11, 27, 10, 1, 'g'); u.rc(13, 30, 6, 2, 'K');
+      },
+      bolt(cv) { const u = ctx(cv, 32, 32); u.poly([[19, 1], [6, 17], [14, 17], [10, 31], [26, 12], [18, 12], [24, 1]], 'Y', 'q', 'y'); },
+      chip(cv) {
+        const u = ctx(cv, 32, 32); for (let i = 0; i < 5; i++) { const a = 7 + i * 4; u.rc(a, 2, 2, 5, 'G'); u.rc(a, 25, 2, 5, 'G'); u.rc(2, a, 5, 2, 'G'); u.rc(25, a, 5, 2, 'G'); u.rc(a, 2, 2, 1, 'W'); u.rc(a + 1, 6, 1, 1, 'g'); }
+        u.box(6, 6, 20, 20, 'd', 'L', 'K'); u.rc(9, 9, 14, 14, 'L'); u.rc(9, 9, 14, 1, 'c'); u.rc(12, 13, 8, 1, 'c'); u.rc(12, 16, 8, 1, 'c'); u.rc(12, 19, 5, 1, 'c'); u.disc(11, 11, 1, 'W');
+      },
+      plug(cv) {
+        const u = ctx(cv, 32, 32); [10, 19].forEach((x) => { u.rc(x - 1, 1, 5, 11, 'K'); u.rc(x, 1, 3, 10, 'G'); u.rc(x, 1, 1, 10, 'W'); u.rc(x + 2, 2, 1, 9, 'g'); });
+        u.box(6, 10, 20, 13, 'R', 'N', 'r'); u.rc(8, 13, 6, 1, 'N'); u.box(9, 22, 14, 5, 'r', 'R', 'K'); u.rc(13, 27, 6, 5, 'K'); u.rc(14, 27, 4, 5, 'L'); u.rc(14, 27, 1, 5, 'c');
+      },
+      gear(cv) {
+        const u = ctx(cv, 32, 32), cx = 15.5, cy = 15.5, N = 8, M = [];
+        for (let y = 0; y < 32; y++) { M[y] = []; for (let x = 0; x < 32; x++) { const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy); let v = r <= 10.2; if (!v && r <= 14.2) { const t = ((Math.atan2(dy, dx) / (Math.PI * 2) + 1) * N) % 1; v = t > .2 && t < .8; } M[y][x] = v; } }
+        const at = (x, y) => y >= 0 && y < 32 && x >= 0 && x < 32 && M[y][x];
+        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+          if (M[y][x]) { const s = x - cx + (y - cy), r = Math.hypot(x - cx, y - cy); u.px(x, y, r < 6 ? 'K' : r < 7.5 ? 'L' : s < -9 ? 'W' : s > 9 ? 'g' : 'G'); }
+          else if (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1)) u.px(x, y, 'K');
+        }
+        u.disc(16, 16, 3, 'K'); u.clr(16, 16, 2);
+      }
+    };
+    const spr = (cv, key, mood) => {
+      const u = ctx(cv, 32, 32); mood = mood || 'normal';
+      if (key === 'volty') {
+        u.box(4, 1, 24, 30, 'O', 'h', 'o'); u.rc(7, 3, 18, 13, 'K'); face(u, 8, 4, 16, 11, mood);
+        u.disc(16, 22, 6, 'K'); u.disc(16, 22, 5, 'L'); u.disc(16, 22, 3, 'd'); u.rc(16, 18, 1, 4, 'W'); u.px(8, 19, 'R'); u.px(24, 19, 'B'); u.px(8, 25, 'Y'); u.px(24, 25, 'W');
+        u.rc(8, 28, 3, 2, 'K'); u.rc(15, 28, 3, 2, 'K'); u.rc(22, 28, 3, 2, 'K'); u.px(23, 28, 'R');
+      } else if (key === 'clampy') {
+        u.disc(16, 9, 9, 'K'); u.disc(16, 9, 8, 'Y'); u.rc(9, 3, 4, 1, 'q'); u.px(8, 5, 'q'); u.px(7, 7, 'q'); u.rc(23, 11, 1, 4, 'y'); u.disc(16, 9, 5, 'K'); u.clr(16, 9, 4); u.rc(15, 12, 3, 3, 'K'); u.clr(16, 9, 4);
+        u.box(6, 14, 20, 17, 'Y', 'q', 'y'); u.rc(9, 17, 14, 11, 'K'); face(u, 10, 18, 12, 9, mood); u.rc(11, 29, 3, 1, 'B'); u.rc(18, 29, 3, 1, 'R'); u.box(26, 14, 4, 8, 'R', 'N', 'r');
+      } else {
+        u.box(3, 1, 26, 30, 'G', 'W', 'g'); u.px(5, 3, 'g'); u.px(26, 3, 'g'); u.rc(7, 4, 18, 13, 'K'); face(u, 8, 5, 16, 11, mood);
+        u.rc(7, 19, 18, 5, 'W'); u.rc(8, 20, 7, 1, 'g'); u.rc(8, 22, 10, 1, 'g'); u.rc(20, 20, 4, 3, 'O'); u.rc(6, 25, 20, 5, 'd');
+        [9, 14, 19, 24].forEach((x) => { u.rc(x - 1, 26, 3, 3, 'Y'); u.px(x, 27, 'y'); });
+      }
+    };
+    return { icon, spr };
+  })();
+  window.__art = ART;
   function drawIcon(cv, name) {
+    if (ART.icon[name]) return ART.icon[name](cv);
     const rows = ICON[name], w = Math.max(...rows.map((r) => r.length)), h = rows.length; cv.width = w; cv.height = h;
     const g = cv.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } }));
   }
@@ -391,13 +483,15 @@
 
 
   // ----- âm thanh tổng hợp (không cần tải file) -----
-  let hum = null, muted = false;
+  let hum = null, muted = false, vSfx = 1, vBg = 1, fxOn = true;
+  try { const q = JSON.parse(localStorage.getItem('cn9set') || '{}'); if (q.s !== undefined) vSfx = q.s; if (q.b !== undefined) vBg = q.b; if (q.f !== undefined) fxOn = q.f; } catch (e) {}
+  document.body.classList.toggle('nofx', !fxOn);
   function A() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch (e) { return null; } }
-  function tone(f, d, type, vol, f2) { if (muted) return; const c = A(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, c.currentTime); if (f2) o.frequency.exponentialRampToValueAtTime(f2, c.currentTime + d); g.gain.setValueAtTime(vol || 0.04, c.currentTime); g.gain.exponentialRampToValueAtTime(0.0005, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d + 0.02); }
+  function tone(f, d, type, vol, f2) { if (muted || vSfx <= 0) return; vol = (vol || 0.04) * vSfx; const c = A(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, c.currentTime); if (f2) o.frequency.exponentialRampToValueAtTime(f2, c.currentTime + d); g.gain.setValueAtTime(vol || 0.04, c.currentTime); g.gain.exponentialRampToValueAtTime(0.0005, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d + 0.02); }
   const beep = () => tone(1800, .07, 'square', .03);
   window.__tone = tone; window.__beep = beep;
-  const click = () => { if (muted) return; const c = A(); if (!c) return; const n = c.sampleRate * .05, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const sr = c.createBufferSource(), g = c.createGain(); g.gain.value = .12; sr.buffer = b; sr.connect(g); g.connect(c.destination); sr.start(); };
-  function humOn() { if (hum || muted) return; const c = A(); if (!c) return; const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 50; o2.type = 'square'; o2.frequency.value = 100.7; f.type = 'lowpass'; f.frequency.value = 240; g.gain.value = 0.014; o.connect(f); o2.connect(f); f.connect(g); g.connect(c.destination); o.start(); o2.start(); hum = { o, o2, g }; }
+  const click = () => { if (muted || vSfx <= 0) return; const c = A(); if (!c) return; const n = c.sampleRate * .05, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const sr = c.createBufferSource(), g = c.createGain(); g.gain.value = .12 * vSfx; sr.buffer = b; sr.connect(g); g.connect(c.destination); sr.start(); };
+  function humOn() { if (hum || muted || vBg <= 0) return; const c = A(); if (!c) return; const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 50; o2.type = 'square'; o2.frequency.value = 100.7; f.type = 'lowpass'; f.frequency.value = 240; g.gain.value = 0.014 * vBg; o.connect(f); o2.connect(f); f.connect(g); g.connect(c.destination); o.start(); o2.start(); hum = { o, o2, g }; }
   function humOff() { if (!hum) return; try { hum.g.gain.value = 0; hum.o.stop(); hum.o2.stop(); } catch (e) {} hum = null; }
   const alarm = () => { for (let i = 0; i < 4; i++) setTimeout(() => tone(i % 2 ? 620 : 880, .16, 'square', .05), i * 190); };
   const count = (el, to, dec, suf, ms, done) => { const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / ms); el.textContent = (to * (k < 1 ? k * (0.85 + Math.random() * .3) : 1)).toFixed(dec) + suf; if (k < 1) { if (Math.random() < .35) beep(); requestAnimationFrame(f); } else { beep(); done && done(); } })(t0); };
@@ -495,9 +589,9 @@
     else if (k === 'Home') show(0, false); else if (k === 'End') show(N - 1, true);
   });
   // ----- giật điện: thỉnh thoảng một dòng chữ rung + tách màu, màn hình nháy nhẹ -----
-  function zzt() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.sampleRate * 0.16, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (i % 40 < 20 ? 1 : 0.3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.05; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start(); } catch (e) {} }
+  function zzt() { if (vSfx <= 0) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.sampleRate * 0.16, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (i % 40 < 20 ? 1 : 0.3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.05 * vSfx; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start(); } catch (e) {} }
   function zap() {
-    const s = slides[idx]; if (!menu.classList.contains('open')) {
+    const s = slides[idx]; if (fxOn && !menu.classList.contains('open')) {
       const c = [...s.querySelectorAll('.bar h2, .big, .sub, .t b, .lbl, .sb p, .mc .nm, .three h3, .fb h3')].filter((e) => e.offsetParent && getComputedStyle(e).opacity > 0.5 && (!e.closest('.st') || e.closest('.st').classList.contains('show')));
       const e = c[Math.floor(Math.random() * c.length)];
       if (e) { e.classList.remove('zap'); void e.offsetWidth; e.classList.add('zap'); setTimeout(() => e.classList.remove('zap'), 400); zzt(); const f = document.getElementById('flash'); f.style.opacity = .35; setTimeout(() => { f.style.opacity = 0; }, 70); setTimeout(() => { f.style.opacity = .2; }, 140); setTimeout(() => { f.style.opacity = 0; }, 190); }
@@ -505,6 +599,18 @@
     setTimeout(zap, 2500 + Math.random() * 4500);
   }
   setTimeout(zap, 3500);
+  // ----- nút cài đặt trong menu -----
+  const LV = [1, .5, 0], pc = (v) => (v <= 0 ? 'TẮT' : Math.round(v * 100) + '%');
+  function saveSet() { try { localStorage.setItem('cn9set', JSON.stringify({ s: vSfx, b: vBg, f: fxOn })); } catch (e) {} }
+  function paintSet() {
+    const a = document.getElementById('bSfx'), b = document.getElementById('bBg'), c = document.getElementById('bFx');
+    a.textContent = 'ÂM THANH: ' + pc(vSfx); a.classList.toggle('off', vSfx <= 0); b.textContent = 'NHẠC NỀN: ' + pc(vBg); b.classList.toggle('off', vBg <= 0); c.textContent = 'GIẬT/NHIỄU: ' + (fxOn ? 'BẬT' : 'TẮT'); c.classList.toggle('off', !fxOn);
+  }
+  const nxt = (v) => LV[(LV.findIndex((x) => x === v) + 1) % LV.length];
+  document.getElementById('bSfx').addEventListener('click', () => { vSfx = nxt(vSfx); paintSet(); saveSet(); tone(880, .1, 'square', .05); });
+  document.getElementById('bBg').addEventListener('click', () => { vBg = nxt(vBg); if (vBg <= 0) humOff(); else if (hum) hum.g.gain.value = 0.014 * vBg; else if (ready && !offState) humOn(); paintSet(); saveSet(); tone(660, .1, 'square', .05); });
+  document.getElementById('bFx').addEventListener('click', () => { fxOn = !fxOn; document.body.classList.toggle('nofx', !fxOn); paintSet(); saveSet(); tone(500, .1, 'square', .05); });
+  paintSet();
 
   // ----- mở đầu: bật nguồn đồng hồ -----
   let ready = false, introGo = false, offState = false;
@@ -558,10 +664,11 @@
       kilo: { name: 'KILO', pitch: 360, a: 5, b: 10, e: 4, m: 5, rows: ['..KKKKKKKKKKKK..', '.KGGGGGGGGGGGGK.', '.KGWWWWWWWWWWGK.', '.KGWKKKKKKKKWGK.', '.KGWKSSSSSSKWGK.', '.KGWKSSSSSSKWGK.', '.KGWKSSSSSSKWGK.', '.KGWKKKKKKKKWGK.', '.KGWWBWWWWOOWGK.', '.KGWWWWWWWOOWGK.', '.KGGGGGGGGGGGGK.', '..KKKKKKKKKKKK..', '..KDDDDDDDDDDK..', '..KDYDDYDDYDDK..', '..KDDDDDDDDDDK..', '..KKKKKKKKKKKK..'] }
     };
     function drawSpr(cv, key, mood) {
+      if (window.__art) return window.__art.spr(cv, key, mood);
       const c = CH[key], rows = face(c.rows, c.a, c.b, c.e, c.m, mood || 'normal'); cv.width = rows[0].length; cv.height = rows.length;
       const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } }));
     }
-    function bulb(cv, on) { const rows = ['...YYYYYY...', '..YYYYYYYY..', '.YYYYWYYYYY.', '.YYYWYYYYYY.', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '....GGGG....', '....KKKK....', '.....KK.....']; cv.width = 12; cv.height = 10; const g = cv.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } })); }
+    function bulb(cv, on) { if (window.__art) return window.__art.icon.bulb(cv); const rows = ['...YYYYYY...', '..YYYYYYYY..', '.YYYYWYYYYY.', '.YYYWYYYYYY.', '.YYYYYYYYYY.', '..YYYYYYYY..', '...YYYYYY...', '....GGGG....', '....KKKK....', '.....KK.....']; cv.width = 12; cv.height = 10; const g = cv.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } })); }
 
     root.innerHTML = '<div class="gt">MINIGAME · KIỂM TRA AN TOÀN</div><div class="gsub" id="gsub">Chọn một nhân vật để thử thách!</div><div id="gsel"></div>' +
       '<div id="gplay"><div id="gx" title="Quay lại chọn nhân vật">✕</div><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gnav"><div id="gback" title="Lùi 1 slide">◀</div><div id="greset" title="Làm lại minigame">⟲</div><div id="gfwd" title="Tiến lên slide sau">▶</div></div>';
