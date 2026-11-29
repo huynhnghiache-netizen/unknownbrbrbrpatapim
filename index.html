@@ -12,6 +12,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
   body { font-family: 'VT323', 'DejaVu Sans Mono', 'Courier New', monospace; color: var(--ink); -webkit-user-select: none; user-select: none; }
+  #wrap { background: var(--paper); } body.isdark #wrap { background: #07122b; }
   #wrap { position: fixed; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
   .slide { position: absolute; inset: 0; display: none; overflow: hidden; background: var(--paper); }
   .slide.on { display: block; }
@@ -25,6 +26,7 @@
   /* thanh tiêu đề slide sáng */
   .bar { position: absolute; left: 40px; right: 236px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px 24px; display: flex; flex-direction: column; justify-content: center; }
   .bar small { font-size: 26px; color: var(--yellow); letter-spacing: 1px; line-height: 1; }
+  .d { font-style: italic; } .rm { font-weight: 700; }
   .bar h2 { font-weight: 400; font-size: 50px; line-height: 1; letter-spacing: 1px; }
   .body { position: absolute; left: 40px; right: 40px; top: 142px; bottom: 54px; }
 
@@ -193,6 +195,7 @@
     <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:234px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:72px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:350px;top:70px;width:72px;height:72px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:120px"><div class="sub st show">★ CÔNG NGHỆ 9 ★</div></div>
     <div class="center" style="top:176px"><div class="big">BÀI 2:<br>DỤNG CỤ ĐO ĐIỆN CƠ BẢN</div></div>
+    <div class="center" style="top:322px"><div class="sub" style="color:#ffc400;font-size:44px;letter-spacing:2px">Nguyễn Thị Mai Tiên</div></div>
     <div class="center" style="top:396px"><div class="sub" style="color:#fff;font-size:36px">Mô đun: Lắp đặt mạng điện trong nhà</div></div>
     <div class="center st" style="top:470px"><div class="panel greet" id="greet" style="display:inline-block;width:1000px" data-text="Xin chào cô giáo và các bạn. Hôm nay nhóm trình bày về dụng cụ đo điện cơ bản, ứng dụng thực tế và cách sử dụng an toàn."></div></div>
   </section>
@@ -208,13 +211,13 @@
     <div class="bar"><small>MỤC TIÊU &amp; LỘ TRÌNH</small><h2>BÀI HỌC HÔM NAY</h2></div>
     <div class="body">
       <div class="box y st" style="margin-top:4px"><span class="lbl o">MỤC TIÊU</span><div class="t">Nhận biết <b>chức năng, cấu tạo</b> và <b>ứng dụng</b> của một số <u>dụng cụ đo điện cơ bản</u>.</div></div>
-      <div class="st" style="margin-top:26px"><span class="lbl">I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</span></div>
+      <div class="st" style="margin-top:26px"><span class="lbl rm">I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</span></div>
       <div class="flow" style="margin-top:6px">
-        <div class="box b fb st" style="width:340px"><h3>1. ĐỒNG HỒ VẠN NĂNG</h3><p>Chức năng · Cấu tạo (7 bộ phận)</p></div>
+        <div class="box b fb st" style="width:340px"><h3>1. ĐỒNG HỒ VẠN NĂNG</h3><p><i>1.1 Chức năng<br>1.2 Cấu tạo (7 bộ phận)</i></p></div>
         <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box g fb st" style="width:340px"><h3>2. AMPE KÌM</h3><p>Chức năng · Cấu tạo (8 bộ phận)</p></div>
+        <div class="box g fb st" style="width:340px"><h3>2. AMPE KÌM</h3><p><i>2.1 Chức năng<br>2.2 Cấu tạo (8 bộ phận)</i></p></div>
         <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box y fb st" style="width:340px"><h3>3. CÔNG TƠ ĐIỆN</h3><p>Chức năng · Cấu tạo (3 bộ phận)</p></div>
+        <div class="box y fb st" style="width:340px"><h3>3. CÔNG TƠ ĐIỆN</h3><p><i>3.1 Chức năng<br>3.2 Cấu tạo (3 bộ phận)</i></p></div>
       </div>
     </div>
   </section>
@@ -233,10 +236,10 @@
 
   <!-- 5: Đồng hồ vạn năng - chức năng -->
   <section class="slide light">
-    <div class="bar"><small>I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>1. ĐỒNG HỒ VẠN NĂNG</h2></div>
+    <div class="bar"><small><span class="rm">I.</span> MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>1. ĐỒNG HỒ VẠN NĂNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:580px">
-        <div class="box st"><span class="lbl">1.1 CHỨC NĂNG</span><div class="t">Đo thông số điện <b>một chiều (DC)</b> hoặc <b>xoay chiều (AC)</b>: cường độ dòng điện, hiệu điện thế, điện trở.</div>
+        <div class="box st"><span class="lbl d">1.1 CHỨC NĂNG</span><div class="t">Đo thông số điện <b>một chiều (DC)</b> hoặc <b>xoay chiều (AC)</b>: cường độ dòng điện, điện áp, điện trở.</div>
           <div class="chips"><div class="chip bl">V⎓</div><div class="chip bl">V~</div><div class="chip">A</div><div class="chip">Ω</div></div></div>
         <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Kiểm tra pin/ắc quy · đo điện áp ổ cắm, nguồn · kiểm tra thông mạch, đứt dây · đo điện trở linh kiện khi sửa chữa.</div></div>
       </div>
@@ -246,7 +249,7 @@
 
   <!-- 6: Đồng hồ vạn năng - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small>1. ĐỒNG HỒ VẠN NĂNG</small><h2>1.2 CẤU TẠO (7 BỘ PHẬN CƠ BẢN)</h2></div>
+    <div class="bar"><small>1. ĐỒNG HỒ VẠN NĂNG</small><h2 class="d">1.2 CẤU TẠO (7 BỘ PHẬN CƠ BẢN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:560px;height:480px"><img src="assets/s5.jpg" alt="Cấu tạo đồng hồ vạn năng"></div>
       <div class="box st" style="position:absolute;left:600px;top:0;width:592px"><ol class="nums"><li class="st" data-ring="97,42">Nút nguồn</li><li class="st" data-ring="437,33">Màn hình hiển thị</li><li class="st" data-ring="437,90">Vỏ</li><li class="st" data-ring="437,130">Các thang đo</li><li class="st" data-ring="437,198">Núm xoay chọn thang đo</li><li class="st" data-ring="437,243">Giắc cắm que đo</li><li class="st" data-ring="437,284">Que đo</li></ol></div>
@@ -268,7 +271,7 @@
 
   <!-- 8: Ampe kìm - chức năng -->
   <section class="slide light">
-    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2>2.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
+    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2 class="d">2.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
         <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t">Ampe kìm là dụng cụ đo <b>dòng điện xoay chiều</b>. Một số loại có thêm tính năng giống đồng hồ vạn năng.</div></div>
@@ -281,7 +284,7 @@
 
   <!-- 9: Ampe kìm - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2>2.2 CẤU TẠO (8 BỘ PHẬN)</h2></div>
+    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2 class="d">2.2 CẤU TẠO (8 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:370px;height:482px"><img src="assets/s6.jpg" alt="Cấu tạo ampe kìm"></div>
       <div style="position:absolute;left:410px;top:0;width:782px">
@@ -293,7 +296,7 @@
 
   <!-- 10: Công tơ điện - chức năng -->
   <section class="slide light">
-    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2>3.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
+    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2 class="d">3.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
         <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:33px">Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của một hộ gia đình hoặc doanh nghiệp. Mạng điện trong nhà dùng loại <b>công tơ điện 1 pha</b>.</div></div>
@@ -305,7 +308,7 @@
 
   <!-- 11: Công tơ điện - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2>3.2 CẤU TẠO (3 BỘ PHẬN)</h2></div>
+    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2 class="d">3.2 CẤU TẠO (3 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:-4px;width:330px;height:520px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
       <div style="position:absolute;left:380px;top:0;width:812px">
