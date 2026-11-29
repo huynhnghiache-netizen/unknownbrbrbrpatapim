@@ -538,7 +538,7 @@
 (function () {
   try {
     const root = document.getElementById('g14'); if (!root) return;
-    const G = (window.__g14 = { done: false });
+    const G = (window.__g14 = { fail: false, chk: () => false, get done() { return this.fail || this.chk(); } });
     const tone = (a, b, c, d, e) => window.__tone && window.__tone(a, b, c, d, e);
     const pend = new Set();
     const sleep = (ms) => new Promise((r, j) => { pend.add(j); setTimeout(() => { pend.delete(j); r(); }, ms); });
@@ -570,6 +570,7 @@
     const status = {};
     Object.keys(CH).forEach((k) => { const d = document.createElement('div'); d.className = 'gc'; d.innerHTML = '<div class="ck">✔</div><canvas></canvas><div class="nm">' + CH[k].name + '</div><div class="tp">' + INFO[k][0] + '</div><div class="ds">' + INFO[k][1] + '</div>'; sel.appendChild(d); drawSpr(d.querySelector('canvas'), k, 'normal'); d.addEventListener('click', () => { if (!status[k] && !busy) run(k); }); status[k] = false; CH[k].card = d; });
 
+    G.chk = () => Object.values(status).every(Boolean);
     let busy = false, tok = 0, cur = 'volty';
     function say(text, wait) {
       return new Promise((res, rej) => {
@@ -647,14 +648,14 @@
       if (Object.values(status).every(Boolean)) { $('gsub').textContent = 'Hoàn thành cả 3 thử thách!'; $('gcont').style.display = 'block'; tone(523, .12, 'square', .05); setTimeout(() => tone(784, .2, 'square', .05), 120); }
       else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : 'Chọn nhân vật tiếp theo!';
     }
-    function next() { if (G.done) return; G.done = true; window.__slides.show(14, false); }
+    function next() { window.__slides.show(14, false); }
     $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next);
     $('gback').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); window.__slides.show(12, true); });
-    $('gfwd').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); G.done = true; window.__slides.show(14, false); });
+    $('gfwd').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); window.__slides.show(14, false); });
     $('greset').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); setTimeout(() => { Object.keys(status).forEach((k) => { status[k] = false; CH[k].card.classList.remove('done'); }); $('gcont').style.display = 'none'; $('gsub').textContent = 'Chọn một nhân vật để thử thách!'; }, 80); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && play.style.display === 'block') abort(); if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
     G.skip = next;
-  } catch (e) { console.error('minigame', e); if (window.__g14) window.__g14.done = true; }
+  } catch (e) { console.error('minigame', e); if (window.__g14) window.__g14.fail = true; }
 })();
 </script>
 </body>
