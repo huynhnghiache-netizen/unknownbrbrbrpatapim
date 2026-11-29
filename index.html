@@ -26,7 +26,15 @@
   /* thanh tiêu đề slide sáng */
   .bar { position: absolute; left: 40px; right: 96px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 10px 24px; display: flex; flex-direction: column; justify-content: center; }
   .bar small { font-size: 20px; color: var(--yellow); letter-spacing: 1px; line-height: 1.15; font-weight: 400; }
-  .d { font-style: italic; font-weight: 400; } .rm { font-weight: 700; font-style: normal; } .stnd { font-weight: 400; font-style: normal; }
+  /* Khi có đề mục La Mã, đặt nó ở cấp nổi bật nhất; số mục 1./2. bên dưới nhỏ hơn. */
+  .bar:has(small .rm) { min-height: 108px; padding-top: 8px; padding-bottom: 8px; }
+  .bar small .rm { display: inline-block; font-size: 32px; line-height: 1.02; font-weight: 700; font-style: normal; }
+  .bar:has(small .rm) h2 { font-size: 27px; line-height: 1.08; }
+  .d { font-style: italic; font-weight: 400; } .d b { font-weight: 400; font-style: italic; } .rm { font-weight: 700; font-style: normal; } .stnd { font-weight: 400; font-style: normal; }
+  /* Phân cấp đề mục: La Mã đậm-đứng, số thường đứng-không đậm, số thập phân nghiêng-không đậm. */
+  .outline-main { font-weight: 700; font-style: normal; }
+  .outline-level1 { font-weight: 400; font-style: normal; }
+  .outline-level2 { font-weight: 400; font-style: italic; }
   .bar h2 { font-weight: 400; font-size: 38px; line-height: 1.1; letter-spacing: 0.5px; }
   .body { position: absolute; left: 40px; right: 40px; top: 142px; bottom: 54px; }
 
@@ -69,10 +77,22 @@
   .mc .rl div { margin-bottom: 4px; }
   .mc .rl div::before { content: '▸ '; color: var(--orange); }
 
-  /* slide 3 flow */
-  .flow { display: flex; align-items: stretch; justify-content: center; gap: 0; margin-top: 8px; }
-  .fb { width: 480px; padding: 18px 20px; } .fb h3 { font-weight: 400; font-style: normal; font-size: 27px; line-height: 1.15; margin-bottom: 10px; color: var(--blue); } .fb p { font-size: 23px; line-height: 1.35; }
-  .arrow { width: 120px; display: flex; align-items: center; justify-content: center; } .arrow svg { width: 54px; height: 40px; }
+  /* Slide 3: mục tiêu gọn ở trên, ba thẻ nội dung cân đối ở dưới. */
+  .objective-panel { display: flex; align-items: center; gap: 18px; margin-top: 4px; padding: 12px 18px; }
+  .objective-panel .lbl { flex: 0 0 auto; margin: 0; }
+  .objective-panel .t { font-size: 25px; line-height: 1.22; }
+  .outline-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 20px; align-items: stretch; }
+  .outline-card { min-width: 0; min-height: 330px; padding: 20px 22px 22px; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); display: flex; flex-direction: column; }
+  .outline-card.b { background: var(--sky); }
+  .outline-card.g { background: #dcf7e6; }
+  .outline-card.y { background: #fff6cc; }
+  .outline-title { min-height: 72px; margin: 0 0 12px; color: var(--blue); font-size: 29px; font-weight: 700; font-style: normal; line-height: 1.08; letter-spacing: .1px; }
+  .outline-rule { height: 4px; flex: 0 0 4px; background: rgba(16,24,40,.22); margin-bottom: 18px; }
+  .outline-group { margin: 0 0 20px; }
+  .outline-line { display: flex; align-items: baseline; gap: 10px; color: var(--ink); font-size: 24px; line-height: 1.2; }
+  .outline-level1-num { min-width: 27px; font-weight: 400; font-style: normal; }
+  .outline-level1-text { font-weight: 400; font-style: normal; }
+  .outline-sub { margin: 7px 0 0 37px; color: #243046; font-size: 21px; line-height: 1.25; font-weight: 400; font-style: italic; }
 
   .chips { display: flex; gap: 12px; margin-top: 12px; } .chip { width: 86px; height: 64px; border: 4px solid var(--ink); background: var(--yellow); font-size: 32px; text-align: center; line-height: 56px; box-shadow: 4px 4px 0 var(--ink); font-weight: 700; }
   .chip.bl { background: var(--sky); }
@@ -190,9 +210,10 @@
     <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:100px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:72px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:216px;top:70px;width:72px;height:72px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:110px"><div class="sub st show">★ CÔNG NGHỆ 9 ★</div></div>
     <div class="center" style="top:168px"><div class="big">BÀI 2:<br>DỤNG CỤ ĐO ĐIỆN CƠ BẢN</div></div>
-    <div class="center" style="top:324px"><div class="sub" style="color:#ffc400;font-size:34px;letter-spacing:1.5px;font-weight:700">Nguyễn Thị Mai Tiên</div></div>
-    <div class="center" style="top:388px"><div class="sub" style="color:#fff;font-size:28px">Mô đun: Lắp đặt mạng điện trong nhà</div></div>
-    <div class="center st" style="top:460px"><div class="panel greet" id="greet" style="display:inline-block;width:1000px" data-text="Xin chào cô giáo và các bạn. Hôm nay nhóm trình bày về dụng cụ đo điện cơ bản, ứng dụng thực tế và cách sử dụng an toàn."></div></div>
+    <div class="center" style="top:314px"><div class="sub" style="color:#ffc400;font-size:29px;letter-spacing:1.5px;font-weight:700">TÊN NHÓM: [ĐIỀN TÊN NHÓM]</div></div>
+    <div class="center" style="top:364px"><div class="sub" style="color:#fff;font-size:28px">Nguyễn Thị Mai Tiên</div></div>
+    <div class="center" style="top:414px"><div class="sub" style="color:#fff;font-size:25px">Mô đun: Lắp đặt mạng điện trong nhà</div></div>
+    <div class="center st" style="top:482px"><div class="panel greet" id="greet" style="display:inline-block;width:1000px" data-text="Xin chào cô giáo và các bạn. Hôm nay nhóm trình bày về dụng cụ đo điện cơ bản, ứng dụng thực tế và cách sử dụng an toàn."></div></div>
   </section>
 
   <!-- 2: Thành viên -->
@@ -205,14 +226,44 @@
   <section class="slide light">
     <div class="bar"><small>MỤC TIÊU &amp; LỘ TRÌNH</small><h2>BÀI HỌC HÔM NAY</h2></div>
     <div class="body">
-      <div class="box y st" style="margin-top:4px"><span class="lbl o">MỤC TIÊU</span><div class="t">Nhận biết <b>chức năng, cấu tạo</b> và <b>ứng dụng</b> của một số <u>dụng cụ đo điện cơ bản</u>.</div></div>
-      <div class="st" style="margin-top:26px"><span class="lbl rm">I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</span></div>
-      <div class="flow" style="margin-top:10px">
-        <div class="box b fb st" style="width:340px"><h3><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</h3><p><span class="d">1.1 Chức năng<br>1.2 Cấu tạo (7 bộ phận)</span></p></div>
-        <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box g fb st" style="width:340px"><h3><span class="stnd">2.</span> AMPE KÌM</h3><p><span class="d">2.1 Chức năng<br>2.2 Cấu tạo (8 bộ phận)</span></p></div>
-        <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box y fb st" style="width:340px"><h3><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</h3><p><span class="d">3.1 Chức năng<br>3.2 Cấu tạo (3 bộ phận)</span></p></div>
+      <div class="box y objective-panel st"><span class="lbl o">MỤC TIÊU</span><div class="t">Nhận biết <b>chức năng, cấu tạo</b> và <b>ứng dụng</b> của một số <u>dụng cụ đo điện cơ bản</u>.</div></div>
+      <div class="outline-grid">
+        <article class="outline-card b st">
+          <h3 class="outline-title">I. ĐỒNG HỒ VẠN NĂNG</h3>
+          <div class="outline-rule"></div>
+          <div class="outline-group">
+            <div class="outline-line"><span class="outline-level1-num">1.</span><span class="outline-level1-text">Chức năng</span></div>
+            <div class="outline-sub">1.1 Các đại lượng đo</div>
+          </div>
+          <div class="outline-group">
+            <div class="outline-line"><span class="outline-level1-num">2.</span><span class="outline-level1-text">Cấu tạo</span></div>
+            <div class="outline-sub">2.1 7 bộ phận cơ bản</div>
+          </div>
+        </article>
+        <article class="outline-card g st">
+          <h3 class="outline-title">II. AMPE KÌM</h3>
+          <div class="outline-rule"></div>
+          <div class="outline-group">
+            <div class="outline-line"><span class="outline-level1-num">1.</span><span class="outline-level1-text">Chức năng</span></div>
+            <div class="outline-sub">1.1 Đo dòng điện bằng hàm kẹp</div>
+          </div>
+          <div class="outline-group">
+            <div class="outline-line"><span class="outline-level1-num">2.</span><span class="outline-level1-text">Cấu tạo</span></div>
+            <div class="outline-sub">2.1 8 bộ phận cơ bản</div>
+          </div>
+        </article>
+        <article class="outline-card y st">
+          <h3 class="outline-title">III. CÔNG TƠ ĐIỆN</h3>
+          <div class="outline-rule"></div>
+          <div class="outline-group">
+            <div class="outline-line"><span class="outline-level1-num">1.</span><span class="outline-level1-text">Chức năng</span></div>
+            <div class="outline-sub">1.1 Đo điện năng tiêu thụ</div>
+          </div>
+          <div class="outline-group">
+            <div class="outline-line"><span class="outline-level1-num">2.</span><span class="outline-level1-text">Cấu tạo</span></div>
+            <div class="outline-sub">2.1 3 bộ phận cơ bản</div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -225,16 +276,17 @@
       <div style="position:absolute;left:0;top:0;width:560px">
         <div class="box st"><span class="lbl">CÂU HỎI</span><div class="t">Dụng cụ đo điện trong hình đang được dùng để đo <b>đại lượng điện nào</b>?</div></div>
         <div class="box y st" data-ring="245,163;505,215" style="margin-top:24px"><span class="lbl o">ĐÁP ÁN</span><div class="t">Đồng hồ vạn năng đang đo <b>điện áp</b> của ổ cắm điện: màn hình hiện <b>230</b> (V).</div></div>
+        <div class="box g st" style="margin-top:18px"><span class="lbl g">LƯU Ý AN TOÀN</span><div class="t" style="font-size:21px">Hình chỉ mang tính minh họa. Không tự đo ổ cắm điện; chỉ thực hành khi có giáo viên hoặc người có chuyên môn hướng dẫn và giám sát.</div></div>
       </div>
     </div>
   </section>
 
   <!-- 5: Đồng hồ vạn năng - chức năng -->
   <section class="slide light">
-    <div class="bar"><small><span class="rm">I.</span> MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</h2></div>
+    <div class="bar"><small><span class="rm">I. ĐỒNG HỒ VẠN NĂNG</span></small><h2><span class="stnd">1.</span> CHỨC NĂNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:580px">
-        <div class="box st"><span class="lbl d">1.1 CHỨC NĂNG</span><div class="t">Đo thông số điện <b>một chiều (DC)</b> hoặc <b>xoay chiều (AC)</b>: cường độ dòng điện, điện áp, điện trở.</div>
+        <div class="box st"><span class="lbl">CÁC ĐẠI LƯỢNG ĐO</span><div class="t" style="font-size:23px">Tùy mẫu đồng hồ, có thể đo:<br><span class="d">1.1 Điện áp một chiều (DC) và xoay chiều (AC).</span><br><span class="d">1.2 Dòng điện một chiều hoặc xoay chiều.</span><br><span class="d">1.3 Điện trở và thông mạch.</span></div>
           <div class="chips"><div class="chip bl">V⎓</div><div class="chip bl">V~</div><div class="chip">A</div><div class="chip">Ω</div></div></div>
         <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:24px">Kiểm tra pin/ắc quy · đo điện áp ổ cắm, nguồn · kiểm tra thông mạch, đứt dây · đo điện trở linh kiện khi sửa chữa.</div></div>
       </div>
@@ -244,7 +296,7 @@
 
   <!-- 6: Đồng hồ vạn năng - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</small><h2><span class="d">1.2 CẤU TẠO</span> (7 BỘ PHẬN CƠ BẢN)</h2></div>
+    <div class="bar"><small><span class="rm">I. ĐỒNG HỒ VẠN NĂNG</span></small><h2><span class="stnd">2.</span> CẤU TẠO (7 BỘ PHẬN CƠ BẢN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:560px;height:480px"><img src="assets/s5.jpg" alt="Cấu tạo đồng hồ vạn năng"></div>
       <div class="box st" style="position:absolute;left:600px;top:0;width:592px"><ol class="nums"><li class="st" data-ring="97,42">Nút nguồn</li><li class="st" data-ring="437,33">Màn hình hiển thị</li><li class="st" data-ring="437,90">Vỏ</li><li class="st" data-ring="437,130">Các thang đo</li><li class="st" data-ring="437,198">Núm xoay chọn thang đo</li><li class="st" data-ring="437,243">Giắc cắm que đo</li><li class="st" data-ring="437,284">Que đo</li></ol></div>
@@ -253,24 +305,24 @@
 
   <!-- 7: Đồng hồ vạn năng - núm xoay, thang đo, giắc cắm -->
   <section class="slide light">
-    <div class="bar"><small><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</small><h2>NÚM XOAY · THANG ĐO · GIẮC CẮM</h2></div>
+    <div class="bar"><small><span class="rm">I. ĐỒNG HỒ VẠN NĂNG</span></small><h2><span class="d">2.1 NÚM XOAY · THANG ĐO · GIẮC CẮM</span></h2></div>
     <div class="body">
       <div class="pic st" style="left:740px;top:0;width:452px;height:400px"><img src="assets/slide10.jpg" alt="Núm xoay và giắc cắm que đo"></div>
       <div style="position:absolute;left:0;top:0;width:700px">
         <div class="box st" data-ring="300,262"><span class="lbl">NÚM XOAY CHỌN THANG ĐO</span><div class="t" style="font-size:24px">Xoay núm để chọn <b>đại lượng cần đo</b> và thang đo phù hợp.</div></div>
         <div class="box st" data-ring="175,165;170,125" style="margin-top:16px"><span class="lbl">CÁC THANG ĐO</span><div class="t" style="font-size:24px">Ghi quanh núm xoay: <b>V⎓</b> điện áp một chiều, <b>V~</b> điện áp xoay chiều, <b>Ω</b> điện trở, <b>A</b> dòng điện.</div></div>
-        <div class="box st" data-ring="325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">GIẮC CẮM QUE ĐO</span><div class="t" style="font-size:24px">Nơi cắm que đo, gồm các giắc như <b>COM</b> và <b>VΩ</b>.</div></div>
+        <div class="box st" data-ring="325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">GIẮC CẮM QUE ĐO</span><div class="t" style="font-size:24px">Nơi cắm que đo, thường có giắc <b>COM</b>, <b>VΩ</b>; một số mẫu có thêm giắc <b>A/mA</b> để đo dòng điện.</div></div>
       </div>
     </div>
   </section>
 
   <!-- 8: Ampe kìm - chức năng -->
   <section class="slide light">
-    <div class="bar"><small><span class="stnd">2.</span> AMPE KÌM (KẸP)</small><h2><span class="d">2.1 CHỨC NĂNG</span> &amp; ỨNG DỤNG</h2></div>
+    <div class="bar"><small><span class="rm">II. AMPE KÌM</span></small><h2><span class="stnd">1.</span> CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
-        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t">Ampe kìm là dụng cụ đo <b>dòng điện xoay chiều</b>. Một số loại có thêm tính năng giống đồng hồ vạn năng.</div></div>
-        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:24px">Đo dòng tải trên dây nhánh gia đình/xưởng nhỏ, kiểm tra quá tải khi bật nhiều thiết bị mà <u>không cần tháo hay cắt dây</u>.</div></div>
+        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:24px"><span class="d">1.1 Đo dòng điện xoay chiều (AC) bằng hàm kẹp.</span><br><span class="d">1.2 Một số mẫu còn đo được dòng một chiều (DC) và các đại lượng khác.</span></div></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG &amp; AN TOÀN</span><div class="t" style="font-size:22px">Kiểm tra dòng tải mà không cần cắt dây. Cần dùng đúng hướng dẫn của thiết bị; không tự thao tác trên mạch điện đang có điện.</div></div>
       </div>
       <div class="scene st" id="sc12" data-fx="clamp" style="left:650px;top:0;width:542px;height:200px"><div class="wire"></div><canvas class="ic" data-ic="clamp"></canvas><div class="ro" id="ro12">--.- A</div></div>
       <div class="pic st" style="left:790px;top:226px;width:262px;height:262px"><img src="assets/s8.jpg" alt="Ampe kìm thực tế"></div>
@@ -279,7 +331,7 @@
 
   <!-- 9: Ampe kìm - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small><span class="stnd">2.</span> AMPE KÌM (KẸP)</small><h2><span class="d">2.2 CẤU TẠO</span> (8 BỘ PHẬN)</h2></div>
+    <div class="bar"><small><span class="rm">II. AMPE KÌM</span></small><h2><span class="stnd">2.</span> CẤU TẠO (8 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:370px;height:482px"><img src="assets/s6.jpg" alt="Cấu tạo ampe kìm"></div>
       <div style="position:absolute;left:410px;top:0;width:782px">
@@ -291,10 +343,10 @@
 
   <!-- 10: Công tơ điện - chức năng -->
   <section class="slide light">
-    <div class="bar"><small><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</small><h2><span class="d">3.1 CHỨC NĂNG</span> &amp; ỨNG DỤNG</h2></div>
+    <div class="bar"><small><span class="rm">III. CÔNG TƠ ĐIỆN</span></small><h2><span class="stnd">1.</span> CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
-        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:25px">Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của một hộ gia đình hoặc doanh nghiệp. Mạng điện trong nhà dùng loại <b>công tơ điện 1 pha</b>.</div></div>
+        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:24px"><span class="d">1.1 Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của hộ gia đình hoặc doanh nghiệp.</span><br><span class="d">1.2 Ở hộ gia đình dùng mạng điện một pha, thường sử dụng <b>công tơ điện 1 pha</b>.</span></div></div>
         <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:25px">Tính điện năng tiêu thụ (<b>kWh</b>) để tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
       </div>
       <div class="scene st" id="sc10" data-fx="kwh" style="left:650px;top:10px;width:542px;height:318px"><div class="kt">CÔNG TƠ ĐIỆN 1 PHA</div><div class="kl"><div class="gh">888.8</div><span class="kh">ĐIỆN NĂNG</span><div class="ro" id="ro10">000.0</div><span class="ku">kWh</span></div><div class="kic"><canvas class="ic" data-ic="bulb"></canvas><canvas class="ic" data-ic="plug"></canvas><canvas class="ic" data-ic="chip"></canvas><canvas class="ic" data-ic="gear"></canvas><div class="kled"><div><i class="p"></i>PULSE</div><div><i class="w"></i>POWER</div></div></div><div class="kbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -303,7 +355,7 @@
 
   <!-- 11: Công tơ điện - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</small><h2><span class="d">3.2 CẤU TẠO</span> (3 BỘ PHẬN)</h2></div>
+    <div class="bar"><small><span class="rm">III. CÔNG TƠ ĐIỆN</span></small><h2><span class="stnd">2.</span> CẤU TẠO (3 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:-4px;width:330px;height:520px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
       <div style="position:absolute;left:380px;top:0;width:812px">
@@ -318,8 +370,8 @@
     <div class="bar"><small>TỔNG HỢP</small><h2>SO SÁNH NHANH 3 DỤNG CỤ</h2></div>
     <div class="body">
       <table class="cmp" style="margin-top:14px"><tr><th></th><th>CHỨC NĂNG</th><th>CẤU TẠO</th><th>ỨNG DỤNG</th></tr>
-        <tr class="st"><td>Đồng hồ vạn năng</td><td>Đo điện áp, dòng điện, điện trở</td><td>7 bộ phận</td><td>Kiểm tra nguồn, linh kiện, mạch điện</td></tr>
-        <tr class="st"><td>Ampe kìm</td><td>Đo dòng xoay chiều bằng hàm kẹp</td><td>8 bộ phận</td><td>Kiểm tra dòng tải dây dẫn</td></tr>
+        <tr class="st"><td>Đồng hồ vạn năng</td><td>Đo điện áp, dòng điện, điện trở (tùy mẫu)</td><td>7 bộ phận</td><td>Kiểm tra nguồn, linh kiện, mạch điện</td></tr>
+        <tr class="st"><td>Ampe kìm</td><td>Đo dòng bằng hàm kẹp; AC, một số mẫu có DC</td><td>8 bộ phận</td><td>Kiểm tra dòng tải dây dẫn</td></tr>
         <tr class="st"><td>Công tơ điện</td><td>Đo điện năng tiêu thụ</td><td>3 bộ phận</td><td>Tính điện năng tiêu thụ gia đình</td></tr></table>
     </div>
   </section>
@@ -328,8 +380,8 @@
   <section class="slide light">
     <div class="bar"><small>TỔNG HỢP</small><h2>ỨNG DỤNG TRONG ĐỜI SỐNG</h2></div>
     <div class="body"><div class="three">
-      <div class="box st"><canvas class="ic" data-ic="meter" style="width:auto;height:96px"></canvas><h3>ĐỒNG HỒ VẠN NĂNG</h3><div class="t" style="font-size:25px">Kiểm tra pin, ắc quy; đo điện áp ổ cắm; đo điện trở linh kiện.</div></div>
-      <div class="box g st"><canvas class="ic" data-ic="clamp" style="width:auto;height:96px"></canvas><h3>AMPE KÌM</h3><div class="t" style="font-size:25px">Kiểm tra dòng tải, quá tải của dây dẫn mà không cần cắt dây.</div></div>
+      <div class="box st"><canvas class="ic" data-ic="meter" style="width:auto;height:96px"></canvas><h3>ĐỒNG HỒ VẠN NĂNG</h3><div class="t" style="font-size:25px">Kiểm tra pin, ắc quy; đo điện áp; kiểm tra điện trở (tùy mẫu).</div></div>
+      <div class="box g st"><canvas class="ic" data-ic="clamp" style="width:auto;height:96px"></canvas><h3>AMPE KÌM</h3><div class="t" style="font-size:25px">Kiểm tra dòng tải mà không cần cắt dây; phải tuân thủ hướng dẫn an toàn.</div></div>
       <div class="box y st"><canvas class="ic" data-ic="bulb" style="width:auto;height:96px"></canvas><h3>CÔNG TƠ ĐIỆN</h3><div class="t" style="font-size:25px">Tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
     </div></div>
   </section>
@@ -723,7 +775,7 @@
 
     // ----- VOLTY: gọi tên bộ phận -----
     async function volty() {
-      const Q = [['Bộ phận nào của đồng hồ vạn năng dùng để <b>chọn đại lượng và thang đo</b>?', ['Màn hình hiển thị', 'Núm xoay chọn thang đo', 'Giắc cắm que đo', 'Vỏ đồng hồ'], 1, 'Đúng rồi! Xoay NÚM XOAY để chọn đại lượng cần đo và thang đo.'], ['Trên đồng hồ vạn năng, ký hiệu <b>V~</b> là thang đo gì?', ['Điện áp xoay chiều', 'Điện áp một chiều', 'Điện trở', 'Dòng điện'], 0, 'V~ là thang đo ĐIỆN ÁP XOAY CHIỀU. Còn V⎓ là điện áp một chiều.'], ['Que đo của đồng hồ vạn năng được cắm vào <b>bộ phận nào</b>?', ['Màn hình hiển thị', 'Thang đo', 'Giắc cắm que đo (COM, VΩ)', 'Núm xoay'], 2, 'Que đo cắm vào GIẮC CẮM: que đen vào COM, que đỏ vào VΩ.']];
+      const Q = [['Bộ phận nào của đồng hồ vạn năng dùng để <b>chọn đại lượng và thang đo</b>?', ['Màn hình hiển thị', 'Núm xoay chọn thang đo', 'Giắc cắm que đo', 'Vỏ đồng hồ'], 1, 'Đúng rồi! Xoay NÚM XOAY để chọn đại lượng cần đo và thang đo.'], ['Trên đồng hồ vạn năng, ký hiệu <b>V~</b> là thang đo gì?', ['Điện áp xoay chiều', 'Điện áp một chiều', 'Điện trở', 'Dòng điện'], 0, 'V~ là thang đo ĐIỆN ÁP XOAY CHIỀU. Còn V⎓ là điện áp một chiều.'], ['Que đo của đồng hồ vạn năng được cắm vào <b>bộ phận nào</b>?', ['Màn hình hiển thị', 'Thang đo', 'Giắc cắm que đo (COM, VΩ)', 'Núm xoay'], 2, 'Que đen thường cắm vào COM; que đỏ thường ở VΩ khi đo điện áp/điện trở. Khi đo dòng điện phải chọn đúng giắc A/mA theo hướng dẫn của máy.']];
       let score = 0; await say('Chào! Mình là Volty, đồng hồ vạn năng. Trả lời 3 câu hỏi về mình nhé, mỗi câu đúng nạp 1 ô pin!', true);
       for (let i = 0; i < 3; i++) {
         question('<b>Câu ' + (i + 1) + '/3:</b> ' + Q[i][0]); await say('Câu số ' + (i + 1) + ', bạn chọn đáp án nào?', false);
@@ -737,7 +789,7 @@
 
     // ----- CLAMPY: đúng hay sai -----
     async function clampy() {
-      const Q = [['Ampe kìm đo được <b>dòng điện xoay chiều</b> mà <b>không cần tháo hay cắt dây</b>.', true, 'Đúng! Chỉ cần kẹp dây vào hàm là đo được, rất an toàn.'], ['Ampe kìm dùng để đo <b>điện năng tiêu thụ (kWh)</b> của cả gia đình.', false, 'Sai! Đo điện năng tiêu thụ là việc của CÔNG TƠ ĐIỆN. Ampe kìm đo dòng điện.'], ['Ampe kìm có bộ phận <b>hàm kẹp</b> và <b>lẫy mở hàm kẹp</b>.', true, 'Đúng! Hàm kẹp ôm quanh dây, lẫy dùng để mở hàm ra.']];
+      const Q = [['Ampe kìm đo được <b>dòng điện xoay chiều</b> mà <b>không cần tháo hay cắt dây</b>.', true, 'Đúng! Ampe kìm có thể đo dòng mà không cần cắt dây. Vẫn phải dùng đúng hướng dẫn và tuân thủ an toàn điện.'], ['Ampe kìm dùng để đo <b>điện năng tiêu thụ (kWh)</b> của cả gia đình.', false, 'Sai! Đo điện năng tiêu thụ là việc của CÔNG TƠ ĐIỆN. Ampe kìm đo dòng điện.'], ['Ampe kìm có bộ phận <b>hàm kẹp</b> và <b>lẫy mở hàm kẹp</b>.', true, 'Đúng! Hàm kẹp ôm quanh dây, lẫy dùng để mở hàm ra.']];
       let score = 0; await say('Xin chào, mình là Clampy, ampe kìm! Mình có 3 phát biểu, bạn chọn ĐÚNG hay SAI nhé.', true);
       for (let i = 0; i < 3; i++) {
         question('<b>Phát biểu ' + (i + 1) + '/3:</b><br>' + Q[i][0]); await say('Phát biểu số ' + (i + 1) + '... đúng hay sai?', false);
@@ -760,11 +812,13 @@
         const r = await choices(Q[i][1]); if (r.i === Q[i][2]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][2]].classList.add('ok'); bad(); mood('sad'); }
         await say(Q[i][3], true); mood('normal');
       }
-      const pay = [['0 ĐỒNG!', 'Miễn phí cả tháng'], ['50% TIỀN ĐIỆN', 'Giảm một nửa'], ['10% TIỀN ĐIỆN', 'Giảm chút xíu'], ['BÌNH THƯỜNG', 'Cố gắng lần sau']]; const pr = pay[3 - score]; const kwh = 250;
-      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: HÓA ĐƠN ĐIỆN</h3><div class="bill"><div class="r"><span>Điện năng tháng này</span><span class="digits" id="kd"><span>0</span><span>0</span><span>0</span></span> kWh</div><div class="r"><span>Ưu đãi (đúng ' + score + '/3 câu)</span><span>' + pr[1] + '</span></div><div class="tot" id="kt">TIỀN ĐIỆN: ...</div></div></div>';
+      const kwh = 250;
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: ĐỌC CHỈ SỐ CÔNG TƠ</h3><div class="bill"><div class="r"><span>Chỉ số minh họa</span><span class="digits" id="kd"><span>0</span><span>0</span><span>0</span></span> kWh</div><div class="r"><span>Kết quả câu hỏi</span><span id="ks">' + score + '/3 câu đúng</span></div><div class="tot" id="kt">KẾT QUẢ: ...</div></div></div>';
       const ds = [...$('kd').children], tgt = String(kwh).padStart(3, '0');
       for (let t = 0; t < 14; t++) { ds.forEach((d) => (d.textContent = Math.floor(Math.random() * 10))); tone(300 + t * 30, .05, 'square', .03); await sleep(80); }
-      ds.forEach((d, i) => (d.textContent = tgt[i])); $('kt').textContent = 'TIỀN ĐIỆN: ' + pr[0]; good(); mood(score ? 'happy' : 'sad'); await sleep(3000);
+      ds.forEach((d, i) => (d.textContent = tgt[i]));
+      $('kt').textContent = score === 3 ? 'HOÀN THÀNH XUẤT SẮC!' : score > 0 ? 'ĐÃ NẮM ĐƯỢC MỘT PHẦN!' : 'HÃY ÔN LẠI KIẾN THỨC!';
+      good(); mood(score ? 'happy' : 'sad'); await sleep(3000);
     }
 
     let aborted = false;
