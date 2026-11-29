@@ -26,7 +26,7 @@
   /* thanh tiêu đề slide sáng */
   .bar { position: absolute; left: 40px; right: 96px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px 24px; display: flex; flex-direction: column; justify-content: center; }
   .bar small { font-size: 26px; color: var(--yellow); letter-spacing: 1px; line-height: 1; }
-  .d { font-style: italic; } .rm { font-weight: 700; }
+  .d { font-style: italic; font-weight: 400; } .rm { font-weight: 700; font-style: normal; } .stnd { font-weight: 400; font-style: normal; }
   .bar h2 { font-weight: 400; font-size: 50px; line-height: 1; letter-spacing: 1px; }
   .body { position: absolute; left: 40px; right: 40px; top: 142px; bottom: 54px; }
 
@@ -34,7 +34,7 @@
   .box.y { background: #fff6cc; } .box.b { background: var(--sky); } .box.g { background: #dcf7e6; }
   .t { font-size: 36px; line-height: 1.15; }
   .t b { color: var(--blue); font-weight: 400; } .t em { color: var(--red); font-style: normal; } .t u { text-decoration: none; background: linear-gradient(transparent 62%, #ffe27a 62%); }
-  .lbl { display: inline-block; background: var(--ink); color: #fff; font-size: 28px; padding: 0 10px; margin-bottom: 8px; letter-spacing: 1px; }
+  .lbl { display: inline-block; background: var(--ink); color: #fff; font-size: 28px; padding: 0 10px; margin-bottom: 8px; letter-spacing: 1px; font-weight: 400; }
   .lbl.o { background: var(--orange); } .lbl.g { background: var(--green); } .lbl.r { background: var(--red); }
   .pic { background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px; position: absolute; }
   .pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -70,14 +70,14 @@
 
   /* slide 3 flow */
   .flow { display: flex; align-items: stretch; justify-content: center; gap: 0; margin-top: 8px; }
-  .fb { width: 480px; padding: 18px 24px; } .fb h3 { font-weight: 400; font-size: 46px; line-height: 1; margin-bottom: 8px; color: var(--blue); } .fb p { font-size: 32px; line-height: 1.15; }
+  .fb { width: 480px; padding: 18px 24px; } .fb h3 { font-weight: 400; font-style: normal; font-size: 46px; line-height: 1; margin-bottom: 8px; color: var(--blue); } .fb p { font-size: 32px; line-height: 1.15; }
   .arrow { width: 120px; display: flex; align-items: center; justify-content: center; } .arrow svg { width: 100px; height: 60px; }
 
   .chips { display: flex; gap: 12px; margin-top: 8px; } .chip { width: 86px; height: 68px; border: 4px solid var(--ink); background: var(--yellow); font-size: 44px; text-align: center; line-height: 60px; box-shadow: 4px 4px 0 var(--ink); }
   .chip.bl { background: var(--sky); }
 
   /* slide 8/9/13 */
-  .three { display: flex; gap: 28px; } .three .box { flex: 1; min-height: 420px; } .three h3 { font-weight: 400; font-size: 44px; color: var(--blue); margin: 4px 0 10px; line-height: 1; } .three canvas.ic { width: 84px; height: 84px; image-rendering: pixelated; display: block; }
+  .three { display: flex; gap: 28px; } .three .box { flex: 1; min-height: 420px; } .three h3 { font-weight: 400; font-style: normal; font-size: 44px; color: var(--blue); margin: 4px 0 10px; line-height: 1; } .three canvas.ic { width: 84px; height: 84px; image-rendering: pixelated; display: block; }
   .steps3 { display: flex; align-items: center; gap: 0; } .sb { flex: 1; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 18px 20px; min-height: 270px; position: relative; } .sb .n { position: absolute; left: -4px; top: -32px; background: var(--orange); color: #fff; border: 4px solid var(--ink); font-size: 44px; padding: 0 16px; line-height: 1.1; } .sb p { font-size: 44px; line-height: 1.1; margin-top: 18px; } .sa { width: 56px; text-align: center; font-size: 60px; color: var(--ink); }
   .warn { background: repeating-linear-gradient(135deg, #ffd24a 0 26px, #1a1a1a 26px 52px); padding: 10px; box-shadow: 8px 8px 0 var(--ink); border: 4px solid var(--ink); } .warn .in { background: #fff6d6; border: 4px solid var(--ink); padding: 14px 24px 8px; } .warn .hd { font-size: 44px; color: #b45309; margin-bottom: 4px; } .warn .it { font-size: 38px; line-height: 1.14; margin-bottom: 8px; padding-left: 40px; position: relative; } .warn .it::before { content: '⚠'; position: absolute; left: 0; top: -1px; color: #e11d48; font-size: 34px; }
   table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 31px; line-height: 1.12; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
@@ -213,11 +213,11 @@
       <div class="box y st" style="margin-top:4px"><span class="lbl o">MỤC TIÊU</span><div class="t">Nhận biết <b>chức năng, cấu tạo</b> và <b>ứng dụng</b> của một số <u>dụng cụ đo điện cơ bản</u>.</div></div>
       <div class="st" style="margin-top:26px"><span class="lbl rm">I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</span></div>
       <div class="flow" style="margin-top:6px">
-        <div class="box b fb st" style="width:340px"><h3>1. ĐỒNG HỒ VẠN NĂNG</h3><p><i>1.1 Chức năng<br>1.2 Cấu tạo (7 bộ phận)</i></p></div>
+        <div class="box b fb st" style="width:340px"><h3><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</h3><p><i>1.1 Chức năng<br>1.2 Cấu tạo (7 bộ phận)</i></p></div>
         <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box g fb st" style="width:340px"><h3>2. AMPE KÌM</h3><p><i>2.1 Chức năng<br>2.2 Cấu tạo (8 bộ phận)</i></p></div>
+        <div class="box g fb st" style="width:340px"><h3><span class="stnd">2.</span> AMPE KÌM</h3><p><i>2.1 Chức năng<br>2.2 Cấu tạo (8 bộ phận)</i></p></div>
         <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box y fb st" style="width:340px"><h3>3. CÔNG TƠ ĐIỆN</h3><p><i>3.1 Chức năng<br>3.2 Cấu tạo (3 bộ phận)</i></p></div>
+        <div class="box y fb st" style="width:340px"><h3><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</h3><p><i>3.1 Chức năng<br>3.2 Cấu tạo (3 bộ phận)</i></p></div>
       </div>
     </div>
   </section>
@@ -236,7 +236,7 @@
 
   <!-- 5: Đồng hồ vạn năng - chức năng -->
   <section class="slide light">
-    <div class="bar"><small><span class="rm">I.</span> MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2>1. ĐỒNG HỒ VẠN NĂNG</h2></div>
+    <div class="bar"><small><span class="rm">I.</span> MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</small><h2><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:580px">
         <div class="box st"><span class="lbl d">1.1 CHỨC NĂNG</span><div class="t">Đo thông số điện <b>một chiều (DC)</b> hoặc <b>xoay chiều (AC)</b>: cường độ dòng điện, điện áp, điện trở.</div>
@@ -249,7 +249,7 @@
 
   <!-- 6: Đồng hồ vạn năng - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small>1. ĐỒNG HỒ VẠN NĂNG</small><h2 class="d">1.2 CẤU TẠO (7 BỘ PHẬN CƠ BẢN)</h2></div>
+    <div class="bar"><small><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</small><h2><span class="d">1.2 CẤU TẠO</span> (7 BỘ PHẬN CƠ BẢN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:560px;height:480px"><img src="assets/s5.jpg" alt="Cấu tạo đồng hồ vạn năng"></div>
       <div class="box st" style="position:absolute;left:600px;top:0;width:592px"><ol class="nums"><li class="st" data-ring="97,42">Nút nguồn</li><li class="st" data-ring="437,33">Màn hình hiển thị</li><li class="st" data-ring="437,90">Vỏ</li><li class="st" data-ring="437,130">Các thang đo</li><li class="st" data-ring="437,198">Núm xoay chọn thang đo</li><li class="st" data-ring="437,243">Giắc cắm que đo</li><li class="st" data-ring="437,284">Que đo</li></ol></div>
@@ -258,7 +258,7 @@
 
   <!-- 7: Đồng hồ vạn năng - núm xoay, thang đo, giắc cắm -->
   <section class="slide light">
-    <div class="bar"><small>1. ĐỒNG HỒ VẠN NĂNG</small><h2>NÚM XOAY · THANG ĐO · GIẮC CẮM</h2></div>
+    <div class="bar"><small><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</small><h2>NÚM XOAY · THANG ĐO · GIẮC CẮM</h2></div>
     <div class="body">
       <div class="pic st" style="left:740px;top:0;width:452px;height:400px"><img src="assets/slide10.jpg" alt="Núm xoay và giắc cắm que đo"></div>
       <div style="position:absolute;left:0;top:0;width:700px">
@@ -271,7 +271,7 @@
 
   <!-- 8: Ampe kìm - chức năng -->
   <section class="slide light">
-    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2 class="d">2.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
+    <div class="bar"><small><span class="stnd">2.</span> AMPE KÌM (KẸP)</small><h2><span class="d">2.1 CHỨC NĂNG</span> &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
         <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t">Ampe kìm là dụng cụ đo <b>dòng điện xoay chiều</b>. Một số loại có thêm tính năng giống đồng hồ vạn năng.</div></div>
@@ -284,7 +284,7 @@
 
   <!-- 9: Ampe kìm - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small>2. AMPE KÌM (KẸP)</small><h2 class="d">2.2 CẤU TẠO (8 BỘ PHẬN)</h2></div>
+    <div class="bar"><small><span class="stnd">2.</span> AMPE KÌM (KẸP)</small><h2><span class="d">2.2 CẤU TẠO</span> (8 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:0;width:370px;height:482px"><img src="assets/s6.jpg" alt="Cấu tạo ampe kìm"></div>
       <div style="position:absolute;left:410px;top:0;width:782px">
@@ -296,7 +296,7 @@
 
   <!-- 10: Công tơ điện - chức năng -->
   <section class="slide light">
-    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2 class="d">3.1 CHỨC NĂNG &amp; ỨNG DỤNG</h2></div>
+    <div class="bar"><small><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</small><h2><span class="d">3.1 CHỨC NĂNG</span> &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
         <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:33px">Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của một hộ gia đình hoặc doanh nghiệp. Mạng điện trong nhà dùng loại <b>công tơ điện 1 pha</b>.</div></div>
@@ -308,7 +308,7 @@
 
   <!-- 11: Công tơ điện - cấu tạo -->
   <section class="slide light">
-    <div class="bar"><small>3. CÔNG TƠ ĐIỆN</small><h2 class="d">3.2 CẤU TẠO (3 BỘ PHẬN)</h2></div>
+    <div class="bar"><small><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</small><h2><span class="d">3.2 CẤU TẠO</span> (3 BỘ PHẬN)</h2></div>
     <div class="body">
       <div class="pic st" style="left:0;top:-4px;width:330px;height:520px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
       <div style="position:absolute;left:380px;top:0;width:812px">
@@ -487,8 +487,8 @@
   });
 
   // ----- mạch điện nền (slide tối) -----
-  const circs = [...document.querySelectorAll('canvas.circ')].map((cv) => {
-    cv.width = 320; cv.height = 180; const g = cv.getContext('2d'), paths = []; let seed = 7 + paths.length;
+  const circs = [...document.querySelectorAll('canvas.circ')].map((cv, idx) => {
+    cv.width = 320; cv.height = 180; const g = cv.getContext('2d'), paths = []; let seed = 7 + idx;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     for (let i = 0; i < 26; i++) { let x = Math.floor(rnd() * 80) * 4, y = Math.floor(rnd() * 45) * 4, p = [[x, y]], dir = rnd() < .5 ? 0 : 1; for (let k = 0; k < 6; k++) { const len = (3 + Math.floor(rnd() * 12)) * 4 * (rnd() < .5 ? -1 : 1); if (dir) y += len; else x += len; x = Math.max(0, Math.min(316, x)); y = Math.max(0, Math.min(176, y)); p.push([x, y]); dir = 1 - dir; } paths.push(p); }
     return { cv, g, paths, t: 0 };
@@ -501,7 +501,7 @@
   let last = 0; (function loop(ts) { requestAnimationFrame(loop); if (ts - last < 60) return; last = ts; const cur = slides[idx]; circs.forEach((c) => { if (cur && cur.contains(c.cv)) { c.t += 0.05; drawCirc(c); } }); })(0);
 
   // ----- âm thanh nhỏ -----
-  let ac = null; function blip(f, d) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = 0.035; g.gain.exponentialRampToValueAtTime(0.0005, ac.currentTime + d); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {} }
+  let ac = null; function blip(f, d) { if (muted || vSfx <= 0) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.value = 0.035 * vSfx; g.gain.exponentialRampToValueAtTime(0.0005, ac.currentTime + d); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (e) {} }
 
 
   // ----- âm thanh tổng hợp (không cần tải file) -----
@@ -600,7 +600,7 @@
   addEventListener('click', (e) => { if (e.target.closest('#gear,#menu')) return; if (!ready) { startIntro(); return; } if (offState) { powerOn(); return; } next(); });
   addEventListener('keydown', (e) => {
     if (e.repeat) return; const k = e.key;
-    if (k === 'm' || k === 'M') { muted = !muted; if (muted) humOff(); else humOn(); return; }
+    if (k === 'm' || k === 'M') { muted = !muted; if (muted) humOff(); else if (ready && !offState) humOn(); paintSet(); return; }
     if (!ready) { if (k === 'Enter' || k === ' ') { e.preventDefault(); startIntro(); } return; }
     if (offState) { e.preventDefault(); powerOn(); return; }
     if (k === 'g' || k === 'G') { menuOpen() ? closeMenu() : openMenu(); return; }
@@ -611,7 +611,7 @@
     else if (k === 'Home') show(0, false); else if (k === 'End') show(N - 1, true);
   });
   // ----- giật điện: thỉnh thoảng một dòng chữ rung + tách màu, màn hình nháy nhẹ -----
-  function zzt() { if (vSfx <= 0) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.sampleRate * 0.16, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (i % 40 < 20 ? 1 : 0.3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.05 * vSfx; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start(); } catch (e) {} }
+  function zzt() { if (muted || vSfx <= 0) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.sampleRate * 0.16, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (i % 40 < 20 ? 1 : 0.3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.05 * vSfx; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start(); } catch (e) {} }
   function zap() {
     const s = slides[idx]; if (fxOn && !menu.classList.contains('open')) {
       const c = [...s.querySelectorAll('.bar h2, .big, .sub, .t b, .lbl, .sb p, .mc .nm, .three h3, .fb h3')].filter((e) => e.offsetParent && getComputedStyle(e).opacity > 0.5 && (!e.closest('.st') || e.closest('.st').classList.contains('show')));
@@ -626,11 +626,12 @@
   function saveSet() { try { localStorage.setItem('cn9set', JSON.stringify({ s: vSfx, b: vBg, f: fxOn })); } catch (e) {} }
   function paintSet() {
     const a = document.getElementById('bSfx'), b = document.getElementById('bBg'), c = document.getElementById('bFx');
-    a.textContent = 'ÂM THANH: ' + pc(vSfx); a.classList.toggle('off', vSfx <= 0); b.textContent = 'NHẠC NỀN: ' + pc(vBg); b.classList.toggle('off', vBg <= 0); c.textContent = 'GIẬT/NHIỄU: ' + (fxOn ? 'BẬT' : 'TẮT'); c.classList.toggle('off', !fxOn);
+    const sEff = muted ? 0 : vSfx, bEff = muted ? 0 : vBg;
+    a.textContent = 'ÂM THANH: ' + pc(sEff); a.classList.toggle('off', sEff <= 0); b.textContent = 'NHẠC NỀN: ' + pc(bEff); b.classList.toggle('off', bEff <= 0); c.textContent = 'GIẬT/NHIỄU: ' + (fxOn ? 'BẬT' : 'TẮT'); c.classList.toggle('off', !fxOn);
   }
   const nxt = (v) => LV[(LV.findIndex((x) => x === v) + 1) % LV.length];
-  document.getElementById('bSfx').addEventListener('click', () => { vSfx = nxt(vSfx); paintSet(); saveSet(); tone(880, .1, 'square', .05); });
-  document.getElementById('bBg').addEventListener('click', () => { vBg = nxt(vBg); if (vBg <= 0) humOff(); else if (hum) hum.g.gain.value = 0.014 * vBg; else if (ready && !offState) humOn(); paintSet(); saveSet(); tone(660, .1, 'square', .05); });
+  document.getElementById('bSfx').addEventListener('click', () => { muted = false; vSfx = nxt(vSfx); paintSet(); saveSet(); tone(880, .1, 'square', .05); });
+  document.getElementById('bBg').addEventListener('click', () => { muted = false; vBg = nxt(vBg); if (vBg <= 0) humOff(); else if (hum) hum.g.gain.value = 0.014 * vBg; else if (ready && !offState) humOn(); paintSet(); saveSet(); tone(660, .1, 'square', .05); });
   document.getElementById('bFx').addEventListener('click', () => { fxOn = !fxOn; document.body.classList.toggle('nofx', !fxOn); paintSet(); saveSet(); tone(500, .1, 'square', .05); });
   paintSet();
 
@@ -787,7 +788,7 @@
     }
     function next() { window.__slides.show(14, false); }
     $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next);
-    $('gback').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); window.__slides.show(12, true); });
+    $('gback').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); const curIdx = window.__slides.idx(); window.__slides.show(Math.max(0, curIdx - 1), true); });
     $('gfwd').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); window.__slides.show(14, false); });
     $('greset').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); setTimeout(() => { Object.keys(status).forEach((k) => { status[k] = false; CH[k].card.classList.remove('done'); }); $('gcont').style.display = 'none'; $('gsub').textContent = 'Chọn một nhân vật để thử thách!'; }, 80); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && play.style.display === 'block') abort(); if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
