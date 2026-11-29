@@ -6,12 +6,12 @@
 <title>Bài 2: Dụng cụ đo điện cơ bản</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #101828; --paper: #f4f7fb; --blue: #1f6bff; --sky: #dbe8ff; --yellow: #ffc400; --orange: #ff8a00; --red: #ff3b30; --green: #19b35a; --navy: #07122b; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
-  body { font-family: 'VT323', 'DejaVu Sans Mono', 'Courier New', monospace; color: var(--ink); -webkit-user-select: none; user-select: none; }
+  body { font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif; font-weight: 400; color: var(--ink); -webkit-user-select: none; user-select: none; }
   #wrap { background: var(--paper); } body.isdark #wrap { background: #07122b; }
   #wrap { position: fixed; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
   .slide { position: absolute; inset: 0; display: none; overflow: hidden; background: var(--paper); }
@@ -24,23 +24,23 @@
   .dark canvas.circ { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 
   /* thanh tiêu đề slide sáng */
-  .bar { position: absolute; left: 40px; right: 96px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px 24px; display: flex; flex-direction: column; justify-content: center; }
-  .bar small { font-size: 26px; color: var(--yellow); letter-spacing: 1px; line-height: 1; }
+  .bar { position: absolute; left: 40px; right: 96px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 10px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .bar small { font-size: 20px; color: var(--yellow); letter-spacing: 1px; line-height: 1.15; font-weight: 400; }
   .d { font-style: italic; font-weight: 400; } .rm { font-weight: 700; font-style: normal; } .stnd { font-weight: 400; font-style: normal; }
-  .bar h2 { font-weight: 400; font-size: 50px; line-height: 1; letter-spacing: 1px; }
+  .bar h2 { font-weight: 400; font-size: 38px; line-height: 1.1; letter-spacing: 0.5px; }
   .body { position: absolute; left: 40px; right: 40px; top: 142px; bottom: 54px; }
 
   .box { background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 16px 22px; }
   .box.y { background: #fff6cc; } .box.b { background: var(--sky); } .box.g { background: #dcf7e6; }
-  .t { font-size: 36px; line-height: 1.15; }
-  .t b { color: var(--blue); font-weight: 400; } .t em { color: var(--red); font-style: normal; } .t u { text-decoration: none; background: linear-gradient(transparent 62%, #ffe27a 62%); }
-  .lbl { display: inline-block; background: var(--ink); color: #fff; font-size: 28px; padding: 0 10px; margin-bottom: 8px; letter-spacing: 1px; font-weight: 400; }
+  .t { font-size: 26px; line-height: 1.3; }
+  .t b { color: var(--blue); font-weight: 700; } .t em { color: var(--red); font-style: normal; } .t u { text-decoration: none; background: linear-gradient(transparent 62%, #ffe27a 62%); }
+  .lbl { display: inline-block; background: var(--ink); color: #fff; font-size: 20px; padding: 2px 10px; margin-bottom: 10px; letter-spacing: 0.5px; font-weight: 400; }
   .lbl.o { background: var(--orange); } .lbl.g { background: var(--green); } .lbl.r { background: var(--red); }
   .pic { background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px; position: absolute; }
   .pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .cap { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font-size: 24px; color: #5b6b86; }
-  ol.nums { list-style: none; counter-reset: n; } ol.nums li { counter-increment: n; font-size: 34px; line-height: 1.14; padding-left: 52px; position: relative; margin-bottom: 4px; }
-  ol.nums li::before { content: counter(n); position: absolute; left: 0; top: 4px; width: 38px; height: 32px; line-height: 30px; text-align: center; background: var(--orange); color: #fff; border: 3px solid var(--ink); font-size: 26px; }
+  .cap { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font-size: 20px; color: #5b6b86; }
+  ol.nums { list-style: none; counter-reset: n; } ol.nums li { counter-increment: n; font-size: 26px; line-height: 1.25; padding-left: 50px; position: relative; margin-bottom: 10px; }
+  ol.nums li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 34px; height: 28px; line-height: 24px; text-align: center; background: var(--orange); color: #fff; border: 3px solid var(--ink); font-size: 20px; }
 
   /* các bước hiện dần */
   .st { opacity: 0; transform: translateY(14px); transition: opacity .25s steps(4), transform .25s steps(4); }
@@ -49,59 +49,54 @@
   /* thanh tiến trình + gợi ý */
   #prog { position: absolute; left: 40px; right: 40px; bottom: 16px; height: 14px; display: flex; gap: 4px; z-index: 50; }
   #prog i { flex: 1; background: rgba(16,24,40,.18); border: 2px solid rgba(16,24,40,.55); } #prog i.d { background: var(--blue); } #prog i.c { background: var(--yellow); }
-  #hint { position: absolute; right: 44px; bottom: 30px; font-size: 22px; color: #6b7a96; z-index: 50; letter-spacing: 1px; }
+  #hint { position: absolute; right: 44px; bottom: 30px; font-size: 18px; color: #6b7a96; z-index: 50; letter-spacing: 0.5px; }
   body.isdark #prog i { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.15); } body.isdark #hint { color: #9db3de; }
 
   /* slide 1 & 14 */
   .center { position: absolute; left: 0; right: 0; text-align: center; }
-  .big { font-size: 84px; line-height: .95; color: #fff; letter-spacing: 3px; text-shadow: 6px 6px 0 var(--blue); }
-  .sub { font-size: 40px; color: var(--yellow); letter-spacing: 2px; }
-  .greet { font-size: 36px; color: #cfe0ff; line-height: 1.2; max-width: 980px; margin: 0 auto; min-height: 130px; }
+  .big { font-size: 62px; line-height: 1.05; color: #fff; letter-spacing: 2px; text-shadow: 6px 6px 0 var(--blue); font-weight: 700; }
+  .sub { font-size: 30px; color: var(--yellow); letter-spacing: 1.5px; }
+  .greet { font-size: 27px; color: #cfe0ff; line-height: 1.35; max-width: 980px; margin: 0 auto; min-height: 120px; }
   .panel { border: 4px solid #fff; background: rgba(7,18,43,.86); box-shadow: 8px 8px 0 var(--blue); padding: 18px 28px; }
   .cursor::after { content: '▌'; color: var(--yellow); animation: bl .6s steps(1) infinite; } @keyframes bl { 50% { opacity: 0; } }
 
   /* slide 2 */
   .cards { display: flex; gap: 22px; justify-content: center; margin-top: 4px; }
   .mc { width: 218px; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); text-align: center; padding: 16px 10px 14px; height: 412px; }
-  .mc canvas { width: 120px; height: 120px; image-rendering: pixelated; display: block; margin: 0 auto 8px; }
-  .mc .nm { font-size: 40px; background: var(--blue); color: #fff; border: 3px solid var(--ink); margin: 0 -2px 10px; line-height: 1.2; white-space: nowrap; }
-  .mc .rl { font-size: 28px; line-height: 1.12; color: #243046; text-align: left; padding: 0 8px; }
+  .mc canvas { width: 120px; height: 120px; image-rendering: pixelated; display: block; margin: 0 auto 10px; }
+  .mc .nm { font-size: 25px; background: var(--blue); color: #fff; border: 3px solid var(--ink); margin: 0 -2px 12px; line-height: 1.35; padding: 2px 4px; white-space: nowrap; font-weight: 700; }
+  .mc .rl { font-size: 21px; line-height: 1.3; color: #243046; text-align: left; padding: 0 6px; }
+  .mc .rl div { margin-bottom: 4px; }
   .mc .rl div::before { content: '▸ '; color: var(--orange); }
 
   /* slide 3 flow */
   .flow { display: flex; align-items: stretch; justify-content: center; gap: 0; margin-top: 8px; }
-  .fb { width: 480px; padding: 18px 24px; } .fb h3 { font-weight: 400; font-style: normal; font-size: 46px; line-height: 1; margin-bottom: 8px; color: var(--blue); } .fb p { font-size: 32px; line-height: 1.15; }
-  .arrow { width: 120px; display: flex; align-items: center; justify-content: center; } .arrow svg { width: 100px; height: 60px; }
+  .fb { width: 480px; padding: 18px 20px; } .fb h3 { font-weight: 400; font-style: normal; font-size: 27px; line-height: 1.15; margin-bottom: 10px; color: var(--blue); } .fb p { font-size: 23px; line-height: 1.35; }
+  .arrow { width: 120px; display: flex; align-items: center; justify-content: center; } .arrow svg { width: 54px; height: 40px; }
 
-  .chips { display: flex; gap: 12px; margin-top: 8px; } .chip { width: 86px; height: 68px; border: 4px solid var(--ink); background: var(--yellow); font-size: 44px; text-align: center; line-height: 60px; box-shadow: 4px 4px 0 var(--ink); }
+  .chips { display: flex; gap: 12px; margin-top: 12px; } .chip { width: 86px; height: 64px; border: 4px solid var(--ink); background: var(--yellow); font-size: 32px; text-align: center; line-height: 56px; box-shadow: 4px 4px 0 var(--ink); font-weight: 700; }
   .chip.bl { background: var(--sky); }
 
   /* slide 8/9/13 */
-  .three { display: flex; gap: 28px; } .three .box { flex: 1; min-height: 420px; } .three h3 { font-weight: 400; font-style: normal; font-size: 44px; color: var(--blue); margin: 4px 0 10px; line-height: 1; } .three canvas.ic { width: 84px; height: 84px; image-rendering: pixelated; display: block; }
-  .steps3 { display: flex; align-items: center; gap: 0; } .sb { flex: 1; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 18px 20px; min-height: 270px; position: relative; } .sb .n { position: absolute; left: -4px; top: -32px; background: var(--orange); color: #fff; border: 4px solid var(--ink); font-size: 44px; padding: 0 16px; line-height: 1.1; } .sb p { font-size: 44px; line-height: 1.1; margin-top: 18px; } .sa { width: 56px; text-align: center; font-size: 60px; color: var(--ink); }
-  .warn { background: repeating-linear-gradient(135deg, #ffd24a 0 26px, #1a1a1a 26px 52px); padding: 10px; box-shadow: 8px 8px 0 var(--ink); border: 4px solid var(--ink); } .warn .in { background: #fff6d6; border: 4px solid var(--ink); padding: 14px 24px 8px; } .warn .hd { font-size: 44px; color: #b45309; margin-bottom: 4px; } .warn .it { font-size: 38px; line-height: 1.14; margin-bottom: 8px; padding-left: 40px; position: relative; } .warn .it::before { content: '⚠'; position: absolute; left: 0; top: -1px; color: #e11d48; font-size: 34px; }
-  table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 31px; line-height: 1.12; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
-  table.cmp th { background: var(--blue); color: #fff; font-weight: 400; font-size: 36px; padding: 8px 10px; border: 2px solid var(--ink); text-align: left; } table.cmp td { padding: 12px 12px; border: 2px solid var(--ink); vertical-align: top; } table.cmp td:first-child { background: var(--sky); font-size: 36px; width: 210px; } table.cmp th:nth-child(3), table.cmp td:nth-child(3) { width: 150px; }
+  .three { display: flex; gap: 28px; } .three .box { flex: 1; min-height: 420px; } .three h3 { font-weight: 400; font-style: normal; font-size: 30px; color: var(--blue); margin: 10px 0 12px; line-height: 1.15; } .three canvas.ic { width: 84px; height: 84px; image-rendering: pixelated; display: block; }
+  .steps3 { display: flex; align-items: center; gap: 0; } .sb { flex: 1; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 18px 20px; min-height: 270px; position: relative; } .sb .n { position: absolute; left: -4px; top: -32px; background: var(--orange); color: #fff; border: 4px solid var(--ink); font-size: 32px; padding: 0 14px; line-height: 1.15; } .sb p { font-size: 30px; line-height: 1.25; margin-top: 18px; } .sa { width: 56px; text-align: center; font-size: 46px; color: var(--ink); }
+  .warn { background: repeating-linear-gradient(135deg, #ffd24a 0 26px, #1a1a1a 26px 52px); padding: 10px; box-shadow: 8px 8px 0 var(--ink); border: 4px solid var(--ink); } .warn .in { background: #fff6d6; border: 4px solid var(--ink); padding: 14px 24px 8px; } .warn .hd { font-size: 32px; color: #b45309; margin-bottom: 6px; font-weight: 700; } .warn .it { font-size: 27px; line-height: 1.25; margin-bottom: 8px; padding-left: 38px; position: relative; } .warn .it::before { content: '⚠'; position: absolute; left: 0; top: -1px; color: #e11d48; font-size: 26px; }
+  table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 25px; line-height: 1.25; background: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  table.cmp th { background: var(--blue); color: #fff; font-weight: 700; font-size: 27px; padding: 12px 14px; border: 2px solid var(--ink); text-align: left; } table.cmp td { padding: 14px 14px; border: 2px solid var(--ink); vertical-align: middle; } table.cmp td:first-child { background: var(--sky); font-size: 27px; width: 250px; font-weight: 700; } table.cmp th:nth-child(3), table.cmp td:nth-child(3) { width: 180px; }
 
-  /* phông dự phòng (khi không tải được VT323): chữ nhỏ lại cho vừa khung */
-  body.fb .t, body.fb .fb p { font-size: 25px !important; } body.fb ol.nums li { font-size: 25px; padding-left: 44px; } body.fb ol.nums li::before { top: 0; width: 32px; height: 26px; line-height: 24px; font-size: 20px; }
-  body.fb .bar h2 { font-size: 36px; } body.fb .bar small { font-size: 20px; } body.fb .lbl { font-size: 20px; } body.fb .big { font-size: 58px; } body.fb .sub { font-size: 30px; } body.fb .greet { font-size: 26px; }
-  body.fb .mc .nm { font-size: 26px; } body.fb .mc .rl { font-size: 20px; } body.fb .fb h3, body.fb .three h3 { font-size: 30px; } body.fb .sb p { font-size: 30px; } body.fb .sb .n { font-size: 30px; } body.fb .warn .it { font-size: 27px; } body.fb .warn .hd { font-size: 30px; }
-  body.fb table.cmp { font-size: 22px; } body.fb table.cmp th { font-size: 24px; } body.fb table.cmp td:first-child { font-size: 24px; width: 190px; } body.fb .chip { font-size: 32px; } body.fb #hint { font-size: 15px; } body.fb #menu .it { font-size: 28px; } body.fb #menu .it b { font-size: 28px; }
   #gear { position: absolute; right: 14px; top: 14px; width: 58px; height: 58px; z-index: 80; background: var(--ink); border: 3px solid #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
   #gear canvas { width: 36px; height: 36px; image-rendering: pixelated; display: block; transition: transform .35s steps(4); } #gear:hover { background: var(--orange); } #gear:hover canvas { transform: rotate(90deg); }
   #menu { position: absolute; inset: 0; z-index: 90; background: rgba(7,18,43,.95); display: none; padding: 26px 50px; }
   #menu.open { display: block; }
-  #menu h3 { font-weight: 400; font-size: 40px; color: var(--yellow); margin-bottom: 8px; letter-spacing: 2px; }
-  #menu .grid { align-content: start; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
-  #menu .it { background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--blue); padding: 8px 16px; font-size: 36px; line-height: 1.05; cursor: pointer; display: flex; gap: 14px; align-items: center; }
-  #menu .it b { font-weight: 400; background: var(--orange); color: #fff; padding: 0 10px; font-size: 36px; border: 3px solid var(--ink); min-width: 64px; text-align: center; }
+  #menu h3 { font-weight: 700; font-size: 32px; color: var(--yellow); margin-bottom: 12px; letter-spacing: 1.5px; }
+  #menu .grid { align-content: start; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+  #menu .it { background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--blue); padding: 8px 14px; font-size: 24px; line-height: 1.2; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+  #menu .it b { font-weight: 700; background: var(--orange); color: #fff; padding: 2px 8px; font-size: 23px; border: 3px solid var(--ink); min-width: 50px; text-align: center; }
   #menu .it:hover, #menu .it.cur { background: var(--yellow); }
-  #mset { position: absolute; left: 318px; top: 14px; display: flex; gap: 10px; z-index: 3; } #mset div { background: var(--yellow); color: var(--ink); border: 4px solid #fff; padding: 6px 12px; font-size: 28px; line-height: 1.1; cursor: pointer; white-space: nowrap; text-align: center; } #mset div:hover { background: #fff; } #mset div.off { background: #55607a; color: #cfd8ec; }
-  body.fb #mset div { font-size: 20px; }
+  #mset { position: absolute; left: 290px; top: 16px; display: flex; gap: 10px; z-index: 3; } #mset div { background: var(--yellow); color: var(--ink); border: 4px solid #fff; padding: 6px 12px; font-size: 20px; line-height: 1.2; cursor: pointer; white-space: nowrap; text-align: center; font-weight: 700; } #mset div:hover { background: #fff; } #mset div.off { background: #55607a; color: #cfd8ec; }
   body.nofx .zap, body.nofx canvas.spark, body.nofx canvas.deco, body.nofx #gchar { animation: none !important; } body.nofx #flash { display: none; }
-  #menu .ft { position: absolute; left: 60px; bottom: 10px; color: #9db3de; font-size: 24px; letter-spacing: 1px; }
-  #menu .x { position: absolute; right: 50px; top: 20px; width: 60px; height: 60px; background: var(--red); border: 4px solid #fff; color: #fff; font-size: 40px; line-height: 40px; text-align: center; cursor: pointer; }
+  #menu .ft { position: absolute; left: 60px; bottom: 14px; color: #9db3de; font-size: 19px; letter-spacing: 0.5px; }
+  #menu .x { position: absolute; right: 50px; top: 20px; width: 56px; height: 56px; background: var(--red); border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 46px; text-align: center; cursor: pointer; font-weight: 700; }
   /* hình pixel trang trí + giật điện */
   canvas.deco { position: absolute; image-rendering: pixelated; z-index: 3; animation: bob 1.6s steps(2) infinite; } @keyframes bob { 50% { transform: translateY(6px); } }
   canvas.spark { position: absolute; image-rendering: pixelated; z-index: 3; animation: spk .5s steps(1) infinite; } @keyframes spk { 0%,100% { opacity: 1; } 35% { opacity: 0; } 60% { opacity: .8; } }
@@ -116,74 +111,74 @@
   #intro::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.28) 3px 4px); pointer-events: none; }
   #intro::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(31,107,255,.25), transparent 62%); opacity: 0; transition: opacity .5s; } #intro.on::before { opacity: 1; }
   #imeter.shake { animation: ishake .45s steps(1) 1; } @keyframes ishake { 0% { transform: translate(-8px,4px); } 20% { transform: translate(7px,-5px); } 40% { transform: translate(-5px,-3px); } 60% { transform: translate(4px,5px); } 80% { transform: translate(-2px,1px); } 100% { transform: none; } }
-  #ilb { position: absolute; left: 28px; right: 28px; bottom: 26px; display: grid; grid-template-columns: 1fr 1fr 100px 1fr 1fr; text-align: center; font-size: 34px; color: #7a3b00; } #ilb b { font-weight: 400; } #ilb b.on { color: #fff; text-shadow: 3px 3px 0 #101828; }
-  #ilog { margin-top: 24px; width: 520px; min-height: 96px; font-size: 28px; line-height: 32px; color: #9be7a8; } #ilog div { opacity: 0; white-space: nowrap; } #ilog div.show { opacity: 1; } #ilog span { float: right; color: #ffc400; }
+  #ilb { position: absolute; left: 28px; right: 28px; bottom: 26px; display: grid; grid-template-columns: 1fr 1fr 100px 1fr 1fr; text-align: center; font-size: 26px; color: #7a3b00; font-weight: 700; } #ilb b { font-weight: 700; } #ilb b.on { color: #fff; text-shadow: 3px 3px 0 #101828; }
+  #ilog { margin-top: 24px; width: 520px; min-height: 96px; font-size: 22px; line-height: 32px; color: #9be7a8; } #ilog div { opacity: 0; white-space: nowrap; } #ilog div.show { opacity: 1; } #ilog span { float: right; color: #ffc400; font-weight: 700; }
   #ibar { display: flex; gap: 4px; width: 520px; margin-top: 10px; } #ibar i { flex: 1; height: 16px; background: #12306b; border: 2px solid #02060f; } #ibar i.f { background: #ffc400; box-shadow: 0 0 8px #ffc400; }
   #intro canvas.ib { position: absolute; width: 170px; height: 170px; image-rendering: pixelated; opacity: 0; } #intro.on canvas.ib { animation: spk .35s steps(1) infinite; }
-  #intro .big { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-size: 60px; color: #fff; letter-spacing: 6px; opacity: 0; text-shadow: 4px 0 #00e5ff, -4px 0 #ff2d55; } #intro.on .big { opacity: 1; transition: opacity .3s steps(3); }
+  #intro .big { position: absolute; left: 0; right: 0; top: 44px; text-align: center; font-size: 48px; color: #fff; letter-spacing: 4px; opacity: 0; text-shadow: 4px 0 #00e5ff, -4px 0 #ff2d55; } #intro.on .big { opacity: 1; transition: opacity .3s steps(3); }
   #lcdw { position: relative; height: 170px; background: #9be7a8; border: 6px solid #101828; overflow: hidden; }
-  #lcdw .gh, #lcd { position: absolute; right: 18px; top: -6px; font-size: 118px; line-height: 170px; letter-spacing: 4px; }
+  #lcdw .gh, #lcd { position: absolute; right: 18px; top: 0; font-size: 92px; line-height: 162px; letter-spacing: 2px; font-weight: 700; }
   #lcdw .gh { color: rgba(16,24,40,.12); } #lcd { color: #101828; opacity: 0; } #intro.on #lcd { opacity: 1; }
-  #lcdw .un { position: absolute; left: 14px; bottom: 6px; font-size: 34px; color: #101828; }
+  #lcdw .un { position: absolute; left: 14px; bottom: 8px; font-size: 28px; color: #101828; font-weight: 700; }
   #idial { position: absolute; left: 50%; bottom: 18px; width: 70px; height: 70px; margin-left: -35px; border: 6px solid #101828; border-radius: 50%; background: #2b2b2b; } #idial::after { content: ''; position: absolute; left: 50%; top: 4px; width: 6px; height: 26px; margin-left: -3px; background: #fff; transform-origin: 3px 31px; transform: rotate(var(--a, -40deg)); transition: transform .5s steps(6); }
-  #itx { margin-top: 38px; font-size: 38px; color: #9db3de; letter-spacing: 3px; animation: bl 1s steps(1) infinite; } #intro.on #itx { animation: none; color: var(--yellow); }
+  #itx { margin-top: 38px; font-size: 30px; color: #9db3de; letter-spacing: 2px; animation: bl 1s steps(1) infinite; font-weight: 700; } #intro.on #itx { animation: none; color: var(--yellow); }
   .ring { position: absolute; width: 46px; height: 46px; border: 5px solid var(--yc, #ffc400); box-shadow: 0 0 0 3px #101828, 0 0 14px var(--yc, #ffc400); pointer-events: none; z-index: 6; animation: rg .5s steps(2) infinite; } @keyframes rg { 50% { transform: scale(1.3); } }
-  .lcdov { position: absolute; left: 22px; bottom: 22px; background: #9be7a8; border: 4px solid #101828; color: #101828; font-size: 54px; line-height: 1; padding: 4px 14px 2px; box-shadow: 4px 4px 0 #101828; z-index: 6; }
+  .lcdov { position: absolute; left: 22px; bottom: 22px; background: #9be7a8; border: 4px solid #101828; color: #101828; font-size: 40px; line-height: 1; padding: 6px 14px 4px; box-shadow: 4px 4px 0 #101828; z-index: 6; font-weight: 700; }
   .scene { position: absolute; background: #0b1530; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
-  #sc10 .kt { position: absolute; left: 0; right: 0; top: 10px; text-align: center; color: #ffc400; font-size: 38px; letter-spacing: 2px; }
+  #sc10 .kt { position: absolute; left: 0; right: 0; top: 12px; text-align: center; color: #ffc400; font-size: 28px; letter-spacing: 1.5px; font-weight: 700; }
   #sc10 .kl { position: absolute; left: 28px; right: 28px; top: 58px; height: 124px; background: #9be7a8; border: 6px solid #101828; box-shadow: inset 0 0 0 3px #5fbf7a; overflow: hidden; }
-  #sc10 .kl .gh { position: absolute; right: 14px; top: 0; font-size: 88px; line-height: 118px; color: rgba(16,24,40,.12); letter-spacing: 2px; }
-  #sc10 .kl .ro { position: absolute; right: 14px; left: auto; top: 0; min-width: 0; background: none; border: 0; padding: 0; font-size: 88px; line-height: 118px; letter-spacing: 2px; }
-  #sc10 .kl .ku { position: absolute; left: 12px; bottom: 6px; font-size: 34px; color: #101828; } #sc10 .kl .kh { position: absolute; left: 12px; top: 4px; font-size: 18px; color: #1d5a33; }
+  #sc10 .kl .gh { position: absolute; right: 14px; top: 0; font-size: 70px; line-height: 114px; color: rgba(16,24,40,.12); letter-spacing: 2px; font-weight: 700; }
+  #sc10 .kl .ro { position: absolute; right: 14px; left: auto; top: 0; min-width: 0; background: none; border: 0; padding: 0; font-size: 70px; line-height: 114px; letter-spacing: 2px; font-weight: 700; }
+  #sc10 .kl .ku { position: absolute; left: 12px; bottom: 8px; font-size: 26px; color: #101828; font-weight: 700; } #sc10 .kl .kh { position: absolute; left: 12px; top: 6px; font-size: 16px; color: #1d5a33; font-weight: 700; }
   #sc10 .kic { position: absolute; left: 28px; right: 28px; top: 192px; display: flex; gap: 14px; align-items: center; }
   #sc10 .kic canvas { position: static; width: 58px; height: 58px; transition: none; filter: grayscale(1) brightness(.45); } #sc10 .kic canvas.on { filter: drop-shadow(0 0 10px #ffe23a); animation: hop .5s steps(5) 1; }
-  #sc10 .kled { margin-left: auto; display: flex; gap: 14px; font-size: 22px; color: #9db3de; text-align: center; line-height: 1.1; } #sc10 .kled i { display: block; width: 16px; height: 16px; margin: 0 auto 3px; border-radius: 50%; background: #3a4f80; border: 3px solid #101828; }
+  #sc10 .kled { margin-left: auto; display: flex; gap: 14px; font-size: 17px; color: #9db3de; text-align: center; line-height: 1.2; font-weight: 700; } #sc10 .kled i { display: block; width: 16px; height: 16px; margin: 0 auto 3px; border-radius: 50%; background: #3a4f80; border: 3px solid #101828; }
   #sc10.in .kled i.p { background: #ff3b30; animation: bl .45s steps(1) infinite; } #sc10.in .kled i.w { background: #19b35a; }
   #sc10 .kbar { position: absolute; left: 28px; right: 28px; bottom: 12px; display: flex; gap: 4px; } #sc10 .kbar i { flex: 1; height: 14px; background: #12306b; border: 2px solid #101828; } #sc10 .kbar i.f { background: #ffc400; } #sc10 .kbar i.f.h { background: #ff6b3a; }
   .scene .wire { position: absolute; left: 0; right: 0; top: 78px; height: 12px; background: #e8eefc; border-top: 3px solid #101828; border-bottom: 3px solid #101828; } .scene .wire::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 28px, #ffc400 28px 40px); animation: flow .7s steps(7) infinite; } @keyframes flow { to { background-position: 40px 0; } }
   .scene canvas { position: absolute; top: 24px; left: 62%; width: 84px; height: 112px; image-rendering: pixelated; transition: left 1.1s steps(11); } .scene.in canvas { left: 20%; } .scene.snap canvas { animation: snap .25s steps(2) 2; } @keyframes snap { 50% { transform: translateY(-8px); } }
-  .scene .ro { position: absolute; right: 14px; top: 14px; background: #9be7a8; border: 4px solid #101828; font-size: 52px; line-height: 1; padding: 4px 12px 2px; color: #101828; min-width: 170px; text-align: right; }
+  .scene .ro { position: absolute; right: 14px; top: 14px; background: #9be7a8; border: 4px solid #101828; font-size: 38px; line-height: 1; padding: 6px 12px 4px; color: #101828; min-width: 170px; text-align: right; font-weight: 700; }
   .warn.flash { animation: wf .35s steps(1) 6; } @keyframes wf { 0%,100% { box-shadow: 8px 8px 0 var(--ink); } 50% { box-shadow: 0 0 0 12px rgba(255,59,48,.75), 8px 8px 0 var(--ink); } }
   .st.show canvas.ic { animation: hop .6s steps(6) 1; } @keyframes hop { 30% { transform: translateY(-16px); } 60% { transform: none; } 80% { transform: translateY(-5px); } }
   .arrow.show svg { animation: pu .7s steps(7) 1; } @keyframes pu { 0% { transform: translateX(-34px); opacity: .2; } 100% { transform: none; opacity: 1; } }
   .sa.show { animation: sz .6s steps(6) 1; } @keyframes sz { 0%,40% { color: var(--orange); text-shadow: 0 0 0 #ffc400, 6px 0 #ffc400; transform: scale(1.5); } 100% { transform: none; } }
   .scene.st.show canvas.ic { animation: none; } .scene.st.show.snap canvas.ic { animation: snap .25s steps(2) 2; }
   .sb.pow { border-color: var(--blue); box-shadow: 8px 8px 0 var(--blue); }
-  #crtoff { position: fixed; inset: 0; z-index: 120; background: #000; display: none; align-items: center; justify-content: center; color: #3a4a6e; font-size: 34px; letter-spacing: 3px; }
+  #crtoff { position: fixed; inset: 0; z-index: 120; background: #000; display: none; align-items: center; justify-content: center; color: #3a4a6e; font-size: 28px; letter-spacing: 2px; }
   #wrap.crt { animation: crt .75s steps(12) forwards; } @keyframes crt { 0% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(1); filter: brightness(1); } 55% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(.012); filter: brightness(3); } 100% { transform: translate(-50%,-50%) scale(var(--s)) scale(0,.012); filter: brightness(3); } }
   #wrap.crton { animation: crtn .6s steps(10) forwards; } @keyframes crtn { 0% { transform: translate(-50%,-50%) scale(var(--s)) scale(0,.012); filter: brightness(3); } 45% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(.012); filter: brightness(3); } 100% { transform: translate(-50%,-50%) scale(var(--s)) scaleY(1); filter: brightness(1); } }
   /* ===== minigame (slide 14) ===== */
   #g14 { position: absolute; inset: 0; z-index: 4; }
-  #g14 .gt { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font-size: 46px; color: var(--yellow); letter-spacing: 3px; text-shadow: 4px 4px 0 #0a2a6b; }
-  #g14 .gsub { position: absolute; left: 0; right: 0; top: 84px; text-align: center; font-size: 30px; color: #cfe0ff; }
-  #gsel { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; gap: 34px; }
-  .gc { width: 340px; height: 420px; background: rgba(7,18,43,.9); border: 4px solid #fff; box-shadow: 8px 8px 0 var(--blue); text-align: center; padding-top: 18px; cursor: pointer; position: relative; transition: transform .12s steps(2); }
+  #g14 .gt { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font-size: 38px; color: var(--yellow); letter-spacing: 2px; text-shadow: 4px 4px 0 #0a2a6b; font-weight: 700; }
+  #g14 .gsub { position: absolute; left: 0; right: 0; top: 82px; text-align: center; font-size: 24px; color: #cfe0ff; }
+  #gsel { position: absolute; left: 0; right: 0; top: 145px; display: flex; justify-content: center; gap: 34px; }
+  .gc { width: 340px; height: 430px; background: rgba(7,18,43,.9); border: 4px solid #fff; box-shadow: 8px 8px 0 var(--blue); text-align: center; padding-top: 18px; cursor: pointer; position: relative; transition: transform .12s steps(2); }
   .gc:hover { transform: translateY(-8px); border-color: var(--yellow); } .gc.done { opacity: .75; cursor: default; } .gc.done:hover { transform: none; border-color: #fff; }
-  .gc canvas { width: 192px; height: 192px; image-rendering: pixelated; display: block; margin: 0 auto 10px; }
-  .gc .nm { font-size: 46px; color: #fff; letter-spacing: 2px; } .gc .tp { display: inline-block; background: var(--orange); color: #fff; border: 3px solid #fff; font-size: 28px; padding: 0 12px; margin: 6px 0 10px; } .gc .ds { font-size: 28px; color: #b9c9ec; line-height: 1.1; padding: 0 20px; }
-  .gc .ck { position: absolute; right: 12px; top: 8px; font-size: 54px; color: #3dff8a; display: none; } .gc.done .ck { display: block; }
+  .gc canvas { width: 184px; height: 184px; image-rendering: pixelated; display: block; margin: 0 auto 10px; }
+  .gc .nm { font-size: 36px; color: #fff; letter-spacing: 1.5px; font-weight: 700; } .gc .tp { display: inline-block; background: var(--orange); color: #fff; border: 3px solid #fff; font-size: 21px; padding: 2px 12px; margin: 6px 0 10px; font-weight: 700; } .gc .ds { font-size: 21px; color: #b9c9ec; line-height: 1.3; padding: 0 20px; }
+  .gc .ck { position: absolute; right: 12px; top: 8px; font-size: 42px; color: #3dff8a; display: none; } .gc.done .ck { display: block; }
   #gplay { position: absolute; inset: 0; display: none; }
   #gchar { position: absolute; left: 60px; top: 150px; width: 256px; height: 256px; image-rendering: pixelated; animation: bob 1.6s steps(2) infinite; }
   #gstage { position: absolute; left: 350px; top: 96px; width: 880px; height: 380px; }
-  #gx { position: absolute; right: 84px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 40px; text-align: center; cursor: pointer; z-index: 9; } #gx:hover { background: #ff5a4f; }
-  #ghearts { position: absolute; left: 60px; top: 100px; font-size: 40px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
-  #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 14px 24px; color: #fff; font-size: 36px; line-height: 1.15; display: none; }
-  #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 0 12px; color: var(--yellow); font-size: 28px; border: 3px solid #fff; line-height: 1.1; }
+  #gx { position: absolute; right: 84px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 28px; line-height: 38px; text-align: center; cursor: pointer; z-index: 9; font-weight: 700; } #gx:hover { background: #ff5a4f; }
+  #ghearts { position: absolute; left: 60px; top: 100px; font-size: 32px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
+  #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 18px 24px 14px; color: #fff; font-size: 26px; line-height: 1.35; display: none; }
+  #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 2px 12px; color: var(--yellow); font-size: 21px; border: 3px solid #fff; line-height: 1.2; font-weight: 700; }
   #gdlg.wait::after { content: '▼'; position: absolute; right: 22px; bottom: 8px; color: var(--yellow); animation: bl .7s steps(1) infinite; }
-  .gopt { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--blue); font: 34px/1.05 'VT323', 'DejaVu Sans Mono', monospace; padding: 8px 16px; margin: 0 0 12px; cursor: pointer; }
+  .gopt { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--blue); font: 400 25px/1.25 'Chakra Petch', 'Segoe UI', Arial, sans-serif; padding: 10px 16px; margin: 0 0 12px; cursor: pointer; }
   .gopt:hover { background: var(--yellow); } .gopt.ok { background: #3dff8a; } .gopt.no { background: #ff6b61; color: #fff; }
-  .gq { background: rgba(7,18,43,.92); border: 4px solid #fff; padding: 14px 22px; color: #fff; font-size: 38px; line-height: 1.15; margin-bottom: 14px; box-shadow: 6px 6px 0 var(--blue); }
-  .gq b { color: var(--yellow); font-weight: 400; }
-  .gtf { display: flex; gap: 24px; } .gtf .gopt { text-align: center; font-size: 52px; padding: 14px; }
-  #gcont { position: absolute; left: 50%; margin-left: -150px; bottom: 120px; width: 300px; text-align: center; background: var(--yellow); color: var(--ink); border: 5px solid #fff; box-shadow: 6px 6px 0 var(--blue); font-size: 46px; padding: 8px 26px; cursor: pointer; display: none; z-index: 8; animation: bob 1s steps(2) infinite; }
-  #gnav { position: absolute; left: 16px; top: 10px; display: flex; gap: 8px; z-index: 12; } #gnav div { width: 56px; height: 46px; text-align: center; line-height: 40px; font-size: 32px; color: #fff; background: #1b3a8a; border: 4px solid #fff; cursor: pointer; } #gnav div:hover { background: var(--orange); }
+  .gq { background: rgba(7,18,43,.92); border: 4px solid #fff; padding: 14px 22px; color: #fff; font-size: 27px; line-height: 1.35; margin-bottom: 14px; box-shadow: 6px 6px 0 var(--blue); }
+  .gq b { color: var(--yellow); font-weight: 700; }
+  .gtf { display: flex; gap: 24px; } .gtf .gopt { text-align: center; font-size: 36px; padding: 16px; font-weight: 700; }
+  #gcont { position: absolute; left: 50%; margin-left: -150px; bottom: 110px; width: 300px; text-align: center; background: var(--yellow); color: var(--ink); border: 5px solid #fff; box-shadow: 6px 6px 0 var(--blue); font-size: 32px; padding: 10px 26px; cursor: pointer; display: none; z-index: 8; animation: bob 1s steps(2) infinite; font-weight: 700; }
+  #gnav { position: absolute; left: 16px; top: 10px; display: flex; gap: 8px; z-index: 12; } #gnav div { width: 56px; height: 46px; text-align: center; line-height: 38px; font-size: 24px; color: #fff; background: #1b3a8a; border: 4px solid #fff; cursor: pointer; } #gnav div:hover { background: var(--orange); }
   .gscene svg { width: 880px; height: 380px; } .gscene .hot { fill: transparent; cursor: pointer; stroke: transparent; stroke-width: 5; } .gscene .hot:hover { stroke: var(--yellow); stroke-dasharray: 10 8; }
-  .gscene text { font-family: 'VT323', 'DejaVu Sans Mono', monospace; }
-  .reward { text-align: center; color: #fff; padding-top: 34px; } .reward h3 { font-weight: 400; font-size: 54px; color: var(--yellow); margin-bottom: 14px; } .reward .big { font-size: 64px; }
+  .gscene text { font-family: 'Chakra Petch', 'Segoe UI', Arial, sans-serif; }
+  .reward { text-align: center; color: #fff; padding-top: 30px; } .reward h3 { font-weight: 700; font-size: 38px; color: var(--yellow); margin-bottom: 16px; } .reward .big { font-size: 44px; margin-top: 14px; }
   .bat { display: inline-flex; gap: 10px; border: 8px solid #fff; padding: 14px; position: relative; margin-right: 24px; } .bat::after { content: ''; position: absolute; right: -26px; top: 36px; width: 16px; height: 50px; background: #fff; } .bat i { width: 70px; height: 96px; background: #25355c; } .bat i.on { background: #3dff8a; box-shadow: 0 0 18px #3dff8a; }
   .lamps { display: flex; justify-content: center; gap: 46px; } .lamps canvas { width: 140px; height: 140px; image-rendering: pixelated; filter: grayscale(1) brightness(.6); } .lamps canvas.on { filter: drop-shadow(0 0 22px #ffe23a); animation: hop .6s steps(6) 1; }
-  .bill { display: inline-block; background: #fff; color: var(--ink); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); padding: 14px 34px; text-align: left; min-width: 560px; } .bill .r { display: flex; justify-content: space-between; font-size: 38px; } .bill .tot { font-size: 70px; color: var(--red); border-top: 4px dashed var(--ink); margin-top: 8px; padding-top: 4px; }
-  .digits { display: inline-flex; gap: 6px; } .digits span { background: #101828; color: #fff; padding: 0 12px; border: 3px solid #fff; }
+  .bill { display: inline-block; background: #fff; color: var(--ink); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); padding: 16px 34px; text-align: left; min-width: 560px; } .bill .r { display: flex; justify-content: space-between; font-size: 27px; margin-bottom: 8px; align-items: center; } .bill .tot { font-size: 46px; color: var(--red); border-top: 4px dashed var(--ink); margin-top: 10px; padding-top: 8px; font-weight: 700; }
+  .digits { display: inline-flex; gap: 6px; } .digits span { background: #101828; color: #fff; padding: 2px 10px; border: 3px solid #fff; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -193,11 +188,11 @@
   <section class="slide dark" data-dark="1">
     <canvas class="circ"></canvas>
     <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:100px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:72px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:216px;top:70px;width:72px;height:72px;transform:scaleX(-1);animation-delay:.2s"></canvas>
-    <div class="center" style="top:120px"><div class="sub st show">★ CÔNG NGHỆ 9 ★</div></div>
-    <div class="center" style="top:176px"><div class="big">BÀI 2:<br>DỤNG CỤ ĐO ĐIỆN CƠ BẢN</div></div>
-    <div class="center" style="top:322px"><div class="sub" style="color:#ffc400;font-size:44px;letter-spacing:2px">Nguyễn Thị Mai Tiên</div></div>
-    <div class="center" style="top:396px"><div class="sub" style="color:#fff;font-size:36px">Mô đun: Lắp đặt mạng điện trong nhà</div></div>
-    <div class="center st" style="top:470px"><div class="panel greet" id="greet" style="display:inline-block;width:1000px" data-text="Xin chào cô giáo và các bạn. Hôm nay nhóm trình bày về dụng cụ đo điện cơ bản, ứng dụng thực tế và cách sử dụng an toàn."></div></div>
+    <div class="center" style="top:110px"><div class="sub st show">★ CÔNG NGHỆ 9 ★</div></div>
+    <div class="center" style="top:168px"><div class="big">BÀI 2:<br>DỤNG CỤ ĐO ĐIỆN CƠ BẢN</div></div>
+    <div class="center" style="top:324px"><div class="sub" style="color:#ffc400;font-size:34px;letter-spacing:1.5px;font-weight:700">Nguyễn Thị Mai Tiên</div></div>
+    <div class="center" style="top:388px"><div class="sub" style="color:#fff;font-size:28px">Mô đun: Lắp đặt mạng điện trong nhà</div></div>
+    <div class="center st" style="top:460px"><div class="panel greet" id="greet" style="display:inline-block;width:1000px" data-text="Xin chào cô giáo và các bạn. Hôm nay nhóm trình bày về dụng cụ đo điện cơ bản, ứng dụng thực tế và cách sử dụng an toàn."></div></div>
   </section>
 
   <!-- 2: Thành viên -->
@@ -212,12 +207,12 @@
     <div class="body">
       <div class="box y st" style="margin-top:4px"><span class="lbl o">MỤC TIÊU</span><div class="t">Nhận biết <b>chức năng, cấu tạo</b> và <b>ứng dụng</b> của một số <u>dụng cụ đo điện cơ bản</u>.</div></div>
       <div class="st" style="margin-top:26px"><span class="lbl rm">I. MỘT SỐ DỤNG CỤ ĐO ĐIỆN CƠ BẢN</span></div>
-      <div class="flow" style="margin-top:6px">
-        <div class="box b fb st" style="width:340px"><h3><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</h3><p><i>1.1 Chức năng<br>1.2 Cấu tạo (7 bộ phận)</i></p></div>
+      <div class="flow" style="margin-top:10px">
+        <div class="box b fb st" style="width:340px"><h3><span class="stnd">1.</span> ĐỒNG HỒ VẠN NĂNG</h3><p><span class="d">1.1 Chức năng<br>1.2 Cấu tạo (7 bộ phận)</span></p></div>
         <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box g fb st" style="width:340px"><h3><span class="stnd">2.</span> AMPE KÌM</h3><p><i>2.1 Chức năng<br>2.2 Cấu tạo (8 bộ phận)</i></p></div>
+        <div class="box g fb st" style="width:340px"><h3><span class="stnd">2.</span> AMPE KÌM</h3><p><span class="d">2.1 Chức năng<br>2.2 Cấu tạo (8 bộ phận)</span></p></div>
         <div class="arrow st" style="width:60px"><svg viewBox="0 0 10 6" shape-rendering="crispEdges"><path d="M0 2h6V0h1v1h1v1h1v1h-1v1H7v1H6V4H0z" fill="#101828"/></svg></div>
-        <div class="box y fb st" style="width:340px"><h3><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</h3><p><i>3.1 Chức năng<br>3.2 Cấu tạo (3 bộ phận)</i></p></div>
+        <div class="box y fb st" style="width:340px"><h3><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</h3><p><span class="d">3.1 Chức năng<br>3.2 Cấu tạo (3 bộ phận)</span></p></div>
       </div>
     </div>
   </section>
@@ -241,7 +236,7 @@
       <div style="position:absolute;left:0;top:0;width:580px">
         <div class="box st"><span class="lbl d">1.1 CHỨC NĂNG</span><div class="t">Đo thông số điện <b>một chiều (DC)</b> hoặc <b>xoay chiều (AC)</b>: cường độ dòng điện, điện áp, điện trở.</div>
           <div class="chips"><div class="chip bl">V⎓</div><div class="chip bl">V~</div><div class="chip">A</div><div class="chip">Ω</div></div></div>
-        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Kiểm tra pin/ắc quy · đo điện áp ổ cắm, nguồn · kiểm tra thông mạch, đứt dây · đo điện trở linh kiện khi sửa chữa.</div></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:24px">Kiểm tra pin/ắc quy · đo điện áp ổ cắm, nguồn · kiểm tra thông mạch, đứt dây · đo điện trở linh kiện khi sửa chữa.</div></div>
       </div>
       <div class="pic st" data-fx="lcd4" style="left:628px;top:6px;width:564px;height:400px"><img src="assets/slide4.jpg" alt="Đo pin bằng đồng hồ vạn năng"><div class="lcdov" id="lcd4">0.000 V</div></div>
     </div>
@@ -262,9 +257,9 @@
     <div class="body">
       <div class="pic st" style="left:740px;top:0;width:452px;height:400px"><img src="assets/slide10.jpg" alt="Núm xoay và giắc cắm que đo"></div>
       <div style="position:absolute;left:0;top:0;width:700px">
-        <div class="box st" data-ring="300,262"><span class="lbl">NÚM XOAY CHỌN THANG ĐO</span><div class="t" style="font-size:32px">Xoay núm để chọn <b>đại lượng cần đo</b> và thang đo phù hợp.</div></div>
-        <div class="box st" data-ring="175,165;170,125" style="margin-top:16px"><span class="lbl">CÁC THANG ĐO</span><div class="t" style="font-size:32px">Ghi quanh núm xoay: <b>V⎓</b> điện áp một chiều, <b>V~</b> điện áp xoay chiều, <b>Ω</b> điện trở, <b>A</b> dòng điện.</div></div>
-        <div class="box st" data-ring="325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">GIẮC CẮM QUE ĐO</span><div class="t" style="font-size:32px">Nơi cắm que đo, gồm các giắc như <b>COM</b> và <b>VΩ</b>.</div></div>
+        <div class="box st" data-ring="300,262"><span class="lbl">NÚM XOAY CHỌN THANG ĐO</span><div class="t" style="font-size:24px">Xoay núm để chọn <b>đại lượng cần đo</b> và thang đo phù hợp.</div></div>
+        <div class="box st" data-ring="175,165;170,125" style="margin-top:16px"><span class="lbl">CÁC THANG ĐO</span><div class="t" style="font-size:24px">Ghi quanh núm xoay: <b>V⎓</b> điện áp một chiều, <b>V~</b> điện áp xoay chiều, <b>Ω</b> điện trở, <b>A</b> dòng điện.</div></div>
+        <div class="box st" data-ring="325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">GIẮC CẮM QUE ĐO</span><div class="t" style="font-size:24px">Nơi cắm que đo, gồm các giắc như <b>COM</b> và <b>VΩ</b>.</div></div>
       </div>
     </div>
   </section>
@@ -275,7 +270,7 @@
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
         <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t">Ampe kìm là dụng cụ đo <b>dòng điện xoay chiều</b>. Một số loại có thêm tính năng giống đồng hồ vạn năng.</div></div>
-        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Đo dòng tải trên dây nhánh gia đình/xưởng nhỏ, kiểm tra quá tải khi bật nhiều thiết bị mà <u>không cần tháo hay cắt dây</u>.</div></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:24px">Đo dòng tải trên dây nhánh gia đình/xưởng nhỏ, kiểm tra quá tải khi bật nhiều thiết bị mà <u>không cần tháo hay cắt dây</u>.</div></div>
       </div>
       <div class="scene st" id="sc12" data-fx="clamp" style="left:650px;top:0;width:542px;height:200px"><div class="wire"></div><canvas class="ic" data-ic="clamp"></canvas><div class="ro" id="ro12">--.- A</div></div>
       <div class="pic st" style="left:790px;top:226px;width:262px;height:262px"><img src="assets/s8.jpg" alt="Ampe kìm thực tế"></div>
@@ -299,8 +294,8 @@
     <div class="bar"><small><span class="stnd">3.</span> CÔNG TƠ ĐIỆN</small><h2><span class="d">3.1 CHỨC NĂNG</span> &amp; ỨNG DỤNG</h2></div>
     <div class="body">
       <div style="position:absolute;left:0;top:0;width:600px">
-        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:33px">Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của một hộ gia đình hoặc doanh nghiệp. Mạng điện trong nhà dùng loại <b>công tơ điện 1 pha</b>.</div></div>
-        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:33px">Tính điện năng tiêu thụ (<b>kWh</b>) để tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
+        <div class="box st"><span class="lbl">CHỨC NĂNG</span><div class="t" style="font-size:25px">Công tơ điện đo <b>lượng điện năng tiêu thụ</b> của một hộ gia đình hoặc doanh nghiệp. Mạng điện trong nhà dùng loại <b>công tơ điện 1 pha</b>.</div></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">ỨNG DỤNG THỰC TẾ</span><div class="t" style="font-size:25px">Tính điện năng tiêu thụ (<b>kWh</b>) để tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
       </div>
       <div class="scene st" id="sc10" data-fx="kwh" style="left:650px;top:10px;width:542px;height:318px"><div class="kt">CÔNG TƠ ĐIỆN 1 PHA</div><div class="kl"><div class="gh">888.8</div><span class="kh">ĐIỆN NĂNG</span><div class="ro" id="ro10">000.0</div><span class="ku">kWh</span></div><div class="kic"><canvas class="ic" data-ic="bulb"></canvas><canvas class="ic" data-ic="plug"></canvas><canvas class="ic" data-ic="chip"></canvas><canvas class="ic" data-ic="gear"></canvas><div class="kled"><div><i class="p"></i>PULSE</div><div><i class="w"></i>POWER</div></div></div><div class="kbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     </div>
@@ -312,8 +307,8 @@
     <div class="body">
       <div class="pic st" style="left:0;top:-4px;width:330px;height:520px"><img src="assets/s7.jpg" alt="Công tơ điện một pha"></div>
       <div style="position:absolute;left:380px;top:0;width:812px">
-        <div class="box st"><span class="lbl">3 BỘ PHẬN CƠ BẢN</span><ol class="nums" style="font-size:40px"><li class="st" data-ring="255,140">Màn hình hiển thị</li><li class="st" data-ring="24,330">Vỏ</li><li class="st" data-ring="135,632;222,632;310,632;398,632">Các cực nối điện</li></ol></div>
-        <div class="box y st" style="margin-top:22px"><span class="lbl o">GHI NHỚ</span><div class="t" style="font-size:33px">Màn hình hiện số <b>kWh</b>: đó chính là lượng <b>điện năng đã tiêu thụ</b>. Dây điện được nối vào <b>các cực nối điện</b> ở phía dưới.</div></div>
+        <div class="box st"><span class="lbl">3 BỘ PHẬN CƠ BẢN</span><ol class="nums" style="font-size:28px"><li class="st" data-ring="255,140">Màn hình hiển thị</li><li class="st" data-ring="24,330">Vỏ</li><li class="st" data-ring="135,632;222,632;310,632;398,632">Các cực nối điện</li></ol></div>
+        <div class="box y st" style="margin-top:22px"><span class="lbl o">GHI NHỚ</span><div class="t" style="font-size:25px">Màn hình hiện số <b>kWh</b>: đó chính là lượng <b>điện năng đã tiêu thụ</b>. Dây điện được nối vào <b>các cực nối điện</b> ở phía dưới.</div></div>
       </div>
     </div>
   </section>
@@ -333,9 +328,9 @@
   <section class="slide light">
     <div class="bar"><small>TỔNG HỢP</small><h2>ỨNG DỤNG TRONG ĐỜI SỐNG</h2></div>
     <div class="body"><div class="three">
-      <div class="box st"><canvas class="ic" data-ic="meter" style="width:auto;height:96px"></canvas><h3>ĐỒNG HỒ VẠN NĂNG</h3><div class="t" style="font-size:33px">Kiểm tra pin, ắc quy; đo điện áp ổ cắm; đo điện trở linh kiện.</div></div>
-      <div class="box g st"><canvas class="ic" data-ic="clamp" style="width:auto;height:96px"></canvas><h3>AMPE KÌM</h3><div class="t" style="font-size:33px">Kiểm tra dòng tải, quá tải của dây dẫn mà không cần cắt dây.</div></div>
-      <div class="box y st"><canvas class="ic" data-ic="bulb" style="width:auto;height:96px"></canvas><h3>CÔNG TƠ ĐIỆN</h3><div class="t" style="font-size:33px">Tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
+      <div class="box st"><canvas class="ic" data-ic="meter" style="width:auto;height:96px"></canvas><h3>ĐỒNG HỒ VẠN NĂNG</h3><div class="t" style="font-size:25px">Kiểm tra pin, ắc quy; đo điện áp ổ cắm; đo điện trở linh kiện.</div></div>
+      <div class="box g st"><canvas class="ic" data-ic="clamp" style="width:auto;height:96px"></canvas><h3>AMPE KÌM</h3><div class="t" style="font-size:25px">Kiểm tra dòng tải, quá tải của dây dẫn mà không cần cắt dây.</div></div>
+      <div class="box y st"><canvas class="ic" data-ic="bulb" style="width:auto;height:96px"></canvas><h3>CÔNG TƠ ĐIỆN</h3><div class="t" style="font-size:25px">Tính tiền điện hàng tháng, theo dõi mức dùng điện của gia đình.</div></div>
     </div></div>
   </section>
 
@@ -350,9 +345,9 @@
     <canvas class="circ"></canvas>
     <canvas class="deco ic" data-ic="meter" style="left:34px;top:22px;width:66px;height:99px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:90px;top:22px;width:72px;height:96px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:112px;top:50px;width:60px;height:60px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:174px;top:50px;width:60px;height:60px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:70px"><div class="sub st show">★ TỔNG KẾT ★</div></div>
-    <div class="center st" style="top:130px"><div class="panel" style="display:inline-block;width:1020px;text-align:left"><div class="t" style="font-size:40px;color:#fff;line-height:1.2">Nắm <b style="color:var(--yellow)">cấu tạo – chức năng – ứng dụng</b> của 3 dụng cụ đo điện cơ bản, luôn đảm bảo <b style="color:#ff6b61">an toàn điện</b>.</div></div></div>
-    <div class="center st" style="top:380px"><div class="big" style="font-size:78px">CẢM ƠN CÔ VÀ CÁC BẠN<br>ĐÃ LẮNG NGHE!</div></div>
-    <div class="center st" style="top:600px"><div class="sub" style="color:#fff">Mời đặt câu hỏi ▸</div></div>
+    <div class="center st" style="top:130px"><div class="panel" style="display:inline-block;width:1020px;text-align:left"><div class="t" style="font-size:30px;color:#fff;line-height:1.35">Nắm <b style="color:var(--yellow)">cấu tạo – chức năng – ứng dụng</b> của 3 dụng cụ đo điện cơ bản, luôn đảm bảo <b style="color:#ff6b61">an toàn điện</b>.</div></div></div>
+    <div class="center st" style="top:360px"><div class="big" style="font-size:58px">CẢM ƠN CÔ VÀ CÁC BẠN<br>ĐÃ LẮNG NGHE!</div></div>
+    <div class="center st" style="top:580px"><div class="sub" style="color:#fff">Mời đặt câu hỏi ▸</div></div>
   </section>
 
   <div id="crtoff"><span id="cotx"></span></div>
@@ -362,9 +357,6 @@
 
 <script>
 (function () {
-  (function () { const t = document.createElement('span'); t.style.cssText = 'position:absolute;left:-9999px;top:0;font-size:60px;white-space:nowrap'; t.textContent = 'Hello Wiwi Nghĩa 2026'; document.body.appendChild(t);
-    const chk = () => { t.style.fontFamily = 'monospace'; const a = t.offsetWidth; t.style.fontFamily = "'VT323', monospace"; const b = t.offsetWidth; document.body.classList.toggle('fb', Math.abs(a - b) < 2); }; chk();
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(chk); setTimeout(chk, 2500); setTimeout(chk, 6000); })();
   const wrap = document.getElementById('wrap'), slides = [...document.querySelectorAll('.slide')], N = slides.length;
   function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); wrap.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
   addEventListener('resize', fit); fit();
@@ -577,7 +569,6 @@
     if (slides[idx].dataset.game && !(window.__g14 && window.__g14.done)) return;
     const s = slides[idx], p = pending(s);
     if (p.length) {
-      // phần tử lồng nhau (.st trong .st): hiện theo thứ tự DOM
       const e = p[0]; reveal(e); if (!e.dataset.fx && !e.dataset.ring) blip(660, .06);
       if (e.querySelector('#greet')) typeGreet();
       return;
@@ -587,7 +578,7 @@
   }
   function prev() {
     if (!ready) return;
-    const s = slides[idx]; if (idx > 0) { blip(330, .09); show(idx - 1, true); }
+    if (idx > 0) { blip(330, .09); show(idx - 1, true); }
   }
   const TITLES = ['Trang bìa', 'Thành viên nhóm & phân công', 'Mục tiêu & lộ trình', 'Khởi động: Hình 2.1', 'Đồng hồ vạn năng: chức năng', 'Đồng hồ vạn năng: cấu tạo', 'Núm xoay · thang đo · giắc', 'Ampe kìm: chức năng', 'Ampe kìm: cấu tạo', 'Công tơ điện: chức năng', 'Công tơ điện: cấu tạo', 'So sánh nhanh 3 dụng cụ', 'Ứng dụng trong đời sống', 'Minigame: kiểm tra an toàn', 'Tổng kết & cảm ơn'];
   const menu = document.getElementById('menu'), mg = document.getElementById('mg');
@@ -610,7 +601,7 @@
     else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || function () {}).call(document.documentElement); else document.exitFullscreen && document.exitFullscreen(); }
     else if (k === 'Home') show(0, false); else if (k === 'End') show(N - 1, true);
   });
-  // ----- giật điện: thỉnh thoảng một dòng chữ rung + tách màu, màn hình nháy nhẹ -----
+  // ----- giật điện -----
   function zzt() { if (muted || vSfx <= 0) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = ac.sampleRate * 0.16, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) * (i % 40 < 20 ? 1 : 0.3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = 0.05 * vSfx; s.buffer = b; s.connect(g); g.connect(ac.destination); s.start(); } catch (e) {} }
   function zap() {
     const s = slides[idx]; if (fxOn && !menu.classList.contains('open')) {
@@ -730,7 +721,7 @@
     }
     const question = (html) => { stage.dataset.q = '<div class="gq">' + html + '</div>'; };
 
-    // ----- VOLTY: gọi tên bộ phận (trắc nghiệm đơn giản) -----
+    // ----- VOLTY: gọi tên bộ phận -----
     async function volty() {
       const Q = [['Bộ phận nào của đồng hồ vạn năng dùng để <b>chọn đại lượng và thang đo</b>?', ['Màn hình hiển thị', 'Núm xoay chọn thang đo', 'Giắc cắm que đo', 'Vỏ đồng hồ'], 1, 'Đúng rồi! Xoay NÚM XOAY để chọn đại lượng cần đo và thang đo.'], ['Trên đồng hồ vạn năng, ký hiệu <b>V~</b> là thang đo gì?', ['Điện áp xoay chiều', 'Điện áp một chiều', 'Điện trở', 'Dòng điện'], 0, 'V~ là thang đo ĐIỆN ÁP XOAY CHIỀU. Còn V⎓ là điện áp một chiều.'], ['Que đo của đồng hồ vạn năng được cắm vào <b>bộ phận nào</b>?', ['Màn hình hiển thị', 'Thang đo', 'Giắc cắm que đo (COM, VΩ)', 'Núm xoay'], 2, 'Que đo cắm vào GIẮC CẮM: que đen vào COM, que đỏ vào VΩ.']];
       let score = 0; await say('Chào! Mình là Volty, đồng hồ vạn năng. Trả lời 3 câu hỏi về mình nhé, mỗi câu đúng nạp 1 ô pin!', true);
