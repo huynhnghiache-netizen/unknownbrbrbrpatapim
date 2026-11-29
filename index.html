@@ -24,7 +24,7 @@
   .dark canvas.circ { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 
   /* thanh tiêu đề slide sáng */
-  .bar { position: absolute; left: 40px; right: 236px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .bar { position: absolute; left: 40px; right: 96px; top: 28px; min-height: 84px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 8px 24px; display: flex; flex-direction: column; justify-content: center; }
   .bar small { font-size: 26px; color: var(--yellow); letter-spacing: 1px; line-height: 1; }
   .d { font-style: italic; } .rm { font-weight: 700; }
   .bar h2 { font-weight: 400; font-size: 50px; line-height: 1; letter-spacing: 1px; }
@@ -88,8 +88,8 @@
   body.fb .bar h2 { font-size: 36px; } body.fb .bar small { font-size: 20px; } body.fb .lbl { font-size: 20px; } body.fb .big { font-size: 58px; } body.fb .sub { font-size: 30px; } body.fb .greet { font-size: 26px; }
   body.fb .mc .nm { font-size: 26px; } body.fb .mc .rl { font-size: 20px; } body.fb .fb h3, body.fb .three h3 { font-size: 30px; } body.fb .sb p { font-size: 30px; } body.fb .sb .n { font-size: 30px; } body.fb .warn .it { font-size: 27px; } body.fb .warn .hd { font-size: 30px; }
   body.fb table.cmp { font-size: 22px; } body.fb table.cmp th { font-size: 24px; } body.fb table.cmp td:first-child { font-size: 24px; width: 190px; } body.fb .chip { font-size: 32px; } body.fb #hint { font-size: 15px; } body.fb #menu .it { font-size: 28px; } body.fb #menu .it b { font-size: 28px; }
-  #gear { position: absolute; right: 8px; top: 6px; width: 200px; height: 104px; z-index: 80; background: var(--ink); color: #fff; border: 3px solid #fff; font: 84px/96px 'VT323', monospace; text-align: center; cursor: pointer; }
-  #gear:hover { background: var(--orange); }
+  #gear { position: absolute; right: 14px; top: 14px; width: 58px; height: 58px; z-index: 80; background: var(--ink); border: 3px solid #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+  #gear canvas { width: 36px; height: 36px; image-rendering: pixelated; display: block; transition: transform .35s steps(4); } #gear:hover { background: var(--orange); } #gear:hover canvas { transform: rotate(90deg); }
   #menu { position: absolute; inset: 0; z-index: 90; background: rgba(7,18,43,.95); display: none; padding: 26px 50px; }
   #menu.open { display: block; }
   #menu h3 { font-weight: 400; font-size: 40px; color: var(--yellow); margin-bottom: 8px; letter-spacing: 2px; }
@@ -165,7 +165,7 @@
   #gplay { position: absolute; inset: 0; display: none; }
   #gchar { position: absolute; left: 60px; top: 150px; width: 256px; height: 256px; image-rendering: pixelated; animation: bob 1.6s steps(2) infinite; }
   #gstage { position: absolute; left: 350px; top: 96px; width: 880px; height: 380px; }
-  #gx { position: absolute; right: 224px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 40px; text-align: center; cursor: pointer; z-index: 9; } #gx:hover { background: #ff5a4f; }
+  #gx { position: absolute; right: 84px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 40px; text-align: center; cursor: pointer; z-index: 9; } #gx:hover { background: #ff5a4f; }
   #ghearts { position: absolute; left: 60px; top: 100px; font-size: 40px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
   #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 14px 24px; color: #fff; font-size: 36px; line-height: 1.15; display: none; }
   #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 0 12px; color: var(--yellow); font-size: 28px; border: 3px solid #fff; line-height: 1.1; }
@@ -192,7 +192,7 @@
   <!-- 1: Trang bìa -->
   <section class="slide dark" data-dark="1">
     <canvas class="circ"></canvas>
-    <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:234px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:72px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:350px;top:70px;width:72px;height:72px;transform:scaleX(-1);animation-delay:.2s"></canvas>
+    <canvas class="deco ic" data-ic="meter" style="left:44px;top:22px;width:84px;height:126px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:100px;top:22px;width:96px;height:128px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:150px;top:70px;width:72px;height:72px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:216px;top:70px;width:72px;height:72px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:120px"><div class="sub st show">★ CÔNG NGHỆ 9 ★</div></div>
     <div class="center" style="top:176px"><div class="big">BÀI 2:<br>DỤNG CỤ ĐO ĐIỆN CƠ BẢN</div></div>
     <div class="center" style="top:322px"><div class="sub" style="color:#ffc400;font-size:44px;letter-spacing:2px">Nguyễn Thị Mai Tiên</div></div>
@@ -348,7 +348,7 @@
   <!-- 15: Tổng kết -->
   <section class="slide dark" data-dark="1">
     <canvas class="circ"></canvas>
-    <canvas class="deco ic" data-ic="meter" style="left:34px;top:22px;width:66px;height:99px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:224px;top:22px;width:72px;height:96px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:112px;top:50px;width:60px;height:60px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:308px;top:50px;width:60px;height:60px;transform:scaleX(-1);animation-delay:.2s"></canvas>
+    <canvas class="deco ic" data-ic="meter" style="left:34px;top:22px;width:66px;height:99px"></canvas><canvas class="deco ic" data-ic="clamp" style="right:90px;top:22px;width:72px;height:96px"></canvas><canvas class="spark ic" data-ic="bolt" style="left:112px;top:50px;width:60px;height:60px"></canvas><canvas class="spark ic" data-ic="bolt" style="right:174px;top:50px;width:60px;height:60px;transform:scaleX(-1);animation-delay:.2s"></canvas>
     <div class="center" style="top:70px"><div class="sub st show">★ TỔNG KẾT ★</div></div>
     <div class="center st" style="top:130px"><div class="panel" style="display:inline-block;width:1020px;text-align:left"><div class="t" style="font-size:40px;color:#fff;line-height:1.2">Nắm <b style="color:var(--yellow)">cấu tạo – chức năng – ứng dụng</b> của 3 dụng cụ đo điện cơ bản, luôn đảm bảo <b style="color:#ff6b61">an toàn điện</b>.</div></div></div>
     <div class="center st" style="top:380px"><div class="big" style="font-size:78px">CẢM ƠN CÔ VÀ CÁC BẠN<br>ĐÃ LẮNG NGHE!</div></div>
@@ -357,7 +357,7 @@
 
   <div id="crtoff"><span id="cotx"></span></div>
   <div id="intro"><div id="imeter"><div id="lcdw"><div class="gh">88.88</div><div id="lcd">0.00</div><div class="un" id="lcdu">V⎓</div></div><div id="idial"></div><div id="ilb"><b>V⎓</b><b>V~</b><span></span><b>Ω</b><b>A</b></div></div><div id="ilog"><div></div><div></div><div></div></div><div id="ibar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="itx">BẤM ĐỂ BẬT NGUỒN</div><canvas class="ib" id="ib1" style="left:130px;top:120px"></canvas><canvas class="ib" id="ib2" style="right:130px;top:120px;transform:scaleX(-1)"></canvas><div class="big">⚡ BẬT NGUỒN ⚡</div></div>
-  <div id="flash"></div><div id="gear" title="Chọn slide (G)">≡</div><div id="menu"><h3>CHỌN SLIDE</h3><div id="mset"><div id="bSfx"></div><div id="bBg"></div><div id="bFx"></div></div><div class="x" id="mx">×</div><div class="grid" id="mg"></div><div class="ft">CLICK 1 SLIDE ĐỂ NHẢY TỚI · ESC / G ĐỂ ĐÓNG</div></div><div id="prog"></div>
+  <div id="flash"></div><div id="gear" title="Chọn slide (G)"><canvas id="gearCv" width="15" height="15"></canvas></div><div id="menu"><h3>CHỌN SLIDE</h3><div id="mset"><div id="bSfx"></div><div id="bBg"></div><div id="bFx"></div></div><div class="x" id="mx">×</div><div class="grid" id="mg"></div><div class="ft">CLICK 1 SLIDE ĐỂ NHẢY TỚI · ESC / G ĐỂ ĐÓNG</div></div><div id="prog"></div>
 </div>
 
 <script>
@@ -469,6 +469,7 @@
     return { icon, spr };
   })();
   window.__art = ART;
+  (() => { const cv = document.getElementById('gearCv'), g = cv.getContext('2d'), c = 7, q = Math.PI / 4; g.fillStyle = '#f2f2f2'; for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) { const r = Math.hypot(x - c, y - c), a = ((Math.atan2(y - c, x - c) % q) + q) % q; if ((r <= 5.2 || (r <= 7.2 && Math.min(a, q - a) < 0.26)) && r > 2.3) g.fillRect(x, y, 1, 1); } })();
   function drawIcon(cv, name) {
     if (ART.icon[name]) return ART.icon[name](cv);
     const rows = ICON[name], w = Math.max(...rows.map((r) => r.length)), h = rows.length; cv.width = w; cv.height = h;
