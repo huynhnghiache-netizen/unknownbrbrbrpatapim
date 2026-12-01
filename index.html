@@ -182,6 +182,9 @@
   #gstage { position: absolute; left: 350px; top: 96px; width: 880px; height: 380px; }
   #gx { position: absolute; right: 84px; top: 10px; width: 52px; height: 46px; background: #d6342c; border: 4px solid #fff; color: #fff; font-size: 28px; line-height: 38px; text-align: center; cursor: pointer; z-index: 9; font-weight: 700; } #gx:hover { background: #ff5a4f; }
   #ghearts { position: absolute; left: 60px; top: 100px; font-size: 32px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
+  #gtime { position: absolute; left: 350px; top: 66px; width: 800px; height: 24px; border: 4px solid #fff; background: #07122b; z-index: 6; } #gtime i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #3dff8a; } #gtime.low i { background: #ff3b30; animation: bl .5s steps(1) infinite; } #gtime span { position: absolute; left: 0; right: 0; top: -1px; text-align: center; color: #000; font-weight: 700; font-size: 18px; line-height: 22px; mix-blend-mode: normal; text-shadow: 0 0 4px #fff; }
+  .ghp { position: absolute; left: 350px; top: 62px; width: 800px; display: flex; align-items: center; gap: 14px; color: #fff; font-weight: 700; font-size: 18px; line-height: 1; z-index: 6; } .ghp > div { display: flex; gap: 4px; flex: 1; border: 3px solid #fff; padding: 3px; background: #07122b; } .ghp i { flex: 1; height: 14px; background: #3a1a1a; } .ghp i.on { background: #ff3b30; }
+  .gwhy { margin-top: 12px; color: #fff; background: rgba(0,0,0,.6); border: 3px solid #fff; padding: 8px 14px; font-size: 22px; }
   #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 18px 24px 14px; color: #fff; font-size: 26px; line-height: 1.35; display: none; }
   #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 2px 12px; color: var(--yellow); font-size: 21px; border: 3px solid #fff; line-height: 1.2; font-weight: 700; }
   #gdlg.wait::after { content: '▼'; position: absolute; right: 22px; bottom: 8px; color: var(--yellow); animation: bl .7s steps(1) infinite; }
@@ -529,10 +532,12 @@
       } else if (key === 'clampy') {
         u.disc(16, 9, 9, 'K'); u.disc(16, 9, 8, 'Y'); u.rc(9, 3, 4, 1, 'q'); u.px(8, 5, 'q'); u.px(7, 7, 'q'); u.rc(23, 11, 1, 4, 'y'); u.disc(16, 9, 5, 'K'); u.clr(16, 9, 4); u.rc(15, 12, 3, 3, 'K'); u.clr(16, 9, 4);
         u.box(6, 14, 20, 17, 'Y', 'q', 'y'); u.rc(9, 17, 14, 11, 'K'); face(u, 10, 18, 12, 9, mood); u.rc(11, 29, 3, 1, 'B'); u.rc(18, 29, 3, 1, 'R'); u.box(26, 14, 4, 8, 'R', 'N', 'r');
+        u.rc(8, 0, 16, 1, 'R'); u.rc(6, 1, 2, 9, 'R'); u.rc(24, 1, 2, 9, 'R'); u.rc(5, 4, 1, 5, 'K'); u.rc(26, 4, 1, 5, 'K'); u.rc(5, 9, 3, 1, 'K'); u.rc(24, 9, 3, 1, 'K');   // tai nghe arcade
       } else {
         u.box(3, 1, 26, 30, 'G', 'W', 'g'); u.px(5, 3, 'g'); u.px(26, 3, 'g'); u.rc(7, 4, 18, 13, 'K'); face(u, 8, 5, 16, 11, mood);
         u.rc(7, 19, 18, 5, 'W'); u.rc(8, 20, 7, 1, 'g'); u.rc(8, 22, 10, 1, 'g'); u.rc(20, 20, 4, 3, 'O'); u.rc(6, 25, 20, 5, 'd');
         [9, 14, 19, 24].forEach((x) => { u.rc(x - 1, 26, 3, 3, 'Y'); u.px(x, 27, 'y'); });
+        u.rc(9, 5, 5, 1, 'K'); u.px(13, 6, 'K'); u.rc(18, 5, 5, 1, 'K'); u.px(18, 6, 'K'); u.rc(6, 0, 2, 1, 'Y'); u.rc(15, 0, 2, 1, 'Y'); u.rc(24, 0, 2, 1, 'Y'); u.px(7, 0, 'Y'); u.px(16, 0, 'Y'); u.px(25, 0, 'Y');   // trùm: lông mày giận + vương miện
       }
     };
     return { icon, spr };
@@ -738,6 +743,7 @@
 
   function show(n, full) {
     const oldS = slides[idx], trk = (!full && ready && fxOn && oldS !== slides[n]) ? TRS[n] : null; if (trk) trPrep(oldS); else trClear();
+    if (idx === 13 && n !== 13 && window.__g14 && window.__g14.abort) window.__g14.abort();
     idx = n; { const bk = document.getElementById('brk'); if (bk) bk.classList.remove('off'); } slides.forEach((s, i) => s.classList.toggle('on', i === n)); const s = slides[n];
     document.body.classList.toggle('isdark', !!s.dataset.dark);
     if (trk) s.dataset.tr = '1'; else delete s.dataset.tr;
@@ -805,7 +811,9 @@
   // ----- nút cài đặt trong menu -----
   const LV = [1, .5, 0], pc = (v) => (v <= 0 ? 'TẮT' : Math.round(v * 100) + '%');
   function saveSet() { try { localStorage.setItem('cn9set', JSON.stringify({ s: vSfx, b: vBg, f: fxOn })); } catch (e) {} }
+  window.__snd = { bg: () => (muted ? 0 : vBg), sfx: () => (muted ? 0 : vSfx) };
   function paintSet() {
+    if (window.__onVol) window.__onVol();
     const a = document.getElementById('bSfx'), b = document.getElementById('bBg'), c = document.getElementById('bFx');
     const sEff = muted ? 0 : vSfx, bEff = muted ? 0 : vBg;
     a.textContent = 'ÂM THANH: ' + pc(sEff); a.classList.toggle('off', sEff <= 0); b.textContent = 'NHẠC NỀN: ' + pc(bEff); b.classList.toggle('off', bEff <= 0); c.textContent = 'GIẬT/NHIỄU: ' + (fxOn ? 'BẬT' : 'TẮT'); c.classList.toggle('off', !fxOn);
@@ -886,7 +894,8 @@
     root.innerHTML = '<div class="gt">MINIGAME · KIỂM TRA AN TOÀN</div><div class="gsub" id="gsub">Chọn một nhân vật để thử thách!</div><div id="gsel"></div>' +
       '<div id="gplay"><div id="gx" title="Quay lại chọn nhân vật">✕</div><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gnav"><div id="gback" title="Lùi 1 slide">◀</div><div id="greset" title="Làm lại minigame">⟲</div><div id="gfwd" title="Tiến lên slide sau">▶</div></div>';
     const $ = (id) => document.getElementById(id), sel = $('gsel'), play = $('gplay'), stage = $('gstage'), dlg = $('gdlg'), chr = $('gchar'), hearts = $('ghearts');
-    const INFO = { volty: ['TRẮC NGHIỆM', 'Gọi tên các bộ phận của đồng hồ vạn năng: 3 câu.'], clampy: ['ĐÚNG HAY SAI?', '3 phát biểu về ampe kìm. Ai nói đúng?'], kilo: ['KHÁI NIỆM', 'Công tơ điện và ampe kìm: 3 câu hỏi nhanh.'] };
+    const tbar = document.createElement('div'); tbar.id = 'gtime'; tbar.innerHTML = '<i></i><span></span>'; tbar.style.display = 'none'; play.appendChild(tbar);
+    const INFO = { volty: ['TRẮC NGHIỆM · NHẠC NHẸ', 'Đồng hồ vạn năng: 8 câu bốc ngẫu nhiên từ 24 câu.'], clampy: ['ĐÚNG/SAI · CHẠY ĐUA NHẠC', '12 phát biểu về ampe kìm. Hết nhạc là THUA!'], kilo: ['ĐẤU TRÙM · NHẠC BOSS', 'Công tơ điện: 8 câu bốc từ 26 câu. Trả lời đúng để hạ Kilo.'] };
     const status = {};
     Object.keys(CH).forEach((k) => { const d = document.createElement('div'); d.className = 'gc'; d.innerHTML = '<div class="ck">✔</div><canvas></canvas><div class="nm">' + CH[k].name + '</div><div class="tp">' + INFO[k][0] + '</div><div class="ds">' + INFO[k][1] + '</div>'; sel.appendChild(d); drawSpr(d.querySelector('canvas'), k, 'normal'); d.addEventListener('click', () => { if (!status[k] && !busy) run(k); }); status[k] = false; CH[k].card = d; });
 
@@ -912,63 +921,182 @@
     }
     const question = (html) => { stage.dataset.q = '<div class="gq">' + html + '</div>'; };
 
-    // ----- VOLTY: gọi tên bộ phận -----
-    async function volty() {
-      const Q = [['Bộ phận nào của đồng hồ vạn năng dùng để <b>chọn đại lượng và thang đo</b>?', ['Màn hình hiển thị', 'Núm xoay chọn thang đo', 'Giắc cắm que đo', 'Vỏ đồng hồ'], 1, 'Đúng rồi! Xoay NÚM XOAY để chọn đại lượng cần đo và thang đo.'], ['Trên đồng hồ vạn năng, ký hiệu <b>V~</b> là thang đo gì?', ['Điện áp xoay chiều', 'Điện áp một chiều', 'Điện trở', 'Dòng điện'], 0, 'V~ là thang đo ĐIỆN ÁP XOAY CHIỀU. Còn V⎓ là điện áp một chiều.'], ['Que đo của đồng hồ vạn năng được cắm vào <b>bộ phận nào</b>?', ['Màn hình hiển thị', 'Thang đo', 'Giắc cắm que đo (COM, VΩ)', 'Núm xoay'], 2, 'Que đen thường cắm vào COM; que đỏ thường ở VΩ khi đo điện áp/điện trở. Khi đo dòng điện phải chọn đúng giắc A/mA theo hướng dẫn của máy.']];
-      let score = 0; await say('Chào! Mình là Volty, đồng hồ vạn năng. Trả lời 3 câu hỏi về mình nhé, mỗi câu đúng nạp 1 ô pin!', true);
-      for (let i = 0; i < 3; i++) {
-        question('<b>Câu ' + (i + 1) + '/3:</b> ' + Q[i][0]); await say('Câu số ' + (i + 1) + ', bạn chọn đáp án nào?', false);
-        const r = await choices(Q[i][1]); if (r.i === Q[i][2]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][2]].classList.add('ok'); bad(); mood('sad'); }
-        await say(Q[i][3], true); mood('normal');
-      }
-      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: NẠP PIN</h3><div class="bat"><i></i><i></i><i></i></div><div class="big" id="vr"></div></div>';
-      const is = stage.querySelectorAll('.bat i'); for (let i = 0; i < score; i++) { await sleep(450); is[i].classList.add('on'); tone(500 + i * 220, .15, 'square', .05); }
-      $('vr').textContent = score ? 'PIN ĐÃ NẠP ' + score + '/3 ⚡' : 'PIN HẾT ĐIỆN... THỬ LẠI LẦN SAU!'; mood(score ? 'happy' : 'sad'); await sleep(2600);
+    // ===== ngân hàng câu hỏi (mỗi lần chơi bốc ngẫu nhiên, đáp án xáo trộn) =====
+    const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const M = (q, right, wrong, why) => ({ q, right, wrong, why });
+    const VQ = [
+      M('Bộ phận nào của đồng hồ vạn năng dùng để <b>chọn đại lượng và thang đo</b>?', 'Núm xoay chọn thang đo', ['Màn hình hiển thị', 'Giắc cắm que đo', 'Vỏ đồng hồ'], 'Xoay NÚM XOAY để chọn đại lượng cần đo và thang đo phù hợp.'),
+      M('Ký hiệu <b>V⎓</b> trên núm xoay là thang đo gì?', 'Điện áp một chiều (DC)', ['Điện áp xoay chiều (AC)', 'Điện trở', 'Dòng điện'], 'V⎓ là điện áp một chiều; V~ mới là điện áp xoay chiều.'),
+      M('Ký hiệu <b>V~</b> trên núm xoay là thang đo gì?', 'Điện áp xoay chiều (AC)', ['Điện áp một chiều (DC)', 'Điện trở', 'Dòng điện một chiều'], 'V~ dùng đo điện áp xoay chiều, ví dụ điện áp ổ cắm.'),
+      M('Ký hiệu <b>Ω</b> trên núm xoay dùng để đo đại lượng nào?', 'Điện trở', ['Điện áp', 'Dòng điện', 'Điện năng tiêu thụ'], 'Ω (ôm) là đơn vị của điện trở.'),
+      M('Ký hiệu <b>A</b> trên núm xoay dùng để đo đại lượng nào?', 'Dòng điện', ['Điện áp', 'Điện trở', 'Điện năng'], 'A (ampe) là đơn vị của dòng điện.'),
+      M('Đồng hồ vạn năng có bao nhiêu <b>bộ phận cơ bản</b>?', '7 bộ phận', ['3 bộ phận', '5 bộ phận', '8 bộ phận'], 'Đồng hồ vạn năng: 7 bộ phận. Ampe kìm 8, công tơ điện 3.'),
+      M('Giắc cắm que đo của đồng hồ vạn năng thường có những giắc nào?', 'COM và VΩ (một số mẫu thêm A/mA)', ['ON và OFF', 'kWh và Hz', 'HOLD và MAX'], 'Que đo cắm vào giắc COM, VΩ; một số mẫu có thêm giắc A/mA để đo dòng điện.'),
+      M('<b>Màn hình hiển thị</b> của đồng hồ vạn năng dùng để làm gì?', 'Hiển thị giá trị đo', ['Chọn thang đo', 'Cắm que đo', 'Bật/tắt nguồn'], 'Màn hình cho ta đọc giá trị đo được.'),
+      M('Muốn đo <b>điện áp xoay chiều</b> của ổ cắm (khi có giáo viên hướng dẫn), xoay núm tới thang nào?', 'V~', ['V⎓', 'Ω', 'A'], 'Ổ cắm là điện xoay chiều nên dùng thang V~.'),
+      M('Kiểm tra <b>pin, ắc quy</b> thường dùng thang đo nào?', 'Điện áp một chiều (V⎓)', ['Điện áp xoay chiều (V~)', 'Điện năng (kWh)', 'Hàm kẹp'], 'Pin và ắc quy là nguồn một chiều, nên đo bằng thang điện áp một chiều.'),
+      M('Muốn <b>kiểm tra thông mạch, đứt dây</b>, ta dùng chức năng nào của đồng hồ vạn năng?', 'Đo điện trở / thông mạch', ['Đo điện năng tiêu thụ', 'Kẹp dây dẫn', 'Tính tiền điện'], 'Đồng hồ vạn năng kiểm tra thông mạch, đứt dây bằng chức năng thông mạch / điện trở.'),
+      M('<b>Que đo</b> có tác dụng gì?', 'Tiếp xúc điểm cần đo, đưa tín hiệu vào đồng hồ', ['Hiển thị kết quả', 'Chọn thang đo', 'Tính tiền điện'], 'Que đo cắm vào giắc rồi chạm vào điểm cần đo.'),
+      M('<b>Nút nguồn</b> của đồng hồ vạn năng dùng để làm gì?', 'Bật / tắt đồng hồ', ['Chọn thang đo', 'Giữ que đo', 'Mở hàm kẹp'], 'Nút nguồn để bật hoặc tắt đồng hồ.'),
+      M('<b>Vỏ</b> của đồng hồ vạn năng có tác dụng gì?', 'Bảo vệ và giữ các bộ phận bên trong', ['Hiển thị giá trị đo', 'Kẹp dây dẫn', 'Đo điện trở'], 'Vỏ giữ và bảo vệ các bộ phận bên trong đồng hồ.'),
+      M('Hình 2.1: đồng hồ vạn năng hiện <b>230</b> khi đo ổ cắm. Đó là đại lượng gì?', 'Điện áp (V) của ổ cắm', ['Dòng điện (A)', 'Điện trở (Ω)', 'Điện năng (kWh)'], 'Đồng hồ vạn năng đang đo điện áp của ổ cắm: 230 V.'),
+      M('Đại lượng nào <b>không</b> phải do đồng hồ vạn năng đo chính?', 'Điện năng tiêu thụ trong tháng (kWh)', ['Điện áp', 'Dòng điện', 'Điện trở'], 'Điện năng tiêu thụ (kWh) do công tơ điện đo.'),
+      M('Các <b>thang đo</b> của đồng hồ vạn năng được ghi ở đâu?', 'Quanh núm xoay', ['Trên que đo', 'Trong giắc cắm', 'Trên hàm kẹp'], 'Các thang đo ghi quanh núm xoay chọn thang đo.'),
+      M('Đo điện trở của <b>linh kiện</b> thường gặp khi nào?', 'Khi sửa chữa, kiểm tra mạch', ['Khi tính tiền điện', 'Khi kẹp dây tải', 'Khi đọc công tơ'], 'Đồng hồ vạn năng dùng đo điện trở linh kiện khi sửa chữa.'),
+      M('Muốn thực hành đo <b>điện áp ổ cắm</b>, em cần làm gì cho an toàn?', 'Chỉ làm khi có giáo viên hoặc người có chuyên môn hướng dẫn, giám sát', ['Tự đo một mình cho nhanh', 'Cắm que đo trực tiếp bằng tay ướt', 'Không cần chọn thang đo'], 'An toàn điện: không tự đo ổ cắm; chỉ thực hành khi có người hướng dẫn và giám sát.'),
+      M('Giắc <b>A/mA</b> (có ở một số mẫu) dùng cho việc gì?', 'Đo dòng điện', ['Đo điện áp xoay chiều', 'Bật nguồn', 'Hiển thị'], 'Giắc A/mA để đo dòng điện.'),
+      M('<b>Chức năng chung</b> của đồng hồ vạn năng là gì?', 'Đo nhiều đại lượng: điện áp, dòng điện, điện trở (tùy mẫu)', ['Chỉ đo điện năng tiêu thụ', 'Chỉ kẹp dòng tải', 'Chỉ tính tiền điện'], 'Đồng hồ vạn năng đo được điện áp, dòng điện, điện trở và thông mạch (tùy mẫu).'),
+      M('Bộ phận nào <b>không</b> thuộc 7 bộ phận của đồng hồ vạn năng?', 'Hàm kẹp', ['Que đo', 'Núm xoay chọn thang đo', 'Giắc cắm que đo'], 'Hàm kẹp là bộ phận của ampe kìm.'),
+      M('Bộ phận nào dùng để <b>cắm que đo</b>?', 'Giắc cắm que đo', ['Màn hình hiển thị', 'Vỏ', 'Nút nguồn'], 'Que đo được cắm vào giắc cắm que đo.'),
+      M('Đơn vị đo <b>điện trở</b> là gì?', 'Ôm (Ω)', ['Vôn (V)', 'Ampe (A)', 'Ki-lô-oát giờ (kWh)'], 'Điện trở đo bằng ôm (Ω).'),
+      M('Đơn vị đo <b>điện áp</b> là gì?', 'Vôn (V)', ['Ôm (Ω)', 'Ampe (A)', 'Ki-lô-oát giờ (kWh)'], 'Điện áp đo bằng vôn (V).')
+    ];
+    const CQ = [
+      ['Ampe kìm đo <b>dòng điện xoay chiều</b> bằng hàm kẹp.', true, 'Đúng: ampe kìm kẹp quanh dây để đo dòng AC.'],
+      ['Ampe kìm có thể kiểm tra dòng tải <b>mà không cần cắt dây</b>.', true, 'Đúng: không cần cắt dây.'],
+      ['Ampe kìm dùng để đo <b>điện năng tiêu thụ (kWh)</b> của gia đình.', false, 'Sai: điện năng tiêu thụ do công tơ điện đo.'],
+      ['Ampe kìm có <b>8 bộ phận</b> cơ bản.', true, 'Đúng: 8 bộ phận cơ bản.'],
+      ['Ampe kìm có <b>7 bộ phận</b> cơ bản, giống đồng hồ vạn năng.', false, 'Sai: ampe kìm có 8 bộ phận, đồng hồ vạn năng mới có 7.'],
+      ['<b>Hàm kẹp</b> là bộ phận kẹp quanh dây dẫn để đo dòng điện.', true, 'Đúng.'],
+      ['<b>Lẫy</b> dùng để mở hàm kẹp ra.', true, 'Đúng: lẫy mở hàm kẹp.'],
+      ['Ampe kìm <b>không có</b> màn hình hiển thị.', false, 'Sai: có màn hình hiển thị giá trị đo.'],
+      ['Ampe kìm có <b>núm xoay</b> chọn thang đo.', true, 'Đúng.'],
+      ['Một số mẫu ampe kìm còn đo được <b>dòng điện một chiều (DC)</b>.', true, 'Đúng: một số mẫu đo được cả DC.'],
+      ['Ampe kìm <b>phải cắt đứt dây</b> mới đo được dòng điện.', false, 'Sai: chỉ cần kẹp quanh dây.'],
+      ['Cần dùng ampe kìm <b>đúng hướng dẫn</b> của thiết bị.', true, 'Đúng: an toàn điện là trên hết.'],
+      ['Có thể <b>tự thao tác</b> trên mạch điện đang có điện mà không cần hướng dẫn.', false, 'Sai: không tự thao tác trên mạch điện đang có điện.'],
+      ['Không tự thao tác trên mạch điện <b>đang có điện</b>.', true, 'Đúng.'],
+      ['Ampe kìm dùng để <b>tính tiền điện</b> hàng tháng.', false, 'Sai: công tơ điện mới dùng tính tiền điện.'],
+      ['Công tơ điện dùng để đo <b>điện năng tiêu thụ</b>.', true, 'Đúng.'],
+      ['<b>Đồng hồ vạn năng</b> dùng hàm kẹp để đo dòng điện.', false, 'Sai: hàm kẹp là của ampe kìm.'],
+      ['Ampe kìm thường dùng để kiểm tra <b>dòng tải</b> của dây dẫn.', true, 'Đúng.'],
+      ['<b>Que đo</b> chỉ có ở công tơ điện.', false, 'Sai: que đo có ở đồng hồ vạn năng và ampe kìm.'],
+      ['Công tơ điện có <b>3 bộ phận</b> cơ bản.', true, 'Đúng: màn hình, vỏ, các cực nối điện.'],
+      ['Công tơ điện một pha có <b>8 bộ phận</b>.', false, 'Sai: công tơ điện chỉ có 3 bộ phận.'],
+      ['Đồng hồ vạn năng có <b>7 bộ phận</b> cơ bản.', true, 'Đúng.'],
+      ['Màn hình ampe kìm <b>hiển thị giá trị đo</b> (ví dụ 18.0 A).', true, 'Đúng.'],
+      ['Đơn vị của dòng điện là <b>vôn (V)</b>.', false, 'Sai: dòng điện đo bằng ampe (A).'],
+      ['Đơn vị của dòng điện là <b>ampe (A)</b>.', true, 'Đúng.'],
+      ['<b>Hàm kẹp</b> là bộ phận hiển thị kết quả đo.', false, 'Sai: kết quả hiển thị trên màn hình.'],
+      ['Ampe kìm giúp đo dòng điện mà <b>không làm gián đoạn</b> mạch.', true, 'Đúng: không cần ngắt dây.'],
+      ['Ampe kìm có <b>giắc cắm que đo</b>.', true, 'Đúng: là 1 trong 8 bộ phận.']
+    ];
+    const KQ = [
+      M('Công tơ điện đo <b>đại lượng nào</b>?', 'Điện năng tiêu thụ', ['Điện áp', 'Điện trở', 'Cường độ dòng điện'], 'Công tơ điện đo lượng điện năng tiêu thụ.'),
+      M('Điện năng tiêu thụ ghi trên công tơ có đơn vị là gì?', 'kWh', ['V', 'A', 'Ω'], 'Điện năng đo bằng kWh (ki-lô-oát giờ).'),
+      M('Hộ gia đình dùng mạng điện một pha thường dùng loại công tơ nào?', 'Công tơ điện 1 pha', ['Ampe kìm', 'Đồng hồ vạn năng', 'Công tơ 8 pha'], 'Hộ gia đình một pha dùng công tơ điện 1 pha.'),
+      M('Công tơ điện có mấy <b>bộ phận cơ bản</b>?', '3 bộ phận', ['5 bộ phận', '7 bộ phận', '8 bộ phận'], 'Công tơ điện có 3 bộ phận cơ bản.'),
+      M('Ba bộ phận cơ bản của công tơ điện là gì?', 'Màn hình hiển thị, vỏ, các cực nối điện', ['Hàm kẹp, lẫy, màn hình', 'Núm xoay, que đo, giắc cắm', 'Nút nguồn, que đo, vỏ'], 'Màn hình hiển thị, vỏ và các cực nối điện.'),
+      M('Số hiện trên màn hình công tơ cho biết điều gì?', 'Lượng điện năng đã tiêu thụ (kWh)', ['Điện áp ổ cắm', 'Điện trở dây', 'Dòng điện tức thời'], 'Màn hình hiện số kWh: lượng điện năng đã tiêu thụ.'),
+      M('Dây điện được nối vào công tơ ở đâu?', 'Các cực nối điện ở phía dưới', ['Màn hình hiển thị', 'Hàm kẹp', 'Núm xoay'], 'Dây điện nối vào các cực nối điện ở phía dưới.'),
+      M('Công tơ điện giúp làm việc gì <b>hàng tháng</b>?', 'Tính tiền điện', ['Đo điện trở', 'Kẹp dây tải', 'Kiểm tra pin'], 'Tính điện năng tiêu thụ (kWh) để tính tiền điện.'),
+      M('Dụng cụ nào có <b>8 bộ phận</b> cơ bản?', 'Ampe kìm', ['Đồng hồ vạn năng', 'Công tơ điện', 'Cả ba dụng cụ'], 'Ampe kìm có 8 bộ phận.'),
+      M('Dụng cụ nào có <b>7 bộ phận</b> cơ bản?', 'Đồng hồ vạn năng', ['Ampe kìm', 'Công tơ điện', 'Không dụng cụ nào'], 'Đồng hồ vạn năng có 7 bộ phận.'),
+      M('Dụng cụ nào chỉ có <b>3 bộ phận</b> cơ bản?', 'Công tơ điện', ['Đồng hồ vạn năng', 'Ampe kìm', 'Que đo'], 'Công tơ điện có 3 bộ phận.'),
+      M('Muốn kiểm tra <b>dòng tải trên dây</b> mà không cần cắt dây, ta dùng gì?', 'Ampe kìm', ['Công tơ điện', 'Núm xoay', 'Vỏ đồng hồ'], 'Ampe kìm kiểm tra dòng tải bằng hàm kẹp.'),
+      M('Muốn kiểm tra <b>pin, ắc quy</b>, ta dùng gì?', 'Đồng hồ vạn năng', ['Công tơ điện', 'Hàm kẹp', 'Lẫy mở hàm kẹp'], 'Đồng hồ vạn năng kiểm tra nguồn như pin, ắc quy.'),
+      M('Muốn <b>theo dõi mức dùng điện</b> của gia đình, ta dùng gì?', 'Công tơ điện', ['Ampe kìm', 'Đồng hồ vạn năng', 'Que đo'], 'Công tơ điện theo dõi mức dùng điện của gia đình.'),
+      M('Dụng cụ nào có <b>hàm kẹp</b>?', 'Ampe kìm', ['Đồng hồ vạn năng', 'Công tơ điện', 'Cả hai dụng cụ kia'], 'Hàm kẹp là của ampe kìm.'),
+      M('Trong ba dụng cụ, dụng cụ nào <b>không có núm xoay</b> chọn thang đo?', 'Công tơ điện', ['Đồng hồ vạn năng', 'Ampe kìm', 'Cả ba đều có'], 'Công tơ điện chỉ có màn hình, vỏ và cực nối điện.'),
+      M('Trong ba dụng cụ, dụng cụ nào <b>không có que đo</b>?', 'Công tơ điện', ['Đồng hồ vạn năng', 'Ampe kìm', 'Cả ba đều có'], 'Công tơ điện không có que đo.'),
+      M('Ứng dụng nào đúng với <b>công tơ điện</b>?', 'Tính điện năng tiêu thụ để tính tiền điện', ['Kiểm tra thông mạch', 'Kẹp dây đo dòng tải', 'Đo điện trở linh kiện'], 'Công tơ: tính tiền điện hàng tháng.'),
+      M('Bộ phận nào của công tơ điện <b>bảo vệ</b> các bộ phận bên trong?', 'Vỏ', ['Màn hình hiển thị', 'Các cực nối điện', 'Que đo'], 'Vỏ giữ và bảo vệ các bộ phận bên trong.'),
+      M('Dụng cụ nào dùng để kiểm tra <b>thông mạch, đứt dây</b>?', 'Đồng hồ vạn năng', ['Công tơ điện', 'Công tơ 1 pha', 'Không dụng cụ nào'], 'Đồng hồ vạn năng kiểm tra thông mạch, đứt dây.'),
+      M('Công tơ điện đo điện năng tiêu thụ của ai?', 'Hộ gia đình hoặc doanh nghiệp', ['Chỉ của pin', 'Chỉ của que đo', 'Chỉ của ổ cắm'], 'Công tơ đo điện năng tiêu thụ của hộ gia đình hoặc doanh nghiệp.'),
+      M('Dụng cụ nào kiểm tra <b>nguồn, linh kiện, mạch điện</b>?', 'Đồng hồ vạn năng', ['Công tơ điện', 'Hàm kẹp', 'Vỏ công tơ'], 'Đồng hồ vạn năng kiểm tra nguồn, linh kiện, mạch điện.'),
+      M('Cuối tháng, hiệu hai chỉ số công tơ (cuối tháng trừ đầu tháng) cho biết gì?', 'Điện năng đã dùng trong tháng', ['Điện trở của dây', 'Điện áp lưới điện', 'Số que đo đã dùng'], 'Hiệu hai chỉ số kWh là điện năng đã tiêu thụ trong tháng.'),
+      M('Dùng nhiều thiết bị điện hơn, lâu hơn thì số trên công tơ sẽ…', 'Tăng nhanh hơn', ['Đứng yên', 'Giảm đi', 'Về 0 ngay'], 'Dùng nhiều điện hơn thì kWh tăng nhanh hơn.'),
+      M('Ba dụng cụ: đồng hồ vạn năng, ampe kìm, công tơ điện đều thuộc nhóm nào?', 'Dụng cụ đo điện cơ bản', ['Dụng cụ nấu ăn', 'Dụng cụ cơ khí', 'Đồ chơi điện tử'], 'Đây là các dụng cụ đo điện cơ bản trong bài học.'),
+      M('Ampe kìm kiểm tra dòng tải của <b>đối tượng</b> nào?', 'Dây dẫn', ['Màn hình công tơ', 'Que đo', 'Nút nguồn'], 'Ampe kìm kiểm tra dòng tải của dây dẫn.')
+    ];
+
+    // ===== nhạc nền theo nhân vật (đọc âm lượng từ nút chỉnh) =====
+    const snd = () => window.__snd || { bg: () => .5, sfx: () => 1 };
+    const bgm = {
+      el: null, blocked: false,
+      start(src, loop) { this.stop(); this.blocked = false; const a = new Audio(src); a.loop = !!loop; a.volume = Math.min(1, snd().bg() * .55); this.el = a; const p = a.play(); if (p && p.catch) p.catch(() => { this.blocked = true; }); return a; },
+      stop() { if (this.el) { try { this.el.pause(); } catch (e) {} this.el.onended = null; this.el = null; } },
+      vol() { if (this.el) this.el.volume = Math.min(1, snd().bg() * .55); }
+    };
+    window.__onVol = () => bgm.vol();
+    let timerIv = 0; const killTimer = () => { clearInterval(timerIv); timerIv = 0; tbar.style.display = 'none'; };
+    const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    async function askMC(q, idx, total) {
+      const opts = shuf([{ t: q.right, ok: true }, ...q.wrong.map((t) => ({ t, ok: false }))]);
+      question('<b>Câu ' + (idx + 1) + '/' + total + ':</b> ' + q.q); await say('Câu số ' + (idx + 1) + ', bạn chọn đáp án nào?', false);
+      const r = await choices(opts.map((o) => o.t)); const ok = opts[r.i].ok;
+      if (ok) { r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[opts.findIndex((o) => o.ok)].classList.add('ok'); bad(); mood('sad'); }
+      await say(q.why, true); mood('normal'); return ok;
     }
 
-    // ----- CLAMPY: đúng hay sai -----
+    // ----- VOLTY (nhạc nền nhẹ nhàng): trắc nghiệm đồng hồ vạn năng, 8 câu ngẫu nhiên -----
+    async function volty() {
+      const pool = shuf(VQ).slice(0, 8), T = pool.length; let score = 0; bgm.start('assets/bgm-tata.mp3', true);
+      await say('Chào! Mình là Volty, đồng hồ vạn năng. Trả lời ' + T + ' câu hỏi về mình nhé. Mỗi lần chơi là một bộ câu hỏi khác nhau!', true);
+      for (let i = 0; i < T; i++) if (await askMC(pool[i], i, T)) score++;
+      const pins = score >= 7 ? 3 : score >= 5 ? 2 : score >= 3 ? 1 : 0;
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: NẠP PIN</h3><div class="bat"><i></i><i></i><i></i></div><div class="big" id="vr"></div></div>';
+      const is = stage.querySelectorAll('.bat i'); for (let i = 0; i < pins; i++) { await sleep(450); is[i].classList.add('on'); tone(500 + i * 220, .15, 'square', .05); }
+      $('vr').textContent = score + '/' + T + ' CÂU ĐÚNG · ' + (pins ? 'PIN ' + pins + '/3 ⚡' : 'PIN HẾT ĐIỆN... THỬ LẠI!'); mood(pins ? 'happy' : 'sad'); await sleep(3000); return true;
+    }
+
+    // ----- CLAMPY (nhạc arcade): ĐÚNG/SAI chạy đua với thời gian = độ dài bài nhạc; hết nhạc hoặc hết tim là THUA -----
     async function clampy() {
-      const Q = [['Ampe kìm đo được <b>dòng điện xoay chiều</b> mà <b>không cần tháo hay cắt dây</b>.', true, 'Đúng! Ampe kìm có thể đo dòng mà không cần cắt dây. Vẫn phải dùng đúng hướng dẫn và tuân thủ an toàn điện.'], ['Ampe kìm dùng để đo <b>điện năng tiêu thụ (kWh)</b> của cả gia đình.', false, 'Sai! Đo điện năng tiêu thụ là việc của CÔNG TƠ ĐIỆN. Ampe kìm đo dòng điện.'], ['Ampe kìm có bộ phận <b>hàm kẹp</b> và <b>lẫy mở hàm kẹp</b>.', true, 'Đúng! Hàm kẹp ôm quanh dây, lẫy dùng để mở hàm ra.']];
-      let score = 0; await say('Xin chào, mình là Clampy, ampe kìm! Mình có 3 phát biểu, bạn chọn ĐÚNG hay SAI nhé.', true);
-      for (let i = 0; i < 3; i++) {
-        question('<b>Phát biểu ' + (i + 1) + '/3:</b><br>' + Q[i][0]); await say('Phát biểu số ' + (i + 1) + '... đúng hay sai?', false);
-        const r = await choices(['ĐÚNG ✔', 'SAI ✘'], 'gtf'); const ans = r.i === 0;
-        if (ans === Q[i][1]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][1] ? 0 : 1].classList.add('ok'); bad(); mood('sad'); }
-        await say(Q[i][2], true); mood('normal');
+      const pool = shuf(CQ).slice(0, 12), T = pool.length; let life = 3, score = 0, lose = '';
+      await say('Mình là Clampy! ' + T + ' phát biểu ĐÚNG hay SAI, phải xong TRƯỚC KHI NHẠC HẾT. Sai 3 lần cũng thua. Sẵn sàng chưa?', true);
+      setHearts(life); hearts.style.display = 'block'; dlg.style.display = 'none';
+      const a = bgm.start('assets/bgm-arcade.mp3', false); let DUR = 62, ended = false; const t0 = performance.now();
+      a.addEventListener('loadedmetadata', () => { if (isFinite(a.duration) && a.duration > 5) DUR = a.duration; }); a.onended = () => { ended = true; };
+      const left = () => (ended ? 0 : Math.max(0, DUR - (a.currentTime > 0.05 ? a.currentTime : (performance.now() - t0) / 1000)));
+      let timeRes; const timeP = new Promise((r) => { timeRes = r; });
+      tbar.style.display = 'block'; timerIv = setInterval(() => { const l = left(); tbar.firstChild.style.width = (l / DUR * 100) + '%'; tbar.lastChild.textContent = '⏱ ' + fmt(l); tbar.classList.toggle('low', l < 12); if (l <= 0) { timeRes({ timeout: true }); clearInterval(timerIv); timerIv = 0; } }, 100);
+      for (let i = 0; i < T && !lose; i++) {
+        question('<b>Phát biểu ' + (i + 1) + '/' + T + ':</b><br>' + pool[i][0]); stage.innerHTML = stage.dataset.q;
+        const cp = choices(['ĐÚNG ✔', 'SAI ✘'], 'gtf'); cp.catch(() => {}); const r = await Promise.race([cp, timeP]); if (r.timeout) { lose = 'time'; break; }
+        const ans = r.i === 0, ok = ans === pool[i][1];
+        if (ok) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { life--; setHearts(life); r.el.classList.add('no'); r.all[pool[i][1] ? 0 : 1].classList.add('ok'); bad(); mood('sad'); if (life <= 0) lose = 'life'; }
+        const w = document.createElement('div'); w.className = 'gwhy'; w.textContent = pool[i][2]; stage.appendChild(w);
+        const w0 = performance.now(); while (performance.now() - w0 < (ok ? 700 : 1100) && !lose) { await Promise.race([sleep(100), timeP.then((x) => { lose = 'time'; return x; })]); if (left() <= 0) lose = 'time'; }
+        mood('normal');
+      }
+      const remain = left(); killTimer(); bgm.stop(); hearts.style.display = 'none';
+      if (lose) {
+        stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>' + (lose === 'time' ? 'HẾT NHẠC! HẾT GIỜ!' : 'HẾT TIM!') + '</h3><div class="big">THUA RỒI... THỬ LẠI NHÉ!</div></div>'; mood('sad'); bad(); await sleep(2800); return false;
       }
       stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: THẮP ĐÈN</h3><div class="lamps"><canvas></canvas><canvas></canvas><canvas></canvas></div><div class="big" id="cr"></div></div>';
       const cs = [...stage.querySelectorAll('canvas')]; cs.forEach((c) => bulb(c, false));
-      for (let i = 0; i < score; i++) { await sleep(550); cs[i].classList.add('on'); tone(400 + i * 250, .18, 'square', .05, 900 + i * 250); }
-      $('cr').textContent = score === 3 ? 'SÁNG RỰC! TUYỆT VỜI ⚡' : score ? score + '/3 ĐÈN SÁNG' : 'MẤT ĐIỆN... CỐ LÊN!'; mood(score ? 'happy' : 'sad'); await sleep(2600);
+      for (let i = 0; i < life; i++) { await sleep(550); cs[i].classList.add('on'); tone(400 + i * 250, .18, 'square', .05, 900 + i * 250); }
+      $('cr').textContent = 'THẮNG! ' + score + '/' + T + ' ĐÚNG · CÒN ' + Math.ceil(remain) + 's ⚡'; mood('happy'); await sleep(3000); return true;
     }
 
-    // ----- KILO: khái niệm -----
+    // ----- KILO (nhạc boss): đấu trùm, mỗi câu đúng trừ máu Kilo, sai thì Kilo hồi máu -----
     async function kilo() {
-      const Q = [['Công tơ điện dùng để đo <b>đại lượng nào</b>?', ['Điện áp (V)', 'Cường độ dòng điện (A)', 'Điện năng tiêu thụ (kWh)', 'Điện trở (Ω)'], 2, 'Công tơ điện đo ĐIỆN NĂNG tiêu thụ (kWh) để tính tiền điện.'], ['Công tơ điện một pha có <b>mấy bộ phận chính</b>?', ['2 bộ phận', '3 bộ phận: vỏ, màn hình, cực nối điện', '5 bộ phận', '7 bộ phận'], 1, 'Có 3 bộ phận: vỏ, màn hình hiển thị và các cực nối điện.'], ['Ampe kìm có mấy <b>bộ phận cơ bản</b>?', ['4 bộ phận', '6 bộ phận', '8 bộ phận', '10 bộ phận'], 2, 'Ampe kìm có 8 bộ phận: hàm kẹp, vỏ, lẫy mở hàm, thang đo, núm xoay, màn hình, giắc cắm, que đo.']];
-      let score = 0; await say('Mình là Kilo, công tơ điện. Cuối tháng mình tính tiền điện... nhưng trước hết trả lời 3 câu đã!', true);
-      for (let i = 0; i < 3; i++) {
-        question('<b>Câu ' + (i + 1) + '/3:</b> ' + Q[i][0]); await say('Câu số ' + (i + 1) + ', bạn chọn đáp án nào?', false);
-        const r = await choices(Q[i][1]); if (r.i === Q[i][2]) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[Q[i][2]].classList.add('ok'); bad(); mood('sad'); }
-        await say(Q[i][3], true); mood('normal');
-      }
-      const kwh = 250;
-      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: ĐỌC CHỈ SỐ CÔNG TƠ</h3><div class="bill"><div class="r"><span>Chỉ số minh họa</span><span class="digits" id="kd"><span>0</span><span>0</span><span>0</span></span> kWh</div><div class="r"><span>Kết quả câu hỏi</span><span id="ks">' + score + '/3 câu đúng</span></div><div class="tot" id="kt">KẾT QUẢ: ...</div></div></div>';
+      const pool = shuf(KQ).slice(0, 8), T = pool.length; let score = 0, hp = T; bgm.start('assets/bgm-boss.mp3', true);
+      await say('Ta là KILO, trùm công tơ điện! Trả lời đúng ' + T + ' câu để hạ ta. Câu sai thì ta hồi máu!', true);
+      const hpEl = document.createElement('div'); hpEl.className = 'ghp'; play.appendChild(hpEl); const paintHp = () => { hpEl.innerHTML = '<span>KILO</span><div>' + '<i class="on"></i>'.repeat(hp) + '<i></i>'.repeat(T - hp) + '</div>'; }; paintHp();
+      try {
+        for (let i = 0; i < T; i++) { if (await askMC(pool[i], i, T)) { score++; hp = Math.max(0, hp - 1); } else hp = Math.min(T, hp + 1); paintHp(); }
+      } finally { hpEl.remove(); }
+      const kwh = 250 + score * 10;
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: ĐỌC CHỈ SỐ CÔNG TƠ</h3><div class="bill"><div class="r"><span>Chỉ số minh họa</span><span class="digits" id="kd"><span>0</span><span>0</span><span>0</span></span> kWh</div><div class="r"><span>Kết quả câu hỏi</span><span id="ks">' + score + '/' + T + ' câu đúng</span></div><div class="tot" id="kt">KẾT QUẢ: ...</div></div></div>';
       const ds = [...$('kd').children], tgt = String(kwh).padStart(3, '0');
       for (let t = 0; t < 14; t++) { ds.forEach((d) => (d.textContent = Math.floor(Math.random() * 10))); tone(300 + t * 30, .05, 'square', .03); await sleep(80); }
       ds.forEach((d, i) => (d.textContent = tgt[i]));
-      $('kt').textContent = score === 3 ? 'HOÀN THÀNH XUẤT SẮC!' : score > 0 ? 'ĐÃ NẮM ĐƯỢC MỘT PHẦN!' : 'HÃY ÔN LẠI KIẾN THỨC!';
-      good(); mood(score ? 'happy' : 'sad'); await sleep(3000);
+      $('kt').textContent = hp === 0 ? 'KILO ĐÃ BỊ HẠ GỤC!' : score >= T / 2 ? 'KILO CÒN ' + hp + '/' + T + ' MÁU!' : 'HÃY ÔN LẠI KIẾN THỨC!';
+      good(); mood(score >= T / 2 ? 'happy' : 'sad'); await sleep(3200); return true;
     }
 
     let aborted = false;
-    function abort() { if (!busy) return; aborted = true; const a = [...pend]; pend.clear(); tok++; a.forEach((j) => j('abort')); }
+    function abort() { if (!busy) return; aborted = true; bgm.stop(); killTimer(); const a = [...pend]; pend.clear(); tok++; a.forEach((j) => j('abort')); }
+    G.abort = abort;
     async function run(k) {
       aborted = false;
       busy = true; cur = k; sel.style.display = 'none'; $('gsub').style.display = 'none'; play.style.display = 'block'; mood('normal'); stage.innerHTML = ''; stage.dataset.q = ''; hearts.style.display = 'none';
-      try { await ({ volty, clampy, kilo })[k](); } catch (e) { if (e !== 'abort') console.error(e); }
-      if (!aborted) { status[k] = true; CH[k].card.classList.add('done'); } dlg.style.display = 'none'; tok++; play.style.display = 'none'; sel.style.display = 'flex'; $('gsub').style.display = 'block'; busy = false;
+      let ok = true; try { ok = await ({ volty, clampy, kilo })[k](); } catch (e) { if (e !== 'abort') console.error(e); }
+      bgm.stop(); killTimer(); play.querySelectorAll('.ghp').forEach((e) => e.remove()); hearts.style.display = 'none';
+      if (!aborted && ok !== false) { status[k] = true; CH[k].card.classList.add('done'); } dlg.style.display = 'none'; tok++; play.style.display = 'none'; sel.style.display = 'flex'; $('gsub').style.display = 'block'; busy = false;
       if (Object.values(status).every(Boolean)) { $('gsub').textContent = 'Hoàn thành cả 3 thử thách!'; $('gcont').style.display = 'block'; tone(523, .12, 'square', .05); setTimeout(() => tone(784, .2, 'square', .05), 120); }
-      else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : 'Chọn nhân vật tiếp theo!';
+      else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : ok === false ? 'Thua rồi! Chọn lại để thử lần nữa.' : 'Chọn nhân vật tiếp theo!';
     }
     function next() { window.__slides.show(14, false); }
     $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next);
