@@ -625,7 +625,7 @@
     el.classList.add('show'); if (quiet) return;
     if (el.id === 'brk') brkDropSfx();
     const sl = slides[idx];
-    if (el.dataset.ring) setRings(sl, el.dataset.ring);
+    if (el.dataset.ring) { setRings(sl, el.dataset.ring); tone(760, .1, 'square', .03, 1200); }
     if (el.dataset.fx && FX[el.dataset.fx]) FX[el.dataset.fx](el);
     if (el.classList.contains('mc')) { const n = el.querySelector('.nm'); n.classList.remove('zap'); void n.offsetWidth; n.classList.add('zap'); tone(900, .1, 'square', .03, 300); }
     else if (el.classList.contains('arrow') || el.querySelector('canvas.ic')) tone(500, .15, 'square', .03, 1000);
@@ -779,8 +779,8 @@
   const TITLES = ['Trang bìa', 'Thành viên nhóm & phân công', 'Mục tiêu & lộ trình', 'Khởi động: Hình 2.1', 'Đồng hồ vạn năng: chức năng', 'Đồng hồ vạn năng: cấu tạo', 'Núm xoay · thang đo · giắc', 'Ampe kìm: chức năng', 'Ampe kìm: cấu tạo', 'Công tơ điện: chức năng', 'Công tơ điện: cấu tạo', 'So sánh nhanh 3 dụng cụ', 'Ứng dụng trong đời sống', 'Minigame: kiểm tra an toàn', 'Tổng kết & cảm ơn'];
   const menu = document.getElementById('menu'), mg = document.getElementById('mg');
   TITLES.forEach((t, i) => { const d = document.createElement('div'); d.className = 'it'; d.innerHTML = '<b>' + (i + 1) + '</b>' + t; d.addEventListener('click', () => { closeMenu(); blip(500, .08); show(i, false); }); mg.appendChild(d); });
-  function openMenu() { [...mg.children].forEach((e, i) => e.classList.toggle('cur', i === idx)); menu.classList.add('open'); }
-  function closeMenu() { menu.classList.remove('open'); }
+  function openMenu() { [...mg.children].forEach((e, i) => e.classList.toggle('cur', i === idx)); menu.classList.add('open'); tone(600, .07, 'square', .04, 900); }
+  function closeMenu() { if (menu.classList.contains('open')) tone(520, .07, 'square', .04, 300); menu.classList.remove('open'); }
   const menuOpen = () => menu.classList.contains('open');
   document.getElementById('gear').addEventListener('click', () => (menuOpen() ? closeMenu() : openMenu()));
   document.getElementById('mx').addEventListener('click', closeMenu);
@@ -1099,10 +1099,10 @@
       else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : ok === false ? 'Thua rồi! Chọn lại để thử lần nữa.' : 'Chọn nhân vật tiếp theo!';
     }
     function next() { window.__slides.show(14, false); }
-    $('gx').addEventListener('click', abort); $('gcont').addEventListener('click', next);
-    $('gback').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); const curIdx = window.__slides.idx(); window.__slides.show(Math.max(0, curIdx - 1), true); });
-    $('gfwd').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); window.__slides.show(14, false); });
-    $('greset').addEventListener('click', (ev) => { ev.stopPropagation(); abort(); setTimeout(() => { Object.keys(status).forEach((k) => { status[k] = false; CH[k].card.classList.remove('done'); }); $('gcont').style.display = 'none'; $('gsub').textContent = 'Chọn một nhân vật để thử thách!'; }, 80); });
+    $('gx').addEventListener('click', () => { tone(300, .1, 'square', .04, 150); abort(); }); $('gcont').addEventListener('click', next);
+    $('gback').addEventListener('click', (ev) => { ev.stopPropagation(); tone(480, .07, 'square', .04, 700); abort(); const curIdx = window.__slides.idx(); window.__slides.show(Math.max(0, curIdx - 1), true); });
+    $('gfwd').addEventListener('click', (ev) => { ev.stopPropagation(); tone(480, .07, 'square', .04, 700); abort(); window.__slides.show(14, false); });
+    $('greset').addEventListener('click', (ev) => { ev.stopPropagation(); tone(480, .07, 'square', .04, 700); abort(); setTimeout(() => { Object.keys(status).forEach((k) => { status[k] = false; CH[k].card.classList.remove('done'); }); $('gcont').style.display = 'none'; $('gsub').textContent = 'Chọn một nhân vật để thử thách!'; }, 80); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && play.style.display === 'block') abort(); if ((e.key === 'n' || e.key === 'N') && window.__slides.idx() === 13) next(); if ((e.key === 'Enter' || e.key === ' ') && dlg.classList.contains('wait')) { e.preventDefault(); dlg.click(); } });
     G.skip = next;
   } catch (e) { console.error('minigame', e); if (window.__g14) window.__g14.fail = true; }
