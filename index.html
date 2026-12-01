@@ -200,25 +200,33 @@
   .bill { display: inline-block; background: #fff; color: var(--ink); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); padding: 16px 34px; text-align: left; min-width: 560px; } .bill .r { display: flex; justify-content: space-between; font-size: 27px; margin-bottom: 8px; align-items: center; } .bill .tot { font-size: 46px; color: var(--red); border-top: 4px dashed var(--ink); margin-top: 10px; padding-top: 8px; font-weight: 700; }
   .digits { display: inline-flex; gap: 6px; } .digits span { background: #101828; color: #fff; padding: 2px 10px; border: 3px solid #fff; font-weight: 700; }
 
-  /* ===== chuyển cảnh điện ảnh ===== */
+  /* ===== chuyển cảnh + cầu dao ===== */
   #tr { position: absolute; inset: 0; z-index: 40; pointer-events: none; display: none; overflow: hidden; }
   #tr.run { display: block; }
+  #trb { position: absolute; inset: 0; display: none; background: linear-gradient(#050816, #101a3a 70%, #1a2450); } #trb.on { display: block; }
+  #blackout { position: absolute; inset: 0; z-index: 200; background: #000; display: none; opacity: 1; }
   body.nofx #tr { display: none !important; }
   .slide.enter[data-tr] { animation: none; }
-  #tr .trfull, #tr .trpc, #tr .trgrp, #tr .trcv, #tr .trfl, #tr .trblk, #tr .trh { position: absolute; inset: 0; }
-  #tr .trfull > .slide, #tr .trpc > .slide { display: block; }
+  #tr .trfull, #tr .trpc, #tr .trcv, #tr .trfl { position: absolute; inset: 0; } #tr .trfull > .slide { display: block; }
   #tr .trfl { pointer-events: none; } #tr .trcv { width: 1280px; height: 720px; }
-  #tr .trpop { position: absolute; font-weight: 700; letter-spacing: 3px; white-space: nowrap; text-shadow: 5px 5px 0 #101828, -3px -3px 0 #101828, 3px -3px 0 #101828, -3px 3px 0 #101828; }
-  #tr .trjaw { position: absolute; left: 0; width: 1280px; } #tr .trjaw .jb { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #ff8a00 0 78px, #e07700 78px 80px); border: 6px solid #101828; border-left: 0; border-right: 0; }
-  #tr .trlcd { position: absolute; left: 50%; top: 50%; margin: -52px 0 0 -230px; width: 460px; height: 104px; line-height: 104px; text-align: center; background: #101828; border: 8px solid #ffc400; box-shadow: 10px 10px 0 #0006; color: #7dff9a; font: 700 56px/104px monospace; letter-spacing: 4px; }
-  #tr .trwarn { position: absolute; left: 50%; top: 50%; margin: -56px 0 0 -300px; width: 600px; height: 112px; line-height: 112px; text-align: center; background: #ff2d3d; color: #fff; font-size: 62px; font-weight: 700; letter-spacing: 6px; border: 8px solid #101828; box-shadow: 10px 10px 0 #101828; }
-  #tr .trblk { background: #000; } #tr .trline { position: absolute; left: 0; right: 0; top: 357px; height: 6px; background: #fff; box-shadow: 0 0 24px 6px #7dd0ff; transform-origin: center; }
-  #tr .trh { background: #000; } #tr .trh.t { bottom: 50%; } #tr .trh.b { top: 50%; }
+  .brk { position: absolute; left: 900px; top: 556px; width: 340px; height: 112px; z-index: 5; cursor: pointer; }
+  .brk .bp { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #d6dded 0 6px, #c9d3e6 6px 12px); border: 6px solid #101828; box-shadow: 8px 8px 0 #101828; }
+  .brk .bt { position: absolute; left: 12px; top: 10px; padding: 3px 8px; background: #101828; color: #ffc400; font-weight: 700; font-size: 16px; letter-spacing: 2px; }
+  .brk .bs { position: absolute; left: 70px; top: 52px; width: 200px; height: 34px; background: #101828; border: 4px solid #4a5775; }
+  .brk .bh { position: absolute; top: 40px; left: 52px; width: 66px; height: 58px; background: #ff2d3d; border: 5px solid #101828; box-shadow: inset -9px 0 0 #b81d2a; transition: left .15s steps(3), background .15s; }
+  .brk .bh::after { content: ''; position: absolute; top: 12px; bottom: 12px; left: 22px; width: 8px; background: #101828; }
+  .brk.off .bh { left: 222px; background: #7a2630; box-shadow: none; }
+  .brk .bl { position: absolute; top: 14px; font-weight: 700; font-size: 15px; } .brk .bl.on { left: 160px; color: #1b9c4a; } .brk .bl.of { left: 232px; color: #ff2d3d; }
+  .brk .bd { position: absolute; right: 14px; top: 12px; width: 22px; height: 22px; background: #2bd35f; border: 4px solid #101828; } .brk.off .bd { background: #4a2020; }
+  .brk:not(.off) .bh { animation: brkp 1s steps(2) infinite; } @keyframes brkp { 50% { filter: brightness(1.35); } }
+  .brk.show { animation: brkdrop .9s ease-in 1; } @keyframes brkdrop { 0% { transform: translateY(-640px); } 58% { transform: none; } 74% { transform: translateY(-26px); } 88% { transform: none; } 94% { transform: translateY(-6px); } 100% { transform: none; } }
 </style>
 </head>
 <body>
 <div id="wrap">
+<div id="trb"></div>
 <div id="tr"></div>
+<div id="blackout"></div>
 
   <!-- 1: Trang bìa -->
   <section class="slide dark" data-dark="1">
@@ -330,6 +338,7 @@
         <div class="box st" data-ring="325,403,#00e5ff;415,403" style="margin-top:16px"><span class="lbl">GIẮC CẮM QUE ĐO</span><div class="t" style="font-size:24px">Nơi cắm que đo, thường có giắc <b>COM</b>, <b>VΩ</b>; một số mẫu có thêm giắc <b>A/mA</b> để đo dòng điện.</div></div>
       </div>
     </div>
+    <div class="brk st" id="brk"><div class="bp"></div><div class="bt">CẦU DAO</div><div class="bs"></div><div class="bh"></div><div class="bl on">ON</div><div class="bl of">OFF</div><div class="bd"></div></div>
   </section>
 
   <!-- 8: Ampe kìm - chức năng -->
@@ -609,6 +618,7 @@
   const stepsOf = (s) => [...s.querySelectorAll('.st')].filter((e) => !e.classList.contains('show') || e.closest('.st') !== e || true).filter((e) => !e.classList.contains('initial'));
   function reveal(el, quiet) {
     el.classList.add('show'); if (quiet) return;
+    if (el.id === 'brk') brkDropSfx();
     const sl = slides[idx];
     if (el.dataset.ring) setRings(sl, el.dataset.ring);
     if (el.dataset.fx && FX[el.dataset.fx]) FX[el.dataset.fx](el);
@@ -620,13 +630,24 @@
     typer = setInterval(() => { i += 1; g.textContent = full.slice(0, i); if (i % 2 === 0) blip(520 + (i % 5) * 40, .03); if (i >= full.length) { clearInterval(typer); g.classList.remove('cursor'); g.dataset.done = 1; done && done(); } }, 28);
   }
 
-  // ===== chuyển cảnh điện ảnh: cắt / vỡ / kẹp / cuộn số / quá tải (chỉ khi bấm tiến, tắt khi bỏ hiệu ứng) =====
-  const TRS = { 2: 'bolt', 5: 'scan', 8: 'jaw', 11: 'odo', 13: 'over' };
-  const trEl = document.getElementById('tr'), wrapEl = document.getElementById('wrap');
-  let trTok = 0, trRAF = 0, trParts = [], trDraws = [], trCv = null, trShake = null;
+  // ===== chuyển cảnh điện ảnh =====
+  //  slide 4→5: sét đánh xuống slide, tan thành bụi, rơi, gió thổi bay, slide mới rơi từ trời xuống
+  //  slide 7→8: cầu dao (bấm vào cầu dao mới chuyển; Enter/click thường không có tác dụng), tối thui rồi bật sáng lại
+  const TRS = { 4: 'strike' };
+  const trEl = document.getElementById('tr'), trb = document.getElementById('trb'), blackout = document.getElementById('blackout'), wrapEl = document.getElementById('wrap');
+  let trTok = 0, trRAF = 0, trParts = [], trDraws = [], trCv = null, trShake = null, trHold = [], trLock = false, trWind = 0, trLockT = 0;
   const twait = (ms) => new Promise((r) => setTimeout(r, ms));
   const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
-  function trClear() { trTok++; cancelAnimationFrame(trRAF); trParts = []; trDraws = []; trCv = null; if (trShake) { trShake.cancel(); trShake = null; } trEl.className = ''; trEl.innerHTML = ''; }
+  function trClear() { trTok++; cancelAnimationFrame(trRAF); trParts = []; trDraws = []; trCv = null; trWind = 0; trLock = false; clearTimeout(trLockT); if (trShake) { trShake.cancel(); trShake = null; } trHold.forEach((a) => { try { a.cancel(); } catch (e) {} }); trHold = []; trEl.className = ''; trEl.innerHTML = ''; trb.className = ''; }
+  // ----- âm thanh: file thật (sét, công tắc) + tổng hợp (gió, rầm) -----
+  const SFXB = {};
+  function loadSfx() { const c = A(); if (!c) return; ['thunder', 'switch-off', 'switch-on'].forEach((n) => { if (n in SFXB) return; SFXB[n] = null; fetch('assets/sfx-' + n + '.mp3').then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b)).then((d) => { SFXB[n] = d; }).catch(() => {}); }); }
+  function sfx(n, v, rate) { if (muted || vSfx <= 0) return true; const c = A(), b = SFXB[n]; if (!c || !b) return false; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = Math.min(1, (v || 1) * vSfx); s.connect(g); g.connect(c.destination); s.start(); return true; }
+  function noiseBuf(c, sec) { const n = Math.floor(c.sampleRate * sec), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
+  function windSfx(sec, vol) { try { if (muted || vSfx <= 0) return; const c = A(); if (!c) return; const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime; s.buffer = noiseBuf(c, sec + .2); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(1100, t + sec * .45); f.frequency.linearRampToValueAtTime(350, t + sec); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.35 * (vol || 1) * vSfx, t + sec * .35); g.gain.linearRampToValueAtTime(0.0001, t + sec); s.connect(f); f.connect(g); g.connect(c.destination); s.start(); } catch (e) {} }
+  function thud(vol) { try { const c = A(); if (!c || muted || vSfx <= 0) return; const n = c.sampleRate * 0.35, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.5); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); f.type = 'lowpass'; f.frequency.value = 260; g.gain.value = (vol || 0.5) * vSfx; s.buffer = b; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); tone(70, .3, 'sine', .12 * (vol || 1), 35); } catch (e) {} }
+  const crackle = (n) => { for (let i = 0; i < n; i++) setTimeout(() => tone(rnd(180, 700), .03, 'sawtooth', .025, rnd(90, 300)), i * 55); };
+  // ----- lớp hiệu ứng -----
   function deepClone(src) {
     const c = src.cloneNode(true), a = src.querySelectorAll('canvas'), b = c.querySelectorAll('canvas');
     a.forEach((cv, i) => { try { b[i].width = cv.width; b[i].height = cv.height; b[i].getContext('2d').drawImage(cv, 0, 0); } catch (e) {} });
@@ -634,16 +655,24 @@
     c.classList.remove('enter'); c.classList.add('on'); c.style.animation = 'none'; c.dataset.tr = '1'; return c;
   }
   function trPrep(oldS) {
-    trClear(); trEl.className = 'run';
+    trClear(); trEl.className = 'run'; trLock = true; trLockT = setTimeout(() => { trLock = false; }, 9000);
     const full = document.createElement('div'); full.className = 'trfull'; full.appendChild(deepClone(oldS)); trEl.appendChild(full);
     trCv = document.createElement('canvas'); trCv.width = 1280; trCv.height = 720; trCv.className = 'trcv'; trEl.appendChild(trCv);
     const g = trCv.getContext('2d'); let last = performance.now();
     (function loop(now) {
       trRAF = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      g.clearRect(0, 0, 1280, 720);
-      trDraws.forEach((f) => f(g, now));
-      trParts = trParts.filter((p) => p.life > 0);
-      trParts.forEach((p) => { p.life -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); });
+      g.clearRect(0, 0, 1280, 720); trDraws.forEach((f) => f(g, now));
+      const W = trWind;
+      trParts = trParts.filter((p) => (p.d ? p.x < 1400 && p.y < 800 : p.life > 0));
+      trParts.forEach((p) => {
+        if (p.d) {                                                   // bụi: rơi xuống, nằm thành đống, gió thổi bay
+          if (p.rest) { if (W > 0 && Math.random() < 0.02 + W * 0.1) { p.rest = false; p.vy = -rnd(80, 480); p.vx = rnd(20, 120); } else { g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); return; } }
+          p.vx += (W * 1500 * p.m + Math.sin(now / 160 + p.y * .02) * 90 * W) * dt; p.vy += (900 * (1 - W * .86) + Math.cos(now / 130 + p.x * .03) * 260 * W) * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          if (W < .05 && p.y >= p.floor) { p.y = p.floor; p.rest = true; p.vx = p.vy = 0; }
+          g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); return;
+        }
+        p.life -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; g.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+      });
       g.globalAlpha = 1;
     })(performance.now());
   }
@@ -651,104 +680,69 @@
   const SPARK = ['#ffd400', '#ffffff', '#00e5ff', '#ff8a00'];
   function shk(px, ms) { if (trShake) trShake.cancel(); const kf = []; for (let i = 0; i < 9; i++) kf.push({ translate: rnd(-px, px) + 'px ' + rnd(-px, px) + 'px' }); kf.push({ translate: '0 0' }); trShake = wrapEl.animate(kf, { duration: ms, easing: 'linear' }); }
   function flash(col, ms, peak) { const d = document.createElement('div'); d.className = 'trfl'; d.style.background = col; trEl.appendChild(d); d.animate([{ opacity: peak }, { opacity: 0 }], { duration: ms, easing: 'ease-out' }).finished.then(() => d.remove()).catch(() => {}); }
-  function pop(txt, x, y, col, size) { const d = document.createElement('div'); d.className = 'trpop'; d.textContent = txt; d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;color:' + col + ';font-size:' + (size || 56) + 'px'; trEl.appendChild(d); d.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.25)', opacity: 1, offset: .2 }, { transform: 'translate(-50%,-70%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-110%) scale(1)', opacity: 0 }], { duration: 1100, easing: 'steps(14)' }).finished.then(() => d.remove()).catch(() => {}); }
-  function thud(vol) { try { const c = A(); if (!c || muted || vSfx <= 0) return; const n = c.sampleRate * 0.35, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.5); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); f.type = 'lowpass'; f.frequency.value = 260; g.gain.value = (vol || 0.5) * vSfx; s.buffer = b; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); tone(70, .3, 'sine', .12 * (vol || 1), 35); } catch (e) {} }
-  function piece(oldS, clip) { const d = document.createElement('div'); d.className = 'trpc'; if (clip) d.style.clipPath = clip; d.appendChild(deepClone(oldS)); trEl.insertBefore(d, trCv); return d; }
-  const an = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'forwards' }, o)).finished.catch(() => {});
   const glow = (g, pts, a, w) => { g.lineJoin = 'miter'; [[w * 4, 'rgba(0,229,255,.25)'], [w * 2, 'rgba(255,212,0,.6)'], [w * 0.7, '#fff']].forEach(([lw, col]) => { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }); g.globalAlpha = 1; };
+  const an = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'forwards' }, o)); trHold.push(a); return a.finished.catch(() => {}); };
 
-  // 1) TIA ĐIỆN: sét bổ đôi slide, hai nửa bật ra
-  async function trBolt(tok, oldS) {
-    const pts = []; let x = 640 + rnd(-120, 120); for (let y = 0; y <= 720; y += 48) { pts.push([x, y]); x = Math.max(320, Math.min(960, x + rnd(-70, 70))); } pts.push([x, 720]);
-    let prog = 0, al = 1; const br = [[3, 4], [8, 5], [11, 4]].map(([i, n]) => { const s = []; let bx = pts[i][0], by = pts[i][1]; const dir = i % 2 ? 1 : -1; for (let k = 0; k <= n; k++) { s.push([bx, by]); bx += dir * rnd(25, 60); by += rnd(20, 48); } return s; });
-    trDraws.push((g) => { const k = Math.max(2, Math.ceil(prog * pts.length)); glow(g, pts.slice(0, k), al, 9); br.forEach((b) => glow(g, b.slice(0, Math.ceil(b.length * prog)), al * .9, 5)); });
-    await twait(180); if (tok !== trTok) return;
-    zzt(); tone(1200, .3, 'sawtooth', .06, 90);
-    for (let k = 1; k <= 5; k++) { prog = k / 5; await twait(28); }
-    flash('#ffffff', 220, .95); shk(16, 380); thud(.6);
-    pts.forEach(([px, py], i) => { if (i % 2 === 0) burst(px, py, 7, SPARK, 520, 700, .9); });
-    pop('⚡ 220V', pts[7][0], pts[7][1] - 30, '#ffd400', 64);
-    await twait(280); if (tok !== trTok) return;
-    const L = 'polygon(0 0,' + pts.map((p) => p[0] + 'px ' + p[1] + 'px').join(',') + ',0 720px)', R = 'polygon(1280px 0,' + pts.map((p) => p[0] + 'px ' + p[1] + 'px').join(',') + ',1280px 720px)';
-    const a = piece(oldS, L), b = piece(oldS, R); trEl.querySelector('.trfull').remove();
-    an(a, [{ transform: 'none' }, { transform: 'translate(-60px,10px) rotate(-1deg)', offset: .25 }, { transform: 'translate(-1300px,90px) rotate(-9deg)' }], { duration: 950, easing: 'cubic-bezier(.5,0,.8,.5)' });
-    an(b, [{ transform: 'none' }, { transform: 'translate(60px,-10px) rotate(1deg)', offset: .25 }, { transform: 'translate(1300px,-60px) rotate(8deg)' }], { duration: 950, easing: 'cubic-bezier(.5,0,.8,.5)' });
-    for (let i = 0; i < 6; i++) { burst(pts[i * 2][0], pts[i * 2][1], 5, SPARK, 360, 500, .7); await twait(60); }
-    const t0 = performance.now(); while (al > 0 && tok === trTok) { al = Math.max(0, 1 - (performance.now() - t0) / 500); await twait(30); }
-    await twait(350);
-  }
-  // 2) KIM ĐO QUÉT: kim đỏ quét ngang, slide cũ tan thành bụi pixel, số đo tăng dần
-  async function trScan(tok, oldS) {
-    const T = 40, C = 32, R = 18, lag = [], gone = []; for (let i = 0; i < C * R; i++) { lag.push(rnd(0, 230)); gone.push(false); }
-    const full = trEl.querySelector('.trfull'); let nx = -10, dirty = true; const PAL = ['#1f6bff', '#ffffff', '#ffc400', '#101828', '#ff8a00'];
-    trDraws.push((g, now) => {
-      g.fillStyle = 'rgba(255,45,61,.25)'; g.fillRect(nx - 14, 0, 28, 720); g.fillStyle = '#ff2d3d'; g.fillRect(nx - 3, 0, 6, 720); g.fillStyle = '#fff'; g.fillRect(nx - 1, 0, 2, 720);
-      const v = Math.max(0, Math.min(220, Math.round(nx / 1280 * 220)));
-      g.fillStyle = '#101828'; g.fillRect(nx - 70, 24, 140, 56); g.strokeStyle = '#ffc400'; g.lineWidth = 4; g.strokeRect(nx - 70, 24, 140, 56); g.fillStyle = '#7dff9a'; g.font = '700 34px monospace'; g.textAlign = 'center'; g.fillText(('00' + v).slice(-3) + ' V', nx, 64);
-    });
-    const t0 = performance.now(), DUR = 1050; let lastTick = 0;
-    while (tok === trTok) {
-      const u = Math.min(1, (performance.now() - t0) / DUR); nx = -10 + 1310 * u;
-      if (performance.now() - lastTick > 55) { lastTick = performance.now(); tone(350 + u * 900, .04, 'square', .02); }
-      for (let i = 0; i < C * R; i++) if (!gone[i]) { const cx = (i % C) * T + T / 2; if (nx - cx > lag[i]) { gone[i] = true; dirty = true; const tx = (i % C) * T, ty = Math.floor(i / C) * T; for (let k = 0; k < 2; k++) trParts.push({ x: tx + rnd(0, T - 8), y: ty + rnd(0, T - 8), vx: rnd(-40, 160), vy: rnd(-120, 40), g: rnd(500, 1100), life: rnd(.5, 1), c: pick(PAL), s: pick([6, 8, 10]) }); } }
-      if (dirty) { dirty = false; let d = ''; for (let i = 0; i < C * R; i++) if (!gone[i]) d += 'M' + (i % C) * T + ' ' + Math.floor(i / C) * T + 'h' + T + 'v' + T + 'h-' + T + 'z'; full.style.clipPath = d ? "path('" + d + "')" : 'inset(0 0 100% 0)'; }
-      if (u >= 1 && gone.every(Boolean)) break; if (u >= 1 && performance.now() - t0 > DUR + 450) break;
+  // ===== SÉT ĐÁNH: slide 4 tan thành bụi, rơi, gió thổi bay, slide 5 rơi từ trời xuống =====
+  async function trStrike(tok, oldS, s) {
+    s.animate([{ transform: 'translateY(-130%)' }, { transform: 'translateY(-130%)' }], { duration: 1, fill: 'forwards' }); trHold.push(s.getAnimations().pop());       // slide mới đợi trên trời
+    const full = trEl.querySelector('.trfull'); trb.className = 'on';
+    const dim = document.createElement('div'); dim.className = 'trfl'; dim.style.background = '#050816'; trEl.insertBefore(dim, trCv); an(dim, [{ opacity: 0 }, { opacity: .5 }], { duration: 500 });
+    tone(48, 1.2, 'sine', .12, 30); await twait(550); if (tok !== trTok) return;
+    // tia sét từ trời đánh thẳng xuống slide
+    const sx = 640 + rnd(-110, 110), sy = 330 + rnd(-40, 60), pts = []; let x = sx + rnd(-70, 70); for (let y = 0; y < sy; y += 38) { pts.push([x, y]); x += (sx - x) * .22 + rnd(-46, 46); } pts.push([sx, sy]);
+    const br = [3, 6, 8].filter((i) => i < pts.length).map((i) => { const b = []; let bx = pts[i][0], by = pts[i][1]; const d = i % 2 ? 1 : -1; for (let k = 0; k < 5; k++) { b.push([bx, by]); bx += d * rnd(22, 60); by += rnd(18, 46); } return b; });
+    let prog = 0, al = 1; trDraws.push((g) => { const k = Math.max(2, Math.ceil(prog * pts.length)); glow(g, pts.slice(0, k), al, 9); br.forEach((b) => glow(g, b.slice(0, Math.ceil(b.length * prog)), al * .9, 5)); if (prog >= 1) { g.globalAlpha = al * .7; g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.arc(sx, sy, (1 - al) * 260 + 8, 0, 6.3); g.stroke(); g.globalAlpha = 1; } });
+    for (let k = 1; k <= 4; k++) { prog = k / 4; await twait(24); }
+    if (!sfx('thunder', 1)) { zzt(); thud(1); }
+    flash('#ffffff', 420, 1); shk(24, 650); burst(sx, sy, 70, SPARK, 800, 800, 1); crackle(10);
+    const t1 = performance.now(); (async () => { while (al > 0 && tok === trTok) { al = Math.max(0, 1 - (performance.now() - t1) / 650); await twait(30); } })();
+    await twait(220); if (tok !== trTok) return;
+    // slide tan thành bụi từ điểm sét đánh lan ra
+    const T = 40, C = 32, R = 18, N = C * R, gone = new Array(N).fill(false), at = []; let maxD = 0; for (let i = 0; i < N; i++) { const cx = (i % C) * T + T / 2, cy = Math.floor(i / C) * T + T / 2, d = Math.hypot(cx - sx, cy - sy); maxD = Math.max(maxD, d); at.push(d); }
+    const tms = at.map((d) => d / maxD * 1000 + rnd(0, 160)); const PAL = ['#f4f6fb', '#1f6bff', '#101828', '#ffc400', '#cfd6e6', '#ffffff'];
+    const t0 = performance.now(); let dirty = true, left = N;
+    while (left > 0 && tok === trTok) {
+      const el = performance.now() - t0;
+      for (let i = 0; i < N; i++) if (!gone[i] && el > tms[i]) { gone[i] = true; left--; dirty = true; const tx = (i % C) * T, ty = Math.floor(i / C) * T, ang = Math.atan2(ty - sy, tx - sx); for (let k = 0; k < 3; k++) { const px = tx + rnd(0, T - 10), fl = 712 - rnd(0, 36) - 90 * Math.exp(-Math.pow((px - 640) / 330, 2)) * Math.random(); trParts.push({ d: 1, x: px, y: ty + rnd(0, T - 10), vx: Math.cos(ang) * rnd(30, 260), vy: Math.sin(ang) * rnd(30, 200) - rnd(0, 140), c: pick(PAL), s: pick([6, 8, 10, 12]), m: rnd(.5, 1.2), floor: fl, rest: false }); } }
+      if (dirty) { dirty = false; let d = ''; for (let i = 0; i < N; i++) if (!gone[i]) d += 'M' + (i % C) * T + ' ' + Math.floor(i / C) * T + 'h' + T + 'v' + T + 'h-' + T + 'z'; full.style.clipPath = d ? "path('" + d + "')" : 'inset(0 0 100% 0)'; }
+      if (Math.random() < .5) tone(rnd(160, 420), .03, 'sawtooth', .02, rnd(80, 200));
       await twait(16);
     }
-    if (tok !== trTok) return; full.remove(); flash('#ffffff', 200, .5); shk(7, 250); tone(1200, .18, 'square', .04); await twait(700);
+    full.remove(); dim.remove(); trb.className = 'on'; await twait(650); if (tok !== trTok) return;      // bụi rơi xuống thành đống
+    // gió thổi qua (giống slide Undertale): cuốn đống bụi bay đi
+    windSfx(2, 1); const w0 = performance.now(); trDraws.push((g, now) => { const a = Math.min(1, trWind * 1.4); if (a <= 0) return; g.fillStyle = 'rgba(255,255,255,' + (.35 * a) + ')'; for (let i = 0; i < 14; i++) { const y = (i * 53 + 20) % 700, xx = ((now * (.9 + (i % 4) * .35) + i * 211) % 1700) - 300; g.fillRect(xx, y, 120 + (i % 3) * 60, 3); } });
+    while (performance.now() - w0 < 2300 && tok === trTok) { const u = (performance.now() - w0) / 2300; trWind = u < .25 ? u / .25 : u > .8 ? Math.max(0, (1 - u) / .2) : 1; await twait(30); }
+    trWind = 0; trParts = trParts.filter((p) => !p.d || p.x < 1300); if (tok !== trTok) return;
+    // slide mới từ trời rơi xuống thế chỗ
+    tone(900, .45, 'sawtooth', .025, 150); windSfx(.6, .6);
+    const drop = s.animate([{ transform: 'translateY(-130%)' }, { transform: 'translateY(0)', offset: .82 }, { transform: 'translateY(-2.2%)', offset: .92 }, { transform: 'translateY(0)' }], { duration: 760, easing: 'cubic-bezier(.55,0,.85,.55)', fill: 'forwards' }); trHold.push(drop);
+    await twait(620); if (tok !== trTok) return; thud(1); shk(18, 480); flash('#ffffff', 220, .35); for (let i = 0; i < 8; i++) burst(rnd(40, 1240), 716, 5, ['#cfd6e6', '#ffffff', '#9aa6c0'], 380, 600, .8);
+    await drop.finished.catch(() => {}); trb.className = ''; await twait(250);
   }
-  // 3) HÀM KẸP: hàm trên/dưới đóng sầm, kẹp đôi slide rồi tách ra
-  async function trJaw(tok, oldS) {
-    const mk = (top) => { const d = document.createElement('div'); d.className = 'trjaw'; let pts = ''; for (let i = 0; i <= 32; i++) pts += (i * 40) + ',' + (i % 2 ? 34 : 0) + ' '; const off = top ? 0 : 20;
-      d.style.cssText = 'top:' + (top ? 240 : 360) + 'px;height:120px'; d.innerHTML = '<div class="jb"></div><svg width="1280" height="40" viewBox="0 0 1280 40" style="position:absolute;left:' + (top ? 0 : off) + 'px;' + (top ? 'top:120px' : 'top:-34px;transform:scaleY(-1)') + '"><polygon points="0,0 ' + pts + '1280,0" fill="#ffffff" stroke="#101828" stroke-width="5"/></svg>'; return d; };
-    const jt = mk(true), jb = mk(false); jt.style.transform = 'translateY(-420px)'; jb.style.transform = 'translateY(420px)'; trEl.insertBefore(jt, trCv); trEl.insertBefore(jb, trCv);
-    await twait(120); if (tok !== trTok) return; tone(300, .25, 'sawtooth', .04, 90);
-    an(jt, [{ transform: 'translateY(-420px)' }, { transform: 'translateY(0)' }], { duration: 300, easing: 'cubic-bezier(.7,0,1,.7)' }); await an(jb, [{ transform: 'translateY(420px)' }, { transform: 'translateY(0)' }], { duration: 300, easing: 'cubic-bezier(.7,0,1,.7)' });
-    if (tok !== trTok) return; flash('#fff3c4', 200, .9); shk(18, 420); thud(.9); tone(220, .2, 'square', .08, 60); burst(640, 360, 26, SPARK, 700, 900, .9); for (let i = 0; i < 6; i++) burst(rnd(60, 1220), 360, 3, SPARK, 300, 700, .6); pop('KẸP!', 640, 330, '#ffc400', 84);
-    const seam = (a) => (g) => { g.globalAlpha = a.v; glow(g, (() => { const p = []; for (let x = 0; x <= 1280; x += 40) p.push([x, 360 + (x / 40 % 2 ? 7 : -7)]); return p; })(), 1, 3); g.globalAlpha = 1; }; const sa = { v: 1 }; trDraws.push(seam(sa));
-    const gT = document.createElement('div'), gB = document.createElement('div'); gT.className = gB.className = 'trgrp';
-    const hT = piece(oldS, 'inset(0 0 50% 0)'), hB = piece(oldS, 'inset(50% 0 0 0)'); gT.appendChild(hT); gB.appendChild(hB); gT.appendChild(jt); gB.appendChild(jb); trEl.insertBefore(gT, trCv); trEl.insertBefore(gB, trCv); trEl.querySelector('.trfull').remove();
-    jt.style.transform = jb.style.transform = 'none'; await twait(380); if (tok !== trTok) return; tone(120, .5, 'sawtooth', .05, 400);
-    an(gT, [{ transform: 'none' }, { transform: 'translateY(-125%)' }], { duration: 700, easing: 'cubic-bezier(.6,0,.9,.6)' }); an(gB, [{ transform: 'none' }, { transform: 'translateY(125%)' }], { duration: 700, easing: 'cubic-bezier(.6,0,.9,.6)' });
-    const t0 = performance.now(); while (sa.v > 0 && tok === trTok) { sa.v = Math.max(0, 1 - (performance.now() - t0) / 450); await twait(30); } await twait(300);
+  const TRFN = { strike: trStrike };
+  async function trRun(kind, oldS, s) { const tok = trTok; try { await TRFN[kind](tok, oldS, s); } catch (e) { console.error(e); } if (tok === trTok) { trHold.forEach((a) => { try { a.cancel(); } catch (e) {} }); trClear(); } }
+
+  // ===== CẦU DAO (slide 7): bấm cầu dao -> tối thui + tiếng tắt, rồi tiếng bật + sáng lại ở slide kế =====
+  const BRK_IDX = 6; let brkBusy = false;
+  function brkDropSfx() { setTimeout(() => { thud(.7); tone(160, .15, 'square', .06, 70); setTimeout(() => tone(900, .08, 'square', .03, 500), 70); }, 520); }
+  async function brkTrip() {
+    if (brkBusy || !ready || idx !== BRK_IDX) return; brkBusy = true; const b = document.getElementById('brk'); b.classList.add('off');
+    if (!sfx('switch-off', 1)) tone(220, .12, 'square', .08, 70);
+    await twait(150); trClear(); trLock = true; blackout.style.display = 'block'; blackout.style.opacity = 1; humOff();
+    show(BRK_IDX + 1, false); trClear(); trLock = true;                      // đổi slide khi đang tối thui
+    await twait(1300); const seq = [.25, 1, .1, .8, .0]; sfx('switch-on', 1) || tone(500, .15, 'square', .08, 900);
+    for (const o of seq) { blackout.style.opacity = o; await twait(70 + Math.random() * 60); }
+    blackout.style.display = 'none'; if (!muted && ready && !offState) humOn(); trLock = false; brkBusy = false;
   }
-  // 4) CÔNG TƠ CUỘN SỐ: slide cắt thành các cột, cuộn lên như bánh xe số, bộ đếm kWh nhảy số
-  async function trOdo(tok, oldS) {
-    const N = 12, W = 1280 / N, ps = []; for (let i = 0; i < N; i++) ps.push(piece(oldS, 'inset(0 ' + (1280 - (i + 1) * W) + 'px 0 ' + (i * W) + 'px)')); trEl.querySelector('.trfull').remove();
-    const lcd = document.createElement('div'); lcd.className = 'trlcd'; lcd.textContent = '00000 kWh'; trEl.appendChild(lcd);
-    const order = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    let v = 0; const tk = setInterval(() => { v += 1 + Math.floor(Math.random() * 3); lcd.textContent = ('0000' + v).slice(-5) + ' kWh'; }, 60);
-    order.forEach((c, k) => { setTimeout(() => { if (tok !== trTok) return; tone(1000 + k * 40, .03, 'square', .035); an(ps[c], [{ transform: 'translateY(0)' }, { transform: 'translateY(8px)', offset: .12 }, { transform: 'translateY(-760px)' }], { duration: 560, easing: 'cubic-bezier(.5,0,.9,.5)' }); if (k % 3 === 0) { shk(4, 120); burst(c * W + W / 2, 360, 4, SPARK, 260, 600, .5); } }, 260 + k * 85); });
-    await twait(260 + N * 85 + 650); clearInterval(tk); if (tok !== trTok) return; lcd.textContent = ('0000' + v).slice(-5) + ' kWh'; flash('#ffc400', 260, .35); tone(880, .12, 'square', .05); tone(1320, .2, 'square', .04); await twait(450);
-  }
-  // 5) QUÁ TẢI: rung giật, nhiễu RGB, cảnh báo, nổ, mất điện rồi CRT bật lên
-  async function trOver(tok, oldS) {
-    const full = trEl.querySelector('.trfull'), cl = full.firstChild, warn = document.createElement('div'); warn.className = 'trwarn'; warn.textContent = '⚠ QUÁ TẢI ⚠'; trEl.appendChild(warn);
-    const bars = []; trDraws.push((g) => { bars.forEach((b) => { g.fillStyle = b.c; g.globalAlpha = .55; g.fillRect(b.x, b.y, b.w, b.h); }); g.globalAlpha = 1; });
-    const t0 = performance.now(), DUR = 1250; let k = 0;
-    while (tok === trTok && performance.now() - t0 < DUR) {
-      const u = (performance.now() - t0) / DUR; cl.style.transform = 'translate(' + rnd(-40, 40) * u + 'px,' + rnd(-6, 6) * u + 'px) skewX(' + rnd(-5, 5) * u + 'deg)'; cl.style.filter = u > .25 && k % 2 ? 'hue-rotate(' + Math.floor(rnd(-90, 90)) + 'deg) saturate(2)' : 'none';
-      bars.length = 0; const nb = Math.floor(2 + u * 8); for (let i = 0; i < nb; i++) bars.push({ x: rnd(-100, 900), y: rnd(0, 700), w: rnd(200, 1000), h: rnd(8, 50 * u + 10), c: pick(['#00e5ff', '#ff2d55', '#ffffff', '#101828']) });
-      warn.style.opacity = k % 6 < 3 ? 1 : .25; if (k % 4 === 0) { shk(3 + u * 14, 120); tone(k % 8 ? 660 : 880, .1, 'square', .035); burst(rnd(100, 1180), rnd(80, 640), 6, SPARK, 420, 700, .6); }
-      k++; await twait(50);
-    }
-    if (tok !== trTok) return; full.remove(); warn.remove(); bars.length = 0; flash('#ffffff', 300, 1); shk(26, 500); thud(1); burst(640, 360, 60, SPARK, 900, 800, 1.1); zzt();
-    const blk = document.createElement('div'); blk.className = 'trblk'; trEl.insertBefore(blk, trCv); await twait(420); if (tok !== trTok) return;
-    const ln = document.createElement('div'); ln.className = 'trline'; trEl.appendChild(ln); tone(60, .5, 'sine', .08, 700);
-    await an(ln, [{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 220, easing: 'steps(6)' }); if (tok !== trTok) return;
-    blk.style.background = 'none'; const bt = document.createElement('div'), bb = document.createElement('div'); bt.className = 'trh t'; bb.className = 'trh b'; trEl.insertBefore(bt, trCv); trEl.insertBefore(bb, trCv); blk.remove();
-    an(bt, [{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 380, easing: 'steps(8)' }); an(bb, [{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 380, easing: 'steps(8)' }); an(ln, [{ opacity: 1 }, { opacity: 0 }], { duration: 380 }); await twait(500);
-  }
-  const TRFN = { bolt: trBolt, scan: trScan, jaw: trJaw, odo: trOdo, over: trOver };
-  async function trRun(kind, oldS) { const tok = trTok; try { await TRFN[kind](tok, oldS); } catch (e) {} if (tok === trTok) trClear(); }
 
   function show(n, full) {
     const oldS = slides[idx], trk = (!full && ready && fxOn && oldS !== slides[n]) ? TRS[n] : null; if (trk) trPrep(oldS); else trClear();
-    idx = n; slides.forEach((s, i) => s.classList.toggle('on', i === n)); const s = slides[n];
+    idx = n; { const bk = document.getElementById('brk'); if (bk) bk.classList.remove('off'); } slides.forEach((s, i) => s.classList.toggle('on', i === n)); const s = slides[n];
     document.body.classList.toggle('isdark', !!s.dataset.dark);
     if (trk) s.dataset.tr = '1'; else delete s.dataset.tr;
     s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter'); resetFx(s);
-    if (trk) trRun(trk, oldS); if (ready) click();
+    if (trk) trRun(trk, oldS, s); if (ready) click();
     s.querySelectorAll('.st').forEach((e) => { if (e.classList.contains('show') && e.dataset.keep) return; e.classList.remove('show'); });
     s.querySelectorAll('.st[data-keep]').forEach((e) => e.classList.add('show'));
     // phần tử có class show sẵn trong HTML (tiêu đề cố định)
@@ -757,9 +751,10 @@
     if (full) { s.querySelectorAll('.st').forEach((e) => reveal(e, true)); finalFx(s); }
     paintProg();
   }
+  document.getElementById('brk').addEventListener('click', (e) => { e.stopPropagation(); if (document.getElementById('brk').classList.contains('show')) brkTrip(); });
   function pending(s) { return [...s.querySelectorAll('.st')].filter((e) => !e.classList.contains('show')); }
   function next() {
-    if (!ready) return;
+    if (!ready || trLock) return;
     if (slides[idx].dataset.game && !(window.__g14 && window.__g14.done)) return;
     const s = slides[idx], p = pending(s);
     if (p.length) {
@@ -767,6 +762,7 @@
       if (e.querySelector('#greet')) typeGreet();
       return;
     }
+    if (idx === BRK_IDX) return;                    // slide 7: chỉ cầu dao mới chuyển được
     if (typer && !document.getElementById('greet').dataset.done) { return; }
     if (idx < N - 1) { blip(440, .09); show(idx + 1, false); } else powerOff();
   }
@@ -825,6 +821,7 @@
   document.body.appendChild(document.getElementById('crtoff'));
   const intro = document.getElementById('intro'), lcd = document.getElementById('lcd'), itx = document.getElementById('itx');
   function startIntro() {
+    try { loadSfx(); } catch (e) {}
     if (introGo) return; introGo = true; A(); intro.classList.add('on');
     const T = (ms, f) => setTimeout(f, ms), flash = document.getElementById('flash'), mt = document.getElementById('imeter'), lb = [...document.querySelectorAll('#ilb b')], lg = [...document.querySelectorAll('#ilog div')], bar = [...document.querySelectorAll('#ibar i')];
     ART.icon.bolt(document.getElementById('ib1')); ART.icon.bolt(document.getElementById('ib2'));
