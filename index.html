@@ -199,10 +199,36 @@
   .lamps { display: flex; justify-content: center; gap: 46px; } .lamps canvas { width: 140px; height: 140px; image-rendering: pixelated; filter: grayscale(1) brightness(.6); } .lamps canvas.on { filter: drop-shadow(0 0 22px #ffe23a); animation: hop .6s steps(6) 1; }
   .bill { display: inline-block; background: #fff; color: var(--ink); border: 5px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); padding: 16px 34px; text-align: left; min-width: 560px; } .bill .r { display: flex; justify-content: space-between; font-size: 27px; margin-bottom: 8px; align-items: center; } .bill .tot { font-size: 46px; color: var(--red); border-top: 4px dashed var(--ink); margin-top: 10px; padding-top: 8px; font-weight: 700; }
   .digits { display: inline-flex; gap: 6px; } .digits span { background: #101828; color: #fff; padding: 2px 10px; border: 3px solid #fff; font-weight: 700; }
+
+  /* ===== chuyển cảnh riêng (mỗi 3 slide 1 kiểu): volt / dial / jaw / tri / glitch ===== */
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  #tr { position: absolute; inset: 0; z-index: 40; pointer-events: none; display: none; overflow: hidden; }
+  #tr.run { display: block; }
+  body.nofx #tr { display: none !important; }
+  .slide.enter[data-tr] { animation: none; }
+  #tr.volt { background: repeating-linear-gradient(-45deg, #ffc400 0 46px, #101828 46px 92px); animation: tvolt .7s steps(14) both; }
+  @keyframes tvolt { 0% { clip-path: inset(0 0 0 0); filter: brightness(2.4); } 20% { filter: brightness(1); } 40% { filter: brightness(2.2); } 60% { filter: brightness(1); } 100% { clip-path: inset(0 0 0 100%); filter: brightness(1.4); } }
+  #tr.volt::after { content: '⚡'; position: absolute; left: 0; right: 0; top: 50%; margin-top: -90px; text-align: center; font-size: 180px; color: #fff; text-shadow: 8px 8px 0 #101828; }
+  #tr.dial { background: conic-gradient(from 0deg at 50% 50%, transparent var(--a), #101828 0); animation: tdial .85s steps(17) both; }
+  @keyframes tdial { from { --a: 0deg; } to { --a: 360deg; } }
+  #tr.dial::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 900px; margin: -900px 0 0 -5px; background: linear-gradient(#ff2d3d 0 88%, transparent 88%); transform-origin: 50% 100%; animation: tneedle .85s steps(17) both; }
+  @keyframes tneedle { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  #tr.jaw::before, #tr.jaw::after { content: ''; position: absolute; left: 0; right: 0; height: 50%; background: #101828; }
+  #tr.jaw::before { top: 0; border-bottom: 14px solid #ffc400; animation: tjt .8s steps(10) both; }
+  #tr.jaw::after { bottom: 0; border-top: 14px solid #ffc400; animation: tjb .8s steps(10) both; }
+  @keyframes tjt { 0%, 30% { transform: none; } 100% { transform: translateY(-100%); } }
+  @keyframes tjb { 0%, 30% { transform: none; } 100% { transform: translateY(100%); } }
+  #tr.tri i { position: absolute; top: 0; bottom: 0; width: 34%; animation: ttri .8s steps(8) both; }
+  #tr.tri i:nth-child(1) { left: 0; background: #1f6bff; animation-delay: 0s; } #tr.tri i:nth-child(2) { left: 33%; background: #ffc400; animation-delay: .1s; } #tr.tri i:nth-child(3) { left: 66%; background: #ff2d3d; animation-delay: .2s; }
+  @keyframes ttri { 0%, 25% { transform: none; } 100% { transform: translateY(-105%); } }
+  #tr.glitch { animation: tgl .65s steps(1) both; }
+  #tr.glitch i { position: absolute; left: 0; right: 0; }
+  @keyframes tgl { 0% { opacity: 1; } 20% { opacity: .0; } 30% { opacity: 1; } 45% { opacity: 0; } 60% { opacity: .8; } 80% { opacity: 0; } 100% { opacity: 0; } }
 </style>
 </head>
 <body>
 <div id="wrap">
+<div id="tr"></div>
 
   <!-- 1: Trang bìa -->
   <section class="slide dark" data-dark="1">
@@ -603,10 +629,24 @@
     const g = document.getElementById('greet'); if (g.dataset.done) return done && done(); const full = g.dataset.text; let i = 0; clearInterval(typer); g.classList.add('cursor');
     typer = setInterval(() => { i += 1; g.textContent = full.slice(0, i); if (i % 2 === 0) blip(520 + (i % 5) * 40, .03); if (i >= full.length) { clearInterval(typer); g.classList.remove('cursor'); g.dataset.done = 1; done && done(); } }, 28);
   }
+
+  // ===== chuyển cảnh riêng: chỉ khi bấm tiến (không phát khi lùi / nhảy từ menu / tắt hiệu ứng) =====
+  const TRS = { 2: 'volt', 5: 'dial', 8: 'jaw', 11: 'tri', 13: 'glitch' };
+  const trEl = document.getElementById('tr'); let trT = 0;
+  function playTr(kind) {
+    clearTimeout(trT); trEl.className = ''; trEl.innerHTML = ''; void trEl.offsetWidth;
+    if (kind === 'tri') trEl.innerHTML = '<i></i><i></i><i></i>';
+    if (kind === 'glitch') { const cs = ['#00e5ff', '#ff2d55', '#ffffff', '#101828', '#ffc400']; let h = ''; for (let y = 0; y < 720;) { const hh = 14 + Math.random() * 60; h += '<i style="top:' + y + 'px;height:' + hh + 'px;background:' + cs[Math.floor(Math.random() * 5)] + ';left:' + (Math.random() * 300 - 150) + 'px"></i>'; y += hh; } trEl.innerHTML = h; }
+    trEl.className = 'run ' + kind;
+    if (kind === 'volt') { zzt(); tone(120, .6, 'sawtooth', .05, 900); } else if (kind === 'dial') tone(300, .8, 'square', .03, 1200); else if (kind === 'jaw') { tone(180, .12, 'square', .06, 90); setTimeout(() => tone(90, .25, 'square', .06, 60), 300); } else if (kind === 'tri') { tone(262, .1, 'square', .04); setTimeout(() => tone(330, .1, 'square', .04), 100); setTimeout(() => tone(392, .14, 'square', .04), 200); } else zzt();
+    trT = setTimeout(() => { trEl.className = ''; trEl.innerHTML = ''; }, 1000);
+  }
   function show(n, full) {
     idx = n; slides.forEach((s, i) => s.classList.toggle('on', i === n)); const s = slides[n];
     document.body.classList.toggle('isdark', !!s.dataset.dark);
-    s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter'); resetFx(s); if (ready) click();
+    const trk = (!full && ready && fxOn) ? TRS[n] : null; if (trk) s.dataset.tr = '1'; else delete s.dataset.tr; if (!trk) { clearTimeout(trT); trEl.className = ''; trEl.innerHTML = ''; }
+    s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter'); resetFx(s);
+    if (trk) playTr(trk); if (ready) click();
     s.querySelectorAll('.st').forEach((e) => { if (e.classList.contains('show') && e.dataset.keep) return; e.classList.remove('show'); });
     s.querySelectorAll('.st[data-keep]').forEach((e) => e.classList.add('show'));
     // phần tử có class show sẵn trong HTML (tiêu đề cố định)
