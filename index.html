@@ -119,8 +119,8 @@
   #menu .x { position: absolute; right: 50px; top: 20px; width: 56px; height: 56px; background: var(--red); border: 4px solid #fff; color: #fff; font-size: 34px; line-height: 46px; text-align: center; cursor: pointer; font-weight: 700; }
   /* hình pixel trang trí + giật điện */
   canvas.deco { position: absolute; image-rendering: pixelated; z-index: 3; animation: bob 1.6s steps(2) infinite; } @keyframes bob { 50% { transform: translateY(6px); } }
-  canvas.spark { position: absolute; image-rendering: pixelated; z-index: 3; animation: spk .5s steps(1) infinite; } @keyframes spk { 0%,100% { opacity: 1; } 35% { opacity: 0; } 60% { opacity: .8; } }
-  .zap { animation: zap .32s steps(1) 1; position: relative; }
+  canvas.spark { position: absolute; image-rendering: pixelated; z-index: 3; animation: none; } @keyframes spk { 0%,100% { opacity: 1; } 35% { opacity: 0; } 60% { opacity: .8; } }
+  .zap { animation: none !important; position: relative; }
   @keyframes zap { 0% { transform: translate(-6px,2px); text-shadow: 4px 0 #00e5ff, -4px 0 #ff2d55; filter: brightness(2.2); } 15% { transform: translate(5px,-3px); text-shadow: -5px 0 #00e5ff, 5px 0 #ff2d55; } 30% { transform: translate(-3px,0); text-shadow: 3px 2px #ffe23a; filter: brightness(1.6); } 45% { transform: translate(7px,1px) skewX(-8deg); text-shadow: -4px 0 #00e5ff, 4px 0 #ff2d55; } 60% { transform: translate(-2px,-2px); filter: none; } 75% { transform: translate(3px,0); text-shadow: 2px 0 #ffe23a; } 100% { transform: none; } }
   #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 60; mix-blend-mode: overlay; }
   /* ===== cảnh điện ảnh ===== */
@@ -486,9 +486,10 @@
       u.rc(x0, y0, w, h, 'S'); u.rc(x0, y0 + h - 1, w, 1, 's'); u.rc(x0, y0, w, 1, 't');
       const e1 = x0 + 3, e2 = x0 + w - 5, ey = y0 + 2, cx = x0 + (w >> 1);
       [e1, e2].forEach((ex) => {
-        if (mood === 'happy') { u.px(ex, ey + 1, 'K'); u.px(ex + 1, ey, 'K'); u.px(ex + 2, ey + 1, 'K'); } else { u.rc(ex, ey, 2, 3, 'K'); u.px(ex, ey, 't'); }
+        if (mood === 'smirk') { u.rc(ex, ey + 1, 3, 1, 'K'); u.rc(ex, ey + 2, 2, 1, 'K'); u.px(ex, ey + 1, 't'); u.px(ex, ey, 'K'); u.px(ex + 1, ey, 'K'); u.px(ex + 2, ey, 'K'); } else if (mood === 'happy') { u.px(ex, ey + 1, 'K'); u.px(ex + 1, ey, 'K'); u.px(ex + 2, ey + 1, 'K'); } else { u.rc(ex, ey, 2, 3, 'K'); u.px(ex, ey, 't'); }
       });
-      if (mood === 'happy') { u.px(x0 + 1, ey + 3, 'N'); u.px(x0 + w - 2, ey + 3, 'N'); u.px(cx - 3, ey + 4, 'K'); u.px(cx + 2, ey + 4, 'K'); u.rc(cx - 2, ey + 5, 4, 1, 'K'); }
+      if (mood === 'smirk') { u.rc(cx - 3, ey + 6, 5, 1, 'K'); u.px(cx + 2, ey + 5, 'K'); u.px(cx + 3, ey + 4, 'K'); u.px(cx + 3, ey + 3, 'N'); u.px(x0 + 1, ey + 3, 'N'); }
+      else if (mood === 'happy') { u.px(x0 + 1, ey + 3, 'N'); u.px(x0 + w - 2, ey + 3, 'N'); u.px(cx - 3, ey + 4, 'K'); u.px(cx + 2, ey + 4, 'K'); u.rc(cx - 2, ey + 5, 4, 1, 'K'); }
       else if (mood === 'sad') { u.px(e1, ey + 3, 'c'); u.px(e1, ey + 4, 'c'); u.rc(cx - 2, ey + 4, 4, 1, 'K'); u.px(cx - 3, ey + 5, 'K'); u.px(cx + 2, ey + 5, 'K'); }
       else u.rc(cx - 2, ey + 5, 4, 1, 'K');
     }
@@ -815,7 +816,6 @@
     }
     setTimeout(zap, 2500 + Math.random() * 4500);
   }
-  setTimeout(zap, 3500);
   // ----- nút cài đặt trong menu -----
   const LV = [1, .5, 0], pc = (v) => (v <= 0 ? 'TẮT' : Math.round(v * 100) + '%');
   function saveSet() { try { localStorage.setItem('cn9set', JSON.stringify({ s: vSfx, b: vBg, f: fxOn })); } catch (e) {} }
@@ -1105,7 +1105,7 @@
     // ----- CLAMPY: 10 câu ĐÚNG/SAI chạy đua với bài nhạc; cúp vàng/bạc/đồng, bấm cho nứt rồi nổ ra kẹo -----
     async function clampy() {
       const pool = shuf(CQC).slice(0, 10), T = pool.length; let score = 0, answered = 0, timeout = false;
-      await say('Mình là Clampy, ampe kìm! Có ' + T + ' phát biểu, bạn chọn ĐÚNG hay SAI. Phải làm xong trước khi bài nhạc kết thúc nhé. Phải kịp giờ và đúng cả ' + T + ' câu mới được cúp vàng!', true);
+      await say('Mình là Clampy, ampe kìm! Có ' + T + ' phát biểu, bạn chọn ĐÚNG hay SAI. Phải làm xong trước khi bài nhạc kết thúc nhé. Phải kịp giờ mới có cúp: đúng cả ' + T + ' câu là cúp vàng, từ 4 câu là cúp bạc, ít hơn là cúp đồng. Hết nhạc là thua!', true);
       dlg.style.display = 'none';
       const a = bgm.start('assets/bgm-arcade.mp3', false); let DUR = 62, ended = false; const t0 = performance.now();
       a.addEventListener('loadedmetadata', () => { if (isFinite(a.duration) && a.duration > 5) DUR = a.duration; }); a.onended = () => { ended = true; };
@@ -1123,6 +1123,7 @@
       }
       const remain = left(); killTimer(); bgm.stop();
       const finished = !timeout && answered >= T, perfect = finished && score === T;
+      if (!finished) { stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>HẾT NHẠC! HẾT GIỜ!</h3><div class="big">KHÔNG KỊP NÊN KHÔNG CÓ CÚP... THỬ LẠI NHÉ!</div></div>'; mood('sad'); bad(); dlg.style.display = 'block'; await say('Hết nhạc rồi, bạn mới đúng ' + score + '/' + answered + ' câu. Chơi lại và nhanh hơn nhé!', false); await sleep(3000); return false; }
       const tier = perfect ? 'gold' : score >= 4 ? 'silver' : 'bronze', nCandy = { gold: 4, silver: 3, bronze: 2 }[tier], tn = { gold: 'VÀNG', silver: 'BẠC', bronze: 'ĐỒNG' }[tier];
       stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>' + (perfect ? 'ĐÚNG CẢ ' + T + ' CÂU! BẠN NHẬN ĐƯỢC CÚP ' + tn : finished ? 'KỊP GIỜ! BẠN NHẬN ĐƯỢC CÚP ' + tn : 'HẾT NHẠC! BẠN NHẬN ĐƯỢC CÚP ' + tn) + '</h3><div class="trwrap"><canvas class="trc"></canvas><canvas class="crk" width="24" height="28"></canvas></div><div class="big" id="cr">BẤM VÀO CÚP ĐỂ ĐẬP VỠ!</div></div>';
       trophy(stage.querySelector('.trc'), tier); mood(perfect ? 'happy' : 'sad'); dlg.style.display = 'none';
@@ -1170,7 +1171,7 @@
           const r = await askMC(pool[i], i, T, {
             ask: i === 0 ? 'Câu đầu tiên! Chọn đáp án đi, nhóc.' : 'Câu số ' + (i + 1) + '. Ngươi chọn đáp án nào?',
             onResult: async (ok, rr, cEl) => {
-              if (!ok) { mood('happy'); await say(MOCK[i % MOCK.length], true); return {}; }
+              if (!ok) { mood('smirk'); await say(MOCK[i % MOCK.length], true); return {}; }
               score++; const W = WEAPONS[Math.floor(Math.random() * WEAPONS.length)];
               const p = rel(cEl), wc = gfx('canvas', 'gweap'); paint(wc, W.rows, 7); wc.style.left = p.x + 14 + 'px'; wc.style.top = p.y + 'px'; cEl.style.opacity = '.3';
               tone(500, .12, 'square', .05, 900); await sleep(260);
