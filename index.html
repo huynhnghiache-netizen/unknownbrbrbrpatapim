@@ -184,7 +184,13 @@
   #ghearts { position: absolute; left: 60px; top: 100px; font-size: 32px; color: #ff3b30; letter-spacing: 4px; text-shadow: 3px 3px 0 #000; }
   #gtime { position: absolute; left: 350px; top: 66px; width: 800px; height: 24px; border: 4px solid #fff; background: #07122b; z-index: 6; } #gtime i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #3dff8a; } #gtime.low i { background: #ff3b30; animation: bl .5s steps(1) infinite; } #gtime span { position: absolute; left: 0; right: 0; top: -1px; text-align: center; color: #000; font-weight: 700; font-size: 18px; line-height: 22px; mix-blend-mode: normal; text-shadow: 0 0 4px #fff; }
   .ghp { position: absolute; left: 350px; top: 62px; width: 800px; display: flex; align-items: center; gap: 14px; color: #fff; font-weight: 700; font-size: 18px; line-height: 1; z-index: 6; } .ghp > div { display: flex; gap: 4px; flex: 1; border: 3px solid #fff; padding: 3px; background: #07122b; } .ghp i { flex: 1; height: 14px; background: #3a1a1a; } .ghp i.on { background: #ff3b30; }
-  .gwhy { margin-top: 12px; color: #fff; background: rgba(0,0,0,.6); border: 3px solid #fff; padding: 8px 14px; font-size: 22px; }
+  #gelec, #gwound { position: absolute; left: 60px; top: 150px; width: 256px; height: 256px; image-rendering: pixelated; pointer-events: none; display: none; z-index: 2; animation: bob 1.6s steps(2) infinite; } #gelec { animation: bob 1.6s steps(2) infinite, flick .45s steps(2) infinite; } @keyframes flick { 50% { opacity: .35; } }
+  .gfx { position: absolute; pointer-events: none; z-index: 30; } .gflash { left: 0; top: 0; width: 1280px; height: 720px; background: #fff; } .gweap { image-rendering: pixelated; } .shard { width: 12px; height: 12px; } .gpart { left: 0; top: 0; image-rendering: pixelated; }
+  .gjump { left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; z-index: 60; } .gjump canvas { position: absolute; image-rendering: pixelated; }
+  .trwrap { position: relative; display: inline-block; cursor: pointer; margin: 4px 0; } .trc, .crk { width: 168px; height: 196px; image-rendering: pixelated; display: block; } .crk { position: absolute; left: 0; top: 0; }
+  .candies { display: flex; justify-content: center; gap: 18px; margin-top: 14px; } .cd { width: 96px; height: 60px; image-rendering: pixelated; animation: hop .5s steps(6) 1; }
+  #gplay[style*="display: block"] ~ #gcandy { display: none; } #gcandy { position: absolute; right: 24px; top: 86px; display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; font-size: 24px; z-index: 6; } #gcandy canvas { width: 48px; height: 30px; image-rendering: pixelated; }
+  .gwhy { margin-top: 10px; color: #fff; background: rgba(0,0,0,.6); border: 3px solid #fff; padding: 6px 14px; font-size: 20px; }
   #gdlg { position: absolute; left: 60px; right: 60px; bottom: 40px; height: 152px; background: #000; border: 5px solid #fff; padding: 18px 24px 14px; color: #fff; font-size: 26px; line-height: 1.35; display: none; }
   #gdlg .who { position: absolute; left: 22px; top: -20px; background: #000; padding: 2px 12px; color: var(--yellow); font-size: 21px; border: 3px solid #fff; line-height: 1.2; font-weight: 700; }
   #gdlg.wait::after { content: '▼'; position: absolute; right: 22px; bottom: 8px; color: var(--yellow); animation: bl .7s steps(1) infinite; }
@@ -587,7 +593,7 @@
   const beep = () => tone(1800, .07, 'square', .03);
   window.__tone = tone; window.__beep = beep;
   const click = () => { if (muted || vSfx <= 0) return; const c = A(); if (!c) return; const n = c.sampleRate * .05, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const sr = c.createBufferSource(), g = c.createGain(); g.gain.value = .12 * vSfx; sr.buffer = b; sr.connect(g); g.connect(c.destination); sr.start(); };
-  function humOn() { if (hum || muted || vBg <= 0) return; const c = A(); if (!c) return; const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 50; o2.type = 'square'; o2.frequency.value = 100.7; f.type = 'lowpass'; f.frequency.value = 240; g.gain.value = 0.014 * vBg; o.connect(f); o2.connect(f); f.connect(g); g.connect(c.destination); o.start(); o2.start(); hum = { o, o2, g }; }
+  function humOn() { return; if (hum || muted || vBg <= 0) return; const c = A(); if (!c) return; const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 50; o2.type = 'square'; o2.frequency.value = 100.7; f.type = 'lowpass'; f.frequency.value = 240; g.gain.value = 0.014 * vBg; o.connect(f); o2.connect(f); f.connect(g); g.connect(c.destination); o.start(); o2.start(); hum = { o, o2, g }; }
   function humOff() { if (!hum) return; try { hum.g.gain.value = 0; hum.o.stop(); hum.o2.stop(); } catch (e) {} hum = null; }
   const alarm = () => { for (let i = 0; i < 4; i++) setTimeout(() => tone(i % 2 ? 620 : 880, .16, 'square', .05), i * 190); };
   const count = (el, to, dec, suf, ms, done) => { const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / ms); el.textContent = (to * (k < 1 ? k * (0.85 + Math.random() * .3) : 1)).toFixed(dec) + suf; if (k < 1) { if (Math.random() < .35) beep(); requestAnimationFrame(f); } else { beep(); done && done(); } })(t0); };
@@ -811,6 +817,7 @@
   // ----- nút cài đặt trong menu -----
   const LV = [1, .5, 0], pc = (v) => (v <= 0 ? 'TẮT' : Math.round(v * 100) + '%');
   function saveSet() { try { localStorage.setItem('cn9set', JSON.stringify({ s: vSfx, b: vBg, f: fxOn })); } catch (e) {} }
+  window.__noise = (d, v, f) => { if (muted || vSfx <= 0) return; const c = A(); if (!c) return; const sr = c.sampleRate, n = Math.floor(sr * d), b = c.createBuffer(1, n, sr), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n); const sN = c.createBufferSource(), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = f || 2000; g.gain.value = (v || .05) * vSfx * 2; sN.buffer = b; sN.connect(lp); lp.connect(g); g.connect(c.destination); sN.start(); };
   window.__snd = { bg: () => (muted ? 0 : vBg), sfx: () => (muted ? 0 : vSfx) };
   function paintSet() {
     if (window.__onVol) window.__onVol();
@@ -895,9 +902,9 @@
       '<div id="gplay"><div id="gx" title="Quay lại chọn nhân vật">✕</div><canvas id="gchar"></canvas><div id="ghearts"></div><div id="gstage"></div></div><div id="gdlg"><div class="who"></div><div class="tx"></div></div><div id="gcont">TIẾP TỤC ▸</div><div id="gnav"><div id="gback" title="Lùi 1 slide">◀</div><div id="greset" title="Làm lại minigame">⟲</div><div id="gfwd" title="Tiến lên slide sau">▶</div></div>';
     const $ = (id) => document.getElementById(id), sel = $('gsel'), play = $('gplay'), stage = $('gstage'), dlg = $('gdlg'), chr = $('gchar'), hearts = $('ghearts');
     const tbar = document.createElement('div'); tbar.id = 'gtime'; tbar.innerHTML = '<i></i><span></span>'; tbar.style.display = 'none'; play.appendChild(tbar);
-    const INFO = { volty: ['TRẮC NGHIỆM · NHẠC NHẸ', 'Đồng hồ vạn năng: 8 câu bốc ngẫu nhiên từ 24 câu.'], clampy: ['ĐÚNG/SAI · CHẠY ĐUA NHẠC', '12 phát biểu về ampe kìm. Hết nhạc là THUA!'], kilo: ['ĐẤU TRÙM · NHẠC BOSS', 'Công tơ điện: 8 câu bốc từ 26 câu. Trả lời đúng để hạ Kilo.'] };
+    const INFO = { volty: ['', 'Đồng hồ vạn năng: 3 câu trắc nghiệm. Đúng càng nhiều, đèn sáng càng nhiều, kẹo càng nhiều!'], clampy: ['', '10 câu đúng/sai, chạy đua với bài nhạc. Nhận cúp vàng, bạc hoặc đồng rồi đập ra kẹo!'], kilo: ['', 'Đấu trùm công tơ điện: ném vũ khí hạ Kilo. Thắng hay thua đều có kẹo!'] };
     const status = {};
-    Object.keys(CH).forEach((k) => { const d = document.createElement('div'); d.className = 'gc'; d.innerHTML = '<div class="ck">✔</div><canvas></canvas><div class="nm">' + CH[k].name + '</div><div class="tp">' + INFO[k][0] + '</div><div class="ds">' + INFO[k][1] + '</div>'; sel.appendChild(d); drawSpr(d.querySelector('canvas'), k, 'normal'); d.addEventListener('click', () => { if (!status[k] && !busy) run(k); }); status[k] = false; CH[k].card = d; });
+    Object.keys(CH).forEach((k) => { const d = document.createElement('div'); d.className = 'gc'; d.innerHTML = '<div class="ck">✔</div><canvas></canvas><div class="nm">' + CH[k].name + '</div><div class="ds">' + INFO[k][1] + '</div>'; sel.appendChild(d); drawSpr(d.querySelector('canvas'), k, 'normal'); d.addEventListener('click', () => { if (!status[k] && !busy) run(k); }); status[k] = false; CH[k].card = d; });
 
     G.chk = () => Object.values(status).every(Boolean);
     let busy = false, tok = 0, cur = 'volty';
@@ -917,7 +924,7 @@
     const bad = () => tone(180, .3, 'sawtooth', .06, 90);
     function setHearts(n) { hearts.textContent = '♥'.repeat(n) + '♡'.repeat(3 - n); }
     function choices(opts, cls) {
-      return new Promise((res, rej) => { pend.add(rej); stage.innerHTML = stage.dataset.q || ''; const box = document.createElement('div'); box.className = cls || ''; opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'gopt'; b.textContent = o; b.addEventListener('click', () => { [...box.children].forEach((x) => (x.disabled = true)); res({ i, el: b, all: [...box.children] }); }); box.appendChild(b); }); stage.appendChild(box); });
+      return new Promise((res, rej) => { pend.add(rej); stage.innerHTML = stage.dataset.q || ''; const box = document.createElement('div'); box.className = cls || ''; opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'gopt'; b.textContent = String.fromCharCode(65 + i) + '. ' + o; b.addEventListener('click', () => { [...box.children].forEach((x) => (x.disabled = true)); res({ i, el: b, all: [...box.children] }); }); box.appendChild(b); }); stage.appendChild(box); });
     }
     const question = (html) => { stage.dataset.q = '<div class="gq">' + html + '</div>'; };
 
@@ -1010,7 +1017,53 @@
       M('Ampe kìm kiểm tra dòng tải của <b>đối tượng</b> nào?', 'Dây dẫn', ['Màn hình công tơ', 'Que đo', 'Nút nguồn'], 'Ampe kìm kiểm tra dòng tải của dây dẫn.')
     ];
 
-    // ===== nhạc nền theo nhân vật (đọc âm lượng từ nút chỉnh) =====
+    // ===== bộ vẽ pixel: kẹo, cúp, vũ khí =====
+    const PX = { K: '#101828', c: '#c98a4a', g: '#2e9b4f', l: '#8ef0a6', w: '#f2f6ff', a: '#9aa6c4', y: '#ffc400', b: '#7a4a1e', h: '#d9954a', r: '#ff3b30', p: '#ff9a90', e: '#3dcf6a', n: '#a8672a' };
+    function paint(cv, rows, scale) {
+      const W = rows[0].length, H = rows.length; cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.clearRect(0, 0, W, H);
+      rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PX[ch]) { g.fillStyle = PX[ch]; g.fillRect(x, y, 1, 1); } }));
+      if (scale) { cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px'; }
+    }
+    const WEAPONS = [
+      { n: 'chai rượu', rows: ['....KK....', '...KccK...', '...KggK...', '...KglK...', '...KggK...', '..KgglgK..', '.KggglggK.', '.KgwwwwgK.', '.KgwwwwgK.', '.KggglggK.', '.KggggggK.', '.KggggggK.', '..KKKKKK..'] },
+      { n: 'kiếm', rows: ['....KK....', '...KwwK...', '...KwaK...', '...KwaK...', '...KwaK...', '...KwaK...', '...KwaK...', '...KwaK...', '...KwaK...', '.KKKKKKKK.', '.KyyyyyyK.', '..KKKKKK..', '...KbbK...', '...KbbK...', '...KbbK...', '...KyyK...', '...KKKK...'] },
+      { n: 'ghế', rows: ['.KKKK.......', '.KnnK.......', '.KnhK.......', '.KnnK.......', '.KnhK.......', '.KnnK.......', '.KKKKKKKKKK.', '.KnnnnnnnnK.', '.KhhhhhhhhK.', '.KKKKKKKKKK.', '.KnK....KnK.', '.KnK....KnK.', '.KnK....KnK.', '.KKK....KKK.'] },
+      { n: 'quả táo', rows: ['.......KK...', '......KeK...', '..KKKK.K.KK.', '.KrrrrKKrrrK', 'KrpprrrrrrrK', 'KrprrrrrrrrK', 'KrrrrrrrrrrK', 'KrrrrrrrrrrK', '.KrrrrrrrrK.', '.KrrrrrrrrK.', '..KKrrrrKK..', '....KKKK....'] }
+    ];
+    const CANDY_COLS = [['#ff5fa2', '#ffd1e6'], ['#3dd6ff', '#d3f6ff'], ['#ffc400', '#fff0a8'], ['#7cff6b', '#dcffd4'], ['#b57bff', '#e8d6ff']];
+    function candy(cv, i) {
+      const [m, hi] = CANDY_COLS[i % CANDY_COLS.length]; cv.width = 16; cv.height = 10; const g = cv.getContext('2d'); const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+      R(0, 1, 3, 8, '#101828'); R(0, 2, 2, 6, hi); g.clearRect(0, 4, 1, 2); R(13, 1, 3, 8, '#101828'); R(14, 2, 2, 6, hi); g.clearRect(15, 4, 1, 2);
+      R(3, 0, 10, 10, '#101828'); R(4, 1, 8, 8, m); R(5, 2, 3, 1, '#fff'); R(5, 3, 1, 1, '#fff'); R(9, 1, 1, 8, hi); R(10, 1, 1, 8, m);
+    }
+    function trophy(cv, tier) {
+      const C = { gold: ['#ffc400', '#ffe98a', '#c28a00'], silver: ['#c9d3e6', '#ffffff', '#8795b3'], bronze: ['#cd7f32', '#f0b27a', '#8a5522'] }[tier];
+      cv.width = 24; cv.height = 28; const g = cv.getContext('2d'); const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+      const B = (x, y, w, h, m, hi) => { R(x, y, w, h, '#101828'); R(x + 1, y + 1, w - 2, h - 2, m); R(x + 1, y + 1, w - 2, 1, hi); R(x + 1, y + 1, 1, h - 2, hi); };
+      B(0, 3, 7, 8, C[0], C[1]); g.clearRect(2, 5, 3, 4); B(17, 3, 7, 8, C[0], C[1]); g.clearRect(19, 5, 3, 4);
+      B(5, 1, 14, 13, C[0], C[1]); R(15, 3, 2, 9, C[2]); R(7, 12, 10, 1, C[2]); R(8, 3, 2, 7, C[1]); R(11, 5, 3, 3, '#fff');
+      B(10, 14, 4, 5, C[2], C[0]); B(7, 19, 10, 3, C[0], C[1]); B(5, 22, 14, 5, C[2], C[0]);
+    }
+    const noise = (d, v, f) => window.__noise && window.__noise(d, v, f);
+    const rel = (el) => { const p = play.getBoundingClientRect(), r = el.getBoundingClientRect(), k = p.width / play.offsetWidth || 1; return { x: (r.left - p.left) / k, y: (r.top - p.top) / k, w: r.width / k, h: r.height / k }; };
+    const gfx = (tag, cls) => { const e = document.createElement(tag || 'div'); e.className = 'gfx ' + (cls || ''); play.appendChild(e); return e; };
+    const candies = {}; const cc = document.createElement('div'); cc.id = 'gcandy'; root.appendChild(cc);
+    const paintCandy = () => { const n = Object.values(candies).reduce((a, b) => a + b, 0); cc.innerHTML = '<canvas width="16" height="10"></canvas><span>KẸO: ' + n + '</span>'; candy(cc.firstChild, 0); };
+    paintCandy();
+    // hiện n viên kẹo bung ra từng viên một
+    async function showCandies(k, n) {
+      candies[k] = Math.max(candies[k] || 0, n);
+      const box = document.createElement('div'); box.className = 'candies'; stage.appendChild(box);
+      for (let i = 0; i < n; i++) { await sleep(420); const c = document.createElement('canvas'); candy(c, i); c.className = 'cd'; box.appendChild(c); tone(700 + i * 160, .1, 'square', .05, 1300 + i * 160); setTimeout(() => tone(1500, .05, 'triangle', .03), 70); }
+      paintCandy(); return box;
+    }
+    const letter = (i) => String.fromCharCode(65 + i);
+    const cleanQ = (m) => { const txt = Array.isArray(m) ? m[0] : [m.q, m.right, ...m.wrong].join(' '); const short = Array.isArray(m) ? false : [m.right, ...m.wrong].some((t) => t.length <= 2); return !short && !/[⎓~Ω⚡]/.test(txt); };
+    const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    let timerIv = 0; const killTimer = () => { clearInterval(timerIv); timerIv = 0; tbar.style.display = 'none'; };
+    const VQC = VQ.filter(cleanQ), CQC = CQ.filter(cleanQ), KQC = KQ.filter(cleanQ);
+
+    // ===== nhạc nền theo nhân vật =====
     const snd = () => window.__snd || { bg: () => .5, sfx: () => 1 };
     const bgm = {
       el: null, blocked: false,
@@ -1019,71 +1072,147 @@
       vol() { if (this.el) this.el.volume = Math.min(1, snd().bg() * .55); }
     };
     window.__onVol = () => bgm.vol();
-    let timerIv = 0; const killTimer = () => { clearInterval(timerIv); timerIv = 0; tbar.style.display = 'none'; };
-    const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    async function askMC(q, idx, total) {
+
+    // câu trắc nghiệm A B C D. o.onResult(ok, r, correctEl) tự lo phần phản ứng; không có thì dùng o.react
+    async function askMC(q, idx, total, o) {
+      o = o || {};
       const opts = shuf([{ t: q.right, ok: true }, ...q.wrong.map((t) => ({ t, ok: false }))]);
-      question('<b>Câu ' + (idx + 1) + '/' + total + ':</b> ' + q.q); await say('Câu số ' + (idx + 1) + ', bạn chọn đáp án nào?', false);
-      const r = await choices(opts.map((o) => o.t)); const ok = opts[r.i].ok;
-      if (ok) { r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[opts.findIndex((o) => o.ok)].classList.add('ok'); bad(); mood('sad'); }
-      await say(q.why, true); mood('normal'); return ok;
+      question('<b>Câu ' + (idx + 1) + '/' + total + ':</b> ' + q.q); await say(o.ask || 'Câu số ' + (idx + 1) + ', bạn chọn đáp án nào?', false);
+      const r = await choices(opts.map((x) => x.t)); const ok = opts[r.i].ok, ci = opts.findIndex((x) => x.ok);
+      if (ok) { r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[ci].classList.add('ok'); bad(); mood('sad'); }
+      const w = document.createElement('div'); w.className = 'gwhy'; w.textContent = 'Đáp án ' + letter(ci) + ': ' + q.why; stage.appendChild(w);
+      let res = {}; if (o.onResult) res = (await o.onResult(ok, r, r.all[ci])) || {}; else { await say(o.react ? o.react(ok) : (ok ? 'Chính xác!' : 'Tiếc quá, sai rồi!'), true); }
+      mood('normal'); return { ok, end: res.end };
     }
 
-    // ----- VOLTY (nhạc nền nhẹ nhàng): trắc nghiệm đồng hồ vạn năng, 8 câu ngẫu nhiên -----
+    // ----- VOLTY: 3 câu trắc nghiệm, đúng bao nhiêu câu thì thắp bấy nhiêu bóng đèn rồi nhận bấy nhiêu kẹo -----
     async function volty() {
-      const pool = shuf(VQ).slice(0, 8), T = pool.length; let score = 0; bgm.start('assets/bgm-tata.mp3', true);
-      await say('Chào! Mình là Volty, đồng hồ vạn năng. Trả lời ' + T + ' câu hỏi về mình nhé. Mỗi lần chơi là một bộ câu hỏi khác nhau!', true);
-      for (let i = 0; i < T; i++) if (await askMC(pool[i], i, T)) score++;
-      const pins = score >= 7 ? 3 : score >= 5 ? 2 : score >= 3 ? 1 : 0;
-      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: NẠP PIN</h3><div class="bat"><i></i><i></i><i></i></div><div class="big" id="vr"></div></div>';
-      const is = stage.querySelectorAll('.bat i'); for (let i = 0; i < pins; i++) { await sleep(450); is[i].classList.add('on'); tone(500 + i * 220, .15, 'square', .05); }
-      $('vr').textContent = score + '/' + T + ' CÂU ĐÚNG · ' + (pins ? 'PIN ' + pins + '/3 ⚡' : 'PIN HẾT ĐIỆN... THỬ LẠI!'); mood(pins ? 'happy' : 'sad'); await sleep(3000); return true;
+      const pool = shuf(VQC).slice(0, 3), T = pool.length; let score = 0; bgm.start('assets/bgm-tata.mp3', true);
+      await say('Xin chào! Mình là Volty, đồng hồ vạn năng. Bạn trả lời ' + T + ' câu hỏi nhé. Đúng câu nào, mình thắp sáng một bóng đèn và tặng bạn một viên kẹo!', true);
+      const OKL = ['Chính xác! Một bóng đèn sáng lên rồi!', 'Giỏi quá, bạn nắm bài rất chắc!', 'Đúng rồi, tuyệt vời!'], NOL = ['Tiếc quá, câu này chưa đúng. Xem đáp án nhé!', 'Chưa đúng rồi, nhớ lại bài thử nào!', 'Sai mất rồi, lần sau cố lên nha!'];
+      for (let i = 0; i < T; i++) { const r = await askMC(pool[i], i, T, { react: (ok) => (ok ? OKL : NOL)[i % 3] }); if (r.ok) score++; }
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>THẮP SÁNG BÓNG ĐÈN</h3><div class="lamps"><canvas></canvas><canvas></canvas><canvas></canvas></div></div>';
+      const cs = [...stage.querySelectorAll('canvas')]; cs.forEach((c) => bulb(c, false));
+      for (let i = 0; i < score; i++) { await sleep(600); cs[i].classList.add('on'); tone(400 + i * 250, .2, 'square', .05, 900 + i * 250); }
+      await sleep(700);
+      if (score > 0) { mood('happy'); const bx = await showCandies('volty', score); await sleep(300); dlg.style.display = 'block'; await say('Bạn đúng ' + score + '/' + T + ' câu, nhận ' + score + ' viên kẹo nè!', false); await sleep(2600); }
+      else { mood('sad'); bad(); await say('Chưa có bóng đèn nào sáng... Bạn thử lại nhé!', false); await sleep(2600); }
+      return true;
     }
 
-    // ----- CLAMPY (nhạc arcade): ĐÚNG/SAI chạy đua với thời gian = độ dài bài nhạc; hết nhạc hoặc hết tim là THUA -----
+    // ----- CLAMPY: 10 câu ĐÚNG/SAI chạy đua với bài nhạc; cúp vàng/bạc/đồng, bấm cho nứt rồi nổ ra kẹo -----
     async function clampy() {
-      const pool = shuf(CQ).slice(0, 12), T = pool.length; let life = 3, score = 0, lose = '';
-      await say('Mình là Clampy! ' + T + ' phát biểu ĐÚNG hay SAI, phải xong TRƯỚC KHI NHẠC HẾT. Sai 3 lần cũng thua. Sẵn sàng chưa?', true);
-      setHearts(life); hearts.style.display = 'block'; dlg.style.display = 'none';
+      const pool = shuf(CQC).slice(0, 10), T = pool.length; let score = 0, answered = 0, timeout = false;
+      await say('Mình là Clampy, ampe kìm! Có ' + T + ' phát biểu, bạn chọn ĐÚNG hay SAI. Phải làm xong trước khi bài nhạc kết thúc nhé. Làm kịp hết thì nhận cúp vàng!', true);
+      dlg.style.display = 'none';
       const a = bgm.start('assets/bgm-arcade.mp3', false); let DUR = 62, ended = false; const t0 = performance.now();
       a.addEventListener('loadedmetadata', () => { if (isFinite(a.duration) && a.duration > 5) DUR = a.duration; }); a.onended = () => { ended = true; };
       const left = () => (ended ? 0 : Math.max(0, DUR - (a.currentTime > 0.05 ? a.currentTime : (performance.now() - t0) / 1000)));
       let timeRes; const timeP = new Promise((r) => { timeRes = r; });
-      tbar.style.display = 'block'; timerIv = setInterval(() => { const l = left(); tbar.firstChild.style.width = (l / DUR * 100) + '%'; tbar.lastChild.textContent = '⏱ ' + fmt(l); tbar.classList.toggle('low', l < 12); if (l <= 0) { timeRes({ timeout: true }); clearInterval(timerIv); timerIv = 0; } }, 100);
-      for (let i = 0; i < T && !lose; i++) {
+      tbar.style.display = 'block'; timerIv = setInterval(() => { const l = left(); tbar.firstChild.style.width = (l / DUR * 100) + '%'; tbar.lastChild.textContent = fmt(l); tbar.classList.toggle('low', l < 12); if (l <= 0) { timeRes({ timeout: true }); clearInterval(timerIv); timerIv = 0; } }, 100);
+      for (let i = 0; i < T && !timeout; i++) {
         question('<b>Phát biểu ' + (i + 1) + '/' + T + ':</b><br>' + pool[i][0]); stage.innerHTML = stage.dataset.q;
-        const cp = choices(['ĐÚNG ✔', 'SAI ✘'], 'gtf'); cp.catch(() => {}); const r = await Promise.race([cp, timeP]); if (r.timeout) { lose = 'time'; break; }
-        const ans = r.i === 0, ok = ans === pool[i][1];
-        if (ok) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { life--; setHearts(life); r.el.classList.add('no'); r.all[pool[i][1] ? 0 : 1].classList.add('ok'); bad(); mood('sad'); if (life <= 0) lose = 'life'; }
+        const cp = choices(['ĐÚNG', 'SAI'], 'gtf'); cp.catch(() => {}); const r = await Promise.race([cp, timeP]); if (r.timeout) { timeout = true; break; }
+        answered++; const ans = r.i === 0, ok = ans === pool[i][1];
+        if (ok) { score++; r.el.classList.add('ok'); good(); mood('happy'); } else { r.el.classList.add('no'); r.all[pool[i][1] ? 0 : 1].classList.add('ok'); bad(); mood('sad'); }
         const w = document.createElement('div'); w.className = 'gwhy'; w.textContent = pool[i][2]; stage.appendChild(w);
-        const w0 = performance.now(); while (performance.now() - w0 < (ok ? 700 : 1100) && !lose) { await Promise.race([sleep(100), timeP.then((x) => { lose = 'time'; return x; })]); if (left() <= 0) lose = 'time'; }
+        const w0 = performance.now(); while (performance.now() - w0 < (ok ? 700 : 1100) && !timeout) { await Promise.race([sleep(100), timeP.then(() => { timeout = true; })]); if (left() <= 0) timeout = true; }
         mood('normal');
       }
-      const remain = left(); killTimer(); bgm.stop(); hearts.style.display = 'none';
-      if (lose) {
-        stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>' + (lose === 'time' ? 'HẾT NHẠC! HẾT GIỜ!' : 'HẾT TIM!') + '</h3><div class="big">THUA RỒI... THỬ LẠI NHÉ!</div></div>'; mood('sad'); bad(); await sleep(2800); return false;
-      }
-      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: THẮP ĐÈN</h3><div class="lamps"><canvas></canvas><canvas></canvas><canvas></canvas></div><div class="big" id="cr"></div></div>';
-      const cs = [...stage.querySelectorAll('canvas')]; cs.forEach((c) => bulb(c, false));
-      for (let i = 0; i < life; i++) { await sleep(550); cs[i].classList.add('on'); tone(400 + i * 250, .18, 'square', .05, 900 + i * 250); }
-      $('cr').textContent = 'THẮNG! ' + score + '/' + T + ' ĐÚNG · CÒN ' + Math.ceil(remain) + 's ⚡'; mood('happy'); await sleep(3000); return true;
+      const remain = left(); killTimer(); bgm.stop();
+      const finished = !timeout && answered >= T;
+      const tier = finished ? 'gold' : score >= 4 ? 'silver' : 'bronze', nCandy = { gold: 4, silver: 3, bronze: 2 }[tier], tn = { gold: 'VÀNG', silver: 'BẠC', bronze: 'ĐỒNG' }[tier];
+      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>' + (finished ? 'KỊP GIỜ! BẠN NHẬN ĐƯỢC CÚP ' + tn : 'HẾT NHẠC! BẠN NHẬN ĐƯỢC CÚP ' + tn) + '</h3><div class="trwrap"><canvas class="trc"></canvas><canvas class="crk" width="24" height="28"></canvas></div><div class="big" id="cr">BẤM VÀO CÚP ĐỂ ĐẬP VỠ!</div></div>';
+      trophy(stage.querySelector('.trc'), tier); mood(finished ? 'happy' : 'sad'); dlg.style.display = 'none';
+      const tw = stage.querySelector('.trwrap'), ck = stage.querySelector('.crk'), cg = ck.getContext('2d'), NEED = 5; let hits = 0;
+      await sleep(200); finished ? (tone(523, .12, 'square', .05), setTimeout(() => tone(784, .2, 'square', .05), 120)) : bad();
+      await new Promise((res, rej) => {
+        pend.add(rej);
+        tw.addEventListener('click', () => {
+          if (hits >= NEED) return; hits++; tone(180 + hits * 60, .08, 'square', .06, 90); noise(.06, .05, 1500);
+          cg.strokeStyle = '#101828'; cg.lineWidth = 1; cg.beginPath(); let x = 6 + Math.floor(Math.random() * 12), y = 3 + hits; cg.moveTo(x, y); for (let k = 0; k < 6; k++) { x += Math.floor(Math.random() * 5) - 2; y += 3; cg.lineTo(x + .5, y + .5); } cg.stroke();
+          tw.animate([{ translate: '0 0' }, { translate: (hits % 2 ? 8 : -8) + 'px 0' }, { translate: '0 0' }], { duration: 130 });
+          $('cr').textContent = hits < NEED ? 'NỨT RỒI... BẤM TIẾP (' + hits + '/' + NEED + ')' : '';
+          if (hits >= NEED) res();
+        });
+      });
+      // nổ cúp
+      const r0 = rel(tw); const tcol = { gold: ['#ffc400', '#ffe98a', '#c28a00'], silver: ['#c9d3e6', '#fff', '#8795b3'], bronze: ['#cd7f32', '#f0b27a', '#8a5522'] }[tier];
+      tw.style.display = 'none'; noise(.5, .12, 3000); tone(120, .5, 'sawtooth', .08, 30);
+      const fl = gfx('div', 'gflash'); fl.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 450 }); setTimeout(() => fl.remove(), 480);
+      for (let k = 0; k < 26; k++) { const s = gfx('i', 'shard'); s.style.background = tcol[k % 3]; s.style.left = r0.x + r0.w / 2 + 'px'; s.style.top = r0.y + r0.h / 2 + 'px'; const ang = Math.random() * 6.28, d = 160 + Math.random() * 260; s.animate([{ translate: '0 0', opacity: 1 }, { translate: Math.cos(ang) * d + 'px ' + (Math.sin(ang) * d + 120) + 'px', opacity: 0, rotate: Math.random() * 720 + 'deg' }], { duration: 900 + Math.random() * 400, easing: 'ease-out', fill: 'forwards' }); setTimeout(() => s.remove(), 1400); }
+      $('cr').textContent = ''; await sleep(500); stage.querySelector('h3').textContent = 'BẠN NHẬN ĐƯỢC ' + nCandy + ' VIÊN KẸO!';
+      await showCandies('clampy', nCandy); mood('happy'); dlg.style.display = 'block'; await say(finished ? 'Bạn nhanh quá! ' + score + '/' + T + ' câu đúng, còn thừa ' + Math.ceil(remain) + ' giây!' : timeout ? 'Hết nhạc rồi, bạn đúng ' + score + '/' + answered + ' câu. Lần sau nhanh hơn nhé!' : 'Bạn đúng ' + score + '/' + T + ' câu!', false); await sleep(2600); return true;
     }
 
-    // ----- KILO (nhạc boss): đấu trùm, mỗi câu đúng trừ máu Kilo, sai thì Kilo hồi máu -----
+    // ----- KILO: trùm 5 máu, 8 câu; đúng thì ném vũ khí hạ 1 máu, sai thì không sao -----
+    const KHP = 5, HURT = ['Hự! Đau... nhưng ngươi vẫn còn non lắm!', 'Á! Một đứa gà mà cũng đánh trúng ta sao?', 'Ối! Tuổi gì mà đòi hạ ta, nhóc non!', 'Chỉ là may mắn thôi, đồ gà!', 'Ư... Ngươi còn quá non để thắng ta!'];
+    const MOCK = ['Ha ha ha! Sai rồi, đúng là gà!', 'Sai rồi! Tuổi này mà đòi thắng ta à?', 'Còn non lắm! Học lại đi nhóc!', 'Hừ, một câu dễ vậy mà cũng sai!'];
+    const elec = document.createElement('canvas'); elec.id = 'gelec'; elec.width = 32; elec.height = 32; play.appendChild(elec);
+    const wound = document.createElement('canvas'); wound.id = 'gwound'; wound.width = 32; wound.height = 32; play.appendChild(wound);
+    const ectx = elec.getContext('2d');
+    function bolts(level) {   // thêm vết sét / rỉ điện theo thanh máu đã mất
+      ectx.clearRect(0, 0, 32, 32); for (let b = 0; b < level; b++) {
+        let x = 4 + ((b * 7 + 3) % 24), y = (b * 5) % 10; ectx.fillStyle = '#7fe9ff'; for (let k = 0; k < 9 + level; k++) { ectx.fillRect(x, y, 1, 2); x += (k * 7 + b * 3) % 3 - 1; y += 2; if (y > 30) break; }
+        x = 4 + ((b * 7 + 3) % 24); y = (b * 5) % 10; ectx.fillStyle = '#ffffff'; for (let k = 0; k < 4; k++) { ectx.fillRect(x, y, 1, 1); x += (k * 7 + b * 3) % 3 - 1; y += 2; }
+      }
+    }
+    function resetKilo() { elec.style.display = 'none'; wound.style.display = 'none'; [chr, elec, wound].forEach((e) => { e.style.transition = ''; e.style.translate = ''; e.style.rotate = ''; e.style.scale = ''; }); chr.style.visibility = ''; chr.style.filter = ''; ectx.clearRect(0, 0, 32, 32); wound.getContext('2d').clearRect(0, 0, 32, 32); }
     async function kilo() {
-      const pool = shuf(KQ).slice(0, 8), T = pool.length; let score = 0, hp = T; bgm.start('assets/bgm-boss.mp3', true);
-      await say('Ta là KILO, trùm công tơ điện! Trả lời đúng ' + T + ' câu để hạ ta. Câu sai thì ta hồi máu!', true);
-      const hpEl = document.createElement('div'); hpEl.className = 'ghp'; play.appendChild(hpEl); const paintHp = () => { hpEl.innerHTML = '<span>KILO</span><div>' + '<i class="on"></i>'.repeat(hp) + '<i></i>'.repeat(T - hp) + '</div>'; }; paintHp();
+      resetKilo(); const pool = shuf(KQC).slice(0, 8), T = pool.length; let score = 0, hp = KHP, i = 0; bgm.start('assets/bgm-boss.mp3', true);
+      await say('Ta là KILO, trùm công tơ điện! Ta có ' + KHP + ' máu. Mỗi câu ngươi trả lời đúng sẽ ném vũ khí vào ta. Qua ' + T + ' câu mà ta vẫn còn sống, ngươi sẽ biết tay ta!', true);
+      const hpEl = document.createElement('div'); hpEl.className = 'ghp'; play.appendChild(hpEl); const paintHp = () => { hpEl.innerHTML = '<span>KILO</span><div>' + '<i class="on"></i>'.repeat(hp) + '<i></i>'.repeat(KHP - hp) + '</div>'; }; paintHp();
+      elec.style.display = 'block';
+      let dead = false;
       try {
-        for (let i = 0; i < T; i++) { if (await askMC(pool[i], i, T)) { score++; hp = Math.max(0, hp - 1); } else hp = Math.min(T, hp + 1); paintHp(); }
+        for (; i < T && !dead; i++) {
+          const r = await askMC(pool[i], i, T, {
+            ask: i === 0 ? 'Câu đầu tiên! Chọn đáp án đi, nhóc.' : 'Câu số ' + (i + 1) + '. Ngươi chọn đáp án nào?',
+            onResult: async (ok, rr, cEl) => {
+              if (!ok) { mood('happy'); await say(MOCK[i % MOCK.length], true); return {}; }
+              score++; const W = WEAPONS[Math.floor(Math.random() * WEAPONS.length)];
+              const p = rel(cEl), wc = gfx('canvas', 'gweap'); paint(wc, W.rows, 7); wc.style.left = p.x + 14 + 'px'; wc.style.top = p.y + 'px'; cEl.style.opacity = '.3';
+              tone(500, .12, 'square', .05, 900); await sleep(260);
+              const k = rel(chr), tx = k.x + k.w / 2 - 28 - (p.x + 14), ty = k.y + k.h / 2 - 28 - p.y;
+              noise(.25, .05, 2500); tone(900, .3, 'sawtooth', .04, 200);
+              wc.animate([{ translate: '0 0', rotate: '0deg', scale: '1' }, { translate: tx / 2 + 'px ' + (ty / 2 - 70) + 'px', rotate: '360deg', scale: '1.3' }, { translate: tx + 'px ' + ty + 'px', rotate: '720deg', scale: '1' }], { duration: 480, easing: 'ease-in', fill: 'forwards' });
+              await sleep(480); wc.remove(); cEl.style.opacity = '';
+              hp = Math.max(0, hp - 1); paintHp(); bolts(KHP - hp); noise(.22, .12, 1200); tone(140, .25, 'sawtooth', .09, 40); tone(1800, .2, 'square', .04, 300);
+              mood('sad'); chr.style.filter = 'brightness(2.2) saturate(.2)'; setTimeout(() => { chr.style.filter = ''; }, 120);
+              [chr, elec].forEach((e) => e.animate([{ translate: '0 0' }, { translate: '-22px 6px' }, { translate: '16px -4px' }, { translate: '-10px 2px' }, { translate: '0 0' }], { duration: 380 }));
+              const fl = gfx('div', 'gflash'); fl.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 250 }); setTimeout(() => fl.remove(), 270);
+              if (hp <= 0) { dead = true; return { end: true }; }
+              await say(HURT[(KHP - hp - 1) % HURT.length], true); return {};
+            }
+          });
+          if (r.end) break;
+        }
       } finally { hpEl.remove(); }
-      const kwh = 250 + score * 10;
-      stage.dataset.q = ''; stage.innerHTML = '<div class="reward"><h3>PHẦN THƯỞNG: ĐỌC CHỈ SỐ CÔNG TƠ</h3><div class="bill"><div class="r"><span>Chỉ số minh họa</span><span class="digits" id="kd"><span>0</span><span>0</span><span>0</span></span> kWh</div><div class="r"><span>Kết quả câu hỏi</span><span id="ks">' + score + '/' + T + ' câu đúng</span></div><div class="tot" id="kt">KẾT QUẢ: ...</div></div></div>';
-      const ds = [...$('kd').children], tgt = String(kwh).padStart(3, '0');
-      for (let t = 0; t < 14; t++) { ds.forEach((d) => (d.textContent = Math.floor(Math.random() * 10))); tone(300 + t * 30, .05, 'square', .03); await sleep(80); }
-      ds.forEach((d, i) => (d.textContent = tgt[i]));
-      $('kt').textContent = hp === 0 ? 'KILO ĐÃ BỊ HẠ GỤC!' : score >= T / 2 ? 'KILO CÒN ' + hp + '/' + T + ' MÁU!' : 'HÃY ÔN LẠI KIẾN THỨC!';
-      good(); mood(score >= T / 2 ? 'happy' : 'sad'); await sleep(3200); return true;
+      bgm.stop();
+      if (dead) {
+        mood('sad'); [chr, elec, wound].forEach((e) => { e.style.transition = 'translate .5s, rotate .5s, scale .5s'; e.style.translate = '0 44px'; e.style.scale = '1 .78'; e.style.rotate = '-8deg'; }); tone(160, .6, 'sawtooth', .06, 50);
+        const wg = wound.getContext('2d'); wg.fillStyle = '#101828'; wg.fillRect(9, 17, 8, 6); wg.fillStyle = '#9be7a8'; wg.fillRect(10, 18, 6, 4); wg.fillStyle = '#101828'; [11, 13, 15].forEach((x) => wg.fillRect(x, 17, 1, 1)); wg.fillStyle = '#ff3b30'; wg.fillRect(17, 19, 2, 1); wg.fillRect(18, 20, 1, 3); wg.fillRect(12, 23, 2, 1); wound.style.display = 'block';
+        stage.dataset.q = ''; stage.innerHTML = ''; await sleep(700); dlg.style.display = 'block';
+        await say('Khụ... không thể nào... ta lại thua một đứa nhóc... Thôi được, cứ nhận kẹo của ta đi... rồi ta sẽ... biến mất...', true);
+        // tan biến thành các điểm ảnh
+        const sc = document.createElement('canvas'); sc.width = 32; sc.height = 32; drawSpr(sc, 'kilo', 'sad'); const d = sc.getContext('2d').getImageData(0, 0, 32, 32).data;
+        const k = rel(chr), pc = gfx('canvas', 'gpart'); pc.width = 1280; pc.height = 720; const pg = pc.getContext('2d'), cell = k.w / 32, parts = [];
+        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const o = (y * 32 + x) * 4; if (d[o + 3] > 40) parts.push({ x: k.x + x * cell, y: k.y + y * cell, vx: (Math.random() * 1.2 - .1) * 2.2, vy: -(Math.random() * 2.4 + .4), c: 'rgb(' + d[o] + ',' + d[o + 1] + ',' + d[o + 2] + ')', s: cell, dl: x * 1.4 + Math.random() * 20 }); }
+        chr.style.visibility = 'hidden'; wound.style.display = 'none'; elec.style.display = 'none'; dlg.style.display = 'none'; tone(900, 1.2, 'triangle', .04, 120); noise(1.1, .04, 900);
+        const t0 = performance.now(); await new Promise((res, rej) => { pend.add(rej); const f = () => { if (!pc.isConnected) return res(); const t = (performance.now() - t0) / 16; pg.clearRect(0, 0, 1280, 720); let alive = 0; parts.forEach((p) => { if (t < p.dl) { pg.fillStyle = p.c; pg.fillRect(p.x, p.y, p.s, p.s); alive++; return; } const u = t - p.dl; const a = 1 - u / 70; if (a <= 0) return; alive++; pg.globalAlpha = a; pg.fillStyle = p.c; pg.fillRect(p.x + p.vx * u, p.y + p.vy * u, p.s, p.s); pg.globalAlpha = 1; }); if (!alive) { pc.remove(); return res(); } requestAnimationFrame(f); }; f(); });
+        stage.innerHTML = '<div class="reward"><h3>KILO ĐÃ TAN BIẾN!</h3></div>'; await showCandies('kilo', 4); good(); await sleep(2600); return true;
+      }
+      // sống sót sau 8 câu: bay như ma lao vào màn hình (jumpscare), tối đen rồi nhận 2 kẹo
+      stage.dataset.q = ''; stage.innerHTML = ''; dlg.style.display = 'block'; mood('happy'); await say('Hết ' + T + ' câu rồi, ta vẫn còn sống! Ha ha ha... Giờ thì đến lượt ngươi!', true); dlg.style.display = 'none';
+      const jp = gfx('div', 'gjump'); root.appendChild(jp); const jc = document.createElement('canvas'); drawSpr(jc, 'kilo', 'normal'); jp.appendChild(jc); const k0 = rel(chr); chr.style.visibility = 'hidden'; elec.style.display = 'none';
+      jc.style.left = k0.x + 'px'; jc.style.top = k0.y + 'px'; jc.style.width = k0.w + 'px'; jc.style.height = k0.h + 'px';
+      tone(70, 1.4, 'sawtooth', .08, 160); noise(1.2, .05, 600);
+      jc.animate([{ translate: '0 0', scale: '1', filter: 'invert(0) contrast(1)' }, { translate: '-60px -30px', scale: '1.6', filter: 'invert(.6) contrast(1.3)', offset: .35 }, { translate: (640 - k0.x - k0.w / 2) + 'px ' + (360 - k0.y - k0.h / 2) + 'px', scale: '6', filter: 'invert(1) contrast(1.6)' }], { duration: 1500, easing: 'cubic-bezier(.6,0,1,.5)', fill: 'forwards' });
+      await sleep(1350); tone(1500, .5, 'sawtooth', .1, 3200); tone(2200, .5, 'square', .08, 900); noise(.5, .16, 6000);
+      jc.animate([{ scale: '6' }, { scale: '16' }], { duration: 160, fill: 'forwards' }); await sleep(170);
+      jp.innerHTML = ''; jp.style.background = '#000'; jp.style.opacity = 1; await sleep(1500);
+      jp.remove(); resetKilo(); mood('happy'); stage.innerHTML = '<div class="reward"><h3>KILO CÒN SỐNG... NHẬN 2 VIÊN KẸO AN ỦI</h3></div>';
+      await showCandies('kilo', 2); dlg.style.display = 'block'; await say('Ngươi trả lời đúng ' + score + '/' + T + ' câu, còn non lắm! Luyện thêm rồi quay lại nhé!', false); await sleep(2800); return true;
     }
 
     let aborted = false;
@@ -1091,9 +1220,9 @@
     G.abort = abort;
     async function run(k) {
       aborted = false;
-      busy = true; cur = k; sel.style.display = 'none'; $('gsub').style.display = 'none'; play.style.display = 'block'; mood('normal'); stage.innerHTML = ''; stage.dataset.q = ''; hearts.style.display = 'none';
+      busy = true; cur = k; play.querySelectorAll('.gfx').forEach((e) => e.remove()); root.querySelectorAll('.gjump').forEach((e) => e.remove()); resetKilo(); sel.style.display = 'none'; $('gsub').style.display = 'none'; play.style.display = 'block'; mood('normal'); stage.innerHTML = ''; stage.dataset.q = ''; hearts.style.display = 'none';
       let ok = true; try { ok = await ({ volty, clampy, kilo })[k](); } catch (e) { if (e !== 'abort') console.error(e); }
-      bgm.stop(); killTimer(); play.querySelectorAll('.ghp').forEach((e) => e.remove()); hearts.style.display = 'none';
+      bgm.stop(); killTimer(); play.querySelectorAll('.ghp,.gfx').forEach((e) => e.remove()); root.querySelectorAll('.gjump').forEach((e) => e.remove()); resetKilo(); hearts.style.display = 'none';
       if (!aborted && ok !== false) { status[k] = true; CH[k].card.classList.add('done'); } dlg.style.display = 'none'; tok++; play.style.display = 'none'; sel.style.display = 'flex'; $('gsub').style.display = 'block'; busy = false;
       if (Object.values(status).every(Boolean)) { $('gsub').textContent = 'Hoàn thành cả 3 thử thách!'; $('gcont').style.display = 'block'; tone(523, .12, 'square', .05); setTimeout(() => tone(784, .2, 'square', .05), 120); }
       else $('gsub').textContent = aborted ? 'Chọn nhân vật để chơi!' : ok === false ? 'Thua rồi! Chọn lại để thử lần nữa.' : 'Chọn nhân vật tiếp theo!';
